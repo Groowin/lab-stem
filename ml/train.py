@@ -4,7 +4,7 @@
     python ml/train.py                       # data/setups.csv бойынша
     python ml/train.py --folds 6 --min-edge 0.15 --save-model
 
-Қажет: pip install pandas numpy lightgbm   (lightgbm жоқ болса, scikit-learn қолданылады)
+Қажет: pip install -r requirements.txt   (pandas, numpy, scikit-learn, lightgbm)
 
 Шешім ережесі: ықтималдық p болса, күтілетін нәтиже E[R] = p·RR − (1−p). E[R] > min_edge болса ғана мәміле аламыз.
 Табалдырықты тарихқа қарап «жақсарту» жоқ: ол экономикалық логикадан (RR) шығады, сондықтан overfitting аз.
@@ -27,7 +27,7 @@ def make_model(n_train, seed=7):
             n_estimators=200, learning_rate=0.03, num_leaves=7, max_depth=3,
             min_child_samples=max(20, int(0.03 * n_train)), subsample=0.8, subsample_freq=1,
             colsample_bytree=0.8, reg_lambda=10.0, random_state=seed, verbosity=-1), "lightgbm"
-    except ImportError:
+    except Exception:  # lightgbm жоқ не оған scikit-learn жетіспейді
         from sklearn.ensemble import HistGradientBoostingClassifier
         return HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_depth=3, min_samples_leaf=max(20, int(0.03 * n_train)),
                                               l2_regularization=10.0, random_state=seed), "sklearn"
