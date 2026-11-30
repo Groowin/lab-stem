@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-META = {"symbol", "t_create", "t_fill", "t_exit", "status", "r", "y", "heur_score", "rr", "dir"}
+META = {"symbol", "t_create", "t_fill", "t_exit", "status", "r", "y", "heur_score", "dir", "risk_pct", "cost_r", "r_gross"}
 
 
 def make_model(n_train, seed=7):
@@ -31,6 +31,14 @@ def make_model(n_train, seed=7):
         from sklearn.ensemble import HistGradientBoostingClassifier
         return HistGradientBoostingClassifier(max_iter=200, learning_rate=0.05, max_depth=3, min_samples_leaf=max(20, int(0.03 * n_train)),
                                               l2_regularization=10.0, random_state=seed), "sklearn"
+
+
+def parse_hours(spec):
+    hrs = set()
+    for part in spec.split(","):
+        a, b = (part.split("-") + [None])[:2]
+        hrs.update(range(int(a), int(b))) if b is not None else hrs.add(int(a))
+    return hrs
 
 
 def auc(y, p):
@@ -51,7 +59,7 @@ def summarize(r):
     return {"n": int(len(r)), "winrate": float((r > 0).mean()), "expectancy": float(r.mean()), "total_r": float(r.sum()), "max_dd": dd}
 
 
-def walk_forward(df, features, folds, min_edge, rr):
+def walk_forward(df, features, folds, min_edge):
     df = df.sort_values("t_fill").reset_index(drop=True)
     edges = np.linspace(0, len(df), folds + 2).astype(int)         # 0-ші бөлік тек үйрету үшін
     out, backend = [], None
@@ -67,7 +75,8 @@ def walk_forward(df, features, folds, min_edge, rr):
         model, backend = make_model(len(train))
         model.fit(train[features], train["y"])
         p = model.predict_proba(test[features])[:, 1]
-        out.append(test.assign(p=p, fold=i, edge=p * (rr + 1) - 1))
+        c, rr = test["cost_r"].to_numpy(), test["rr"].to_numpy()
+        out.append(test.assign(p=p, fold=i, edge=p * (rr - c) - (1 - p) * (1 + c)))   # комиссиядан кейінгі күтілетін R
     if not out:
         return None, backend
     res = pd.concat(out)
@@ -90,6 +99,9 @@ def main(argv=None):
     ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--min-edge", type=float, default=0.10, help="кіру үшін минималды күтілетін R")
     ap.add_argument("--drop", nargs="*", default=[], help="алып тастайтын белгілер")
+    ap.add_argument("--fee-bps", type=float, default=5.0, help="бір жақты комиссия, bps (5 = 0.05%%, futures taker)")
+    ap.add_argument("--slip-bps", type=float, default=1.0, help="бір жақты slippage, bps")
+    ap.add_argument("--hours", default=None, help="тек осы UTC сағаттары, мысалы 7-10,12-15 (соңы кірмейді)")
     ap.add_argument("--save-model", action="store_true", help="барлық деректе үйретіп, data/model.* файлына сақтау")
     ap.add_argument("--report", default=str(root / "data" / "model_report.json"))
     a = ap.parse_args(argv)
@@ -97,13 +109,21 @@ def main(argv=None):
     if not Path(a.setups).exists():
         print(f"{a.setups} жоқ. Алдымен: python ml/extract.py"); return 1
     df = pd.read_csv(a.setups)
+    if a.hours:
+        df = df[df["hour"].isin(parse_hours(a.hours))].reset_index(drop=True)
+        print(f"Сессия сүзгісі (UTC {a.hours}): {len(df)} сетап қалды")
+    # комиссия + slippage R бірлікке аударылады: тар стоп = қымбат мәміле
+    df["r_gross"] = df["r"]
+    df["cost_r"] = 2 * (a.fee_bps + a.slip_bps) / 1e4 / df["risk_pct"]
+    df["r"] = df["r_gross"] - df["cost_r"]
     rr = float(df["rr"].median())
     features = [c for c in df.columns if c not in META and c not in a.drop]
-    print(f"Сетап: {len(df)} | белгілер: {len(features)} | RR {rr:g} | уақыт: фолд саны {a.folds}")
+    print(f"Сетап: {len(df)} | белгілер: {len(features)} | RR (медиана) {rr:g} | орташа комиссия {df['cost_r'].mean():.2f}R | фолд: {a.folds}")
+    print(f"Комиссиясыз орташа нәтиже (барлық сетап): {df['r_gross'].mean():+.3f}R  →  комиссиямен: {df['r'].mean():+.3f}R")
     if len(df) < 300:
         print("Ескерту: сетап саны аз (<300). Нәтиже сенімсіз, көбірек тарих/жұп қосыңыз.")
 
-    res, backend = walk_forward(df, features, a.folds, a.min_edge, rr)
+    res, backend = walk_forward(df, features, a.folds, a.min_edge)
     if res is None:
         print("Үйрету үшін дерек жеткіліксіз."); return 1
 
@@ -115,8 +135,8 @@ def main(argv=None):
     print(f"\nМодель: {backend}. Тексеру тек көрмеген кезеңдерде (walk-forward), {res['fold'].nunique()} фолд, {len(res)} сетап.")
     print(f"AUC (0.5 = кездейсоқ): {a_auc:.3f}")
     fmt = lambda s: (f"n={s['n']:<4} winrate={s['winrate'] * 100:4.0f}%  expectancy={s['expectancy']:+.2f}R  барлығы={s['total_r']:+.1f}R  макс.просадка={s['max_dd']:.1f}R" if s["n"] else "мәміле жоқ")  # noqa: E731
-    print("Сүзгісіз :", fmt(base))
-    print("ML сүзгі :", fmt(filt))
+    print("Сүзгісіз :", fmt(base) + "  (комиссиямен)")
+    print("ML сүзгі :", fmt(filt) + "  (комиссиямен)")
     if pv is not None:
         print(f"Кездейсоқ таңдаудан жақсы ма? p = {pv:.3f}  (p < 0.05 болса ғана сүзгіде нақты күш бар деп айтуға болады)")
     print("\nФолдтар бойынша (сүзгісіз → ML сүзгі, expectancy R):")
@@ -138,7 +158,7 @@ def main(argv=None):
         final.booster_.save_model(str(path)); print("Модель сақталды:", path)
 
     Path(a.report).write_text(json.dumps({
-        "backend": backend, "folds": a.folds, "min_edge": a.min_edge, "rr": rr, "n_setups": int(len(df)),
+        "backend": backend, "folds": a.folds, "min_edge": a.min_edge, "rr_median": rr, "fee_bps": a.fee_bps, "slip_bps": a.slip_bps, "hours": a.hours, "n_setups": int(len(df)),
         "oos_auc": a_auc, "unfiltered": base, "filtered": filt, "random_subset_p": pv, "importance": importance,
     }, indent=1, ensure_ascii=False), encoding="utf-8")
     return 0

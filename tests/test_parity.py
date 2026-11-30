@@ -15,11 +15,11 @@ import engine as py  # noqa: E402
 JS = r"""
 const E = require(process.argv[1]);
 const out = [];
-for (const seed of [1, 7, 21]) for (const rr of [1.5, 2, 3]) {
+for (const [seed, rr, target] of [[1,1.5,'fixed'],[1,2,'fixed'],[1,3,'fixed'],[7,1.5,'fixed'],[7,2,'fixed'],[7,3,'fixed'],[21,2,'fixed'],[1,2,'liquidity'],[7,2,'liquidity'],[21,2,'liquidity'],[5,2,'liquidity']]) {
   const c = E.makeDemoCandles({ seed, n: 5000 });
-  const r = E.detectSignals(c, { rr });
-  const pick = t => [t.createdIdx, t.dir, t.entry, t.sl, t.tp, t.status, t.exitIdx, t.fillIdx, t.r, t.score];
-  out.push({ seed, rr, candles: c, trades: r.trades.map(pick), missed: r.missed.map(pick), pending: r.pending.map(pick) });
+  const r = E.detectSignals(c, { rr, target });
+  const pick = t => [t.createdIdx, t.dir, t.entry, t.sl, t.tp, t.status, t.exitIdx, t.fillIdx, t.r, t.score, t.rr];
+  out.push({ seed, rr, target, candles: c, trades: r.trades.map(pick), missed: r.missed.map(pick), pending: r.pending.map(pick) });
 }
 console.log(JSON.stringify(out));
 """
@@ -33,8 +33,8 @@ def main():
     bad = checked = 0
     for cs in cases:
         c = {k: [b[n] for b in cs["candles"]] for k, n in zip("tohlcv", ["time", "open", "high", "low", "close", "volume"])}
-        r = py.detect(c, rr=cs["rr"])
-        pick = lambda t: [t["created_idx"], t["dir"], t["entry"], t["sl"], t["tp"], t["status"], t["exit_idx"], t["fill_idx"], t["r"], t["score"]]  # noqa: E731
+        r = py.detect(c, rr=cs["rr"], target=cs["target"])
+        pick = lambda t: [t["created_idx"], t["dir"], t["entry"], t["sl"], t["tp"], t["status"], t["exit_idx"], t["fill_idx"], t["r"], t["score"], t["rr"]]  # noqa: E731
         for name in ("trades", "missed", "pending"):
             a, b = cs[name], [pick(t) for t in r[name]]
             ok = len(a) == len(b)
@@ -48,7 +48,7 @@ def main():
                             ok = False
             checked += len(a)
             if not ok:
-                bad += 1; print("ҚАТЕ", cs["seed"], cs["rr"], name, len(a), len(b))
+                bad += 1; print("ҚАТЕ", cs["seed"], cs["rr"], cs["target"], name, len(a), len(b))
     print(f"тексерілді {checked} жазба, айырмашылық: {bad}")
     return 1 if bad else 0
 

@@ -161,7 +161,9 @@
   function detectSignals(c, opts) {
     var o = Object.assign({
       rr: 2, k: 2, maxSweepAge: 100, mssWindow: 14, retraceWindow: 36, maxHold: 96,
-      minRiskAtr: 0.35, maxRiskAtr: 4, bufferAtr: 0.1, minFvgAtr: 0.08
+      minRiskAtr: 0.35, maxRiskAtr: 4, bufferAtr: 0.1, minFvgAtr: 0.08,
+      target: 'fixed',            // 'fixed' — тұрақты RR; 'liquidity' — жақын бұзылмаған қарсы swing деңгейі
+      minRr: 1.5, maxRr: 6, targetAge: 300
     }, opts || {});
     var n = c.length;
     var atr = atrSeries(c, 14);
@@ -174,6 +176,21 @@
     function closeTrade(tr, t, status, price) {
       tr.exitIdx = t; tr.status = status; tr.exitPrice = price;
       tr.r = (tr.dir === 'long' ? price - tr.entry : tr.entry - price) / tr.risk;
+    }
+    // Ликвидтік нысана: entry-ден алыс, бірақ әлі бұзылмаған ең жақын қарсы swing. Тек t сәтіне дейінгі деректі қолданады.
+    function findTarget(lng, entry, risk, t) {
+      var arr = lng ? swH : swL, best = null;
+      for (var r = arr.length - 1; r >= 0; r--) {
+        var z = arr[r];
+        if (t - z.i > o.targetAge) break;
+        var p = z.p, dist = lng ? p - entry : entry - p;
+        if (dist < o.minRr * risk || dist > o.maxRr * risk) continue;
+        var taken = false;
+        for (var m = z.i + 1; m <= t; m++) { if (lng ? c[m].high >= p : c[m].low <= p) { taken = true; break; } }
+        if (taken) continue;
+        if (best === null || (lng ? p < best : p > best)) best = p;
+      }
+      return best;
     }
     function trendScore(dir, t) {
       if (t < 200) return 0.5;
@@ -284,6 +301,13 @@
         if (risk < o.minRiskAtr * atr[t] || risk > o.maxRiskAtr * atr[t]) continue;
         if (active || pending.length) continue;
 
+        var tpPrice, rrUsed = o.rr;
+        if (o.target === 'liquidity') {
+          tpPrice = findTarget(lng, entry, risk, t);
+          if (tpPrice === null) continue;
+          rrUsed = Math.abs(tpPrice - entry) / risk;
+        } else tpPrice = lng ? entry + o.rr * risk : entry - o.rr * risk;
+
         var feats = {
           fvgAtr: fvg.size / atr[t], depthAtr: cx.depth,
           dispAtr: Math.abs(b.close - b.open) / atr[t], bars: t - cx.sweepIdx, trend: trendScore(cx.dir, t)
@@ -291,7 +315,7 @@
         pending.push({
           id: nextId++, dir: cx.dir, sweepIdx: cx.sweepIdx, swingIdx: cx.swingIdx, level: cx.level,
           extreme: cx.extreme, mssIdx: t, createdIdx: t, fvg: fvg, entry: entry, sl: sl,
-          tp: lng ? entry + o.rr * risk : entry - o.rr * risk, rr: o.rr, risk: risk, atrAt: atr[t],
+          tp: tpPrice, rr: rrUsed, risk: risk, atrAt: atr[t],
           feats: feats, score: scoreSetup(feats, o),
           fillIdx: null, exitIdx: null, exitPrice: null, status: 'pending', r: null
         });

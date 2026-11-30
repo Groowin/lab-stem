@@ -10,6 +10,8 @@ from pathlib import Path
 DEFAULTS = dict(
     rr=2.0, k=2, max_sweep_age=100, mss_window=14, retrace_window=36, max_hold=96,
     min_risk_atr=0.35, max_risk_atr=4.0, buffer_atr=0.1, min_fvg_atr=0.08,
+    target="fixed",            # "fixed" — тұрақты RR; "liquidity" — жақын бұзылмаған қарсы swing деңгейі
+    min_rr=1.5, max_rr=6.0, target_age=300,
 )
 
 
@@ -80,6 +82,28 @@ def detect(c, **opts):
     def close_trade(tr, t, status, price):
         tr["exit_idx"] = t; tr["status"] = status; tr["exit_price"] = price
         tr["r"] = ((price - tr["entry"]) if tr["dir"] == "long" else (tr["entry"] - price)) / tr["risk"]
+
+    def find_target(lng, entry, risk, t):
+        """Entry-ден алыс, бірақ әлі бұзылмаған ең жақын қарсы swing. Тек t сәтіне дейінгі деректі қолданады."""
+        arr = sw_h if lng else sw_l
+        best = None
+        for r in range(len(arr) - 1, -1, -1):
+            z = arr[r]
+            if t - z["i"] > o["target_age"]:
+                break
+            p = z["p"]
+            dist = (p - entry) if lng else (entry - p)
+            if dist < o["min_rr"] * risk or dist > o["max_rr"] * risk:
+                continue
+            taken = False
+            for m in range(z["i"] + 1, t + 1):
+                if (H[m] >= p) if lng else (L[m] <= p):
+                    taken = True; break
+            if taken:
+                continue
+            if best is None or ((p < best) if lng else (p > best)):
+                best = p
+        return best
 
     def trend_score(d, t):
         if t < 200:
@@ -219,12 +243,21 @@ def detect(c, **opts):
             if active is not None or pending:
                 continue
 
+            rr_used = o["rr"]
+            if o["target"] == "liquidity":
+                tp_price = find_target(lng, entry, risk, t)
+                if tp_price is None:
+                    continue
+                rr_used = abs(tp_price - entry) / risk
+            else:
+                tp_price = entry + o["rr"] * risk if lng else entry - o["rr"] * risk
+
             feats = {"fvg_atr": fvg["size"] / a_t, "depth_atr": cx["depth"], "disp_atr": abs(C[t] - O[t]) / a_t,
                      "bars": t - cx["sweep_idx"], "trend": trend_score(cx["dir"], t)}
             pending.append({
                 "id": next_id, "dir": cx["dir"], "sweep_idx": cx["sweep_idx"], "swing_idx": cx["swing_idx"], "level": cx["level"],
                 "extreme": cx["extreme"], "mss_idx": t, "created_idx": t, "fvg": fvg, "entry": entry, "sl": sl,
-                "tp": entry + o["rr"] * risk if lng else entry - o["rr"] * risk, "rr": o["rr"], "risk": risk, "atr_at": a_t,
+                "tp": tp_price, "rr": rr_used, "risk": risk, "atr_at": a_t,
                 "feats": feats, "score": score_setup(feats, o["mss_window"]),
                 "fill_idx": None, "exit_idx": None, "exit_price": None, "status": "pending", "r": None,
             })

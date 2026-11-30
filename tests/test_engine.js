@@ -73,5 +73,34 @@ for (const seed of [1, 7, 21, 99]) {
   ok(threw, 'too few throws');
 }
 
+// 4) ликвидтік тейк режимі: инварианттар және look-ahead
+{
+  let checked = 0;
+  for (const seed of [1, 7, 21]) {
+    const c = E.makeDemoCandles({ seed, n: 3000 });
+    const o = { target: 'liquidity' };
+    const full = E.detectSignals(c, o);
+    const all = [...full.trades, ...full.missed, ...full.pending];
+    for (const t of all) {
+      const lg = t.dir === 'long', dist = Math.abs(t.tp - t.entry);
+      ok(lg ? t.tp > t.entry : t.tp < t.entry, 'liq tp side');
+      ok(dist >= 1.5 * t.risk - 1e-9 && dist <= 6 * t.risk + 1e-9, `liq rr range ${t.rr}`);
+      ok(Math.abs(t.rr - dist / t.risk) < 1e-9, 'liq rr matches tp');
+      if (t.status === 'win') ok(Math.abs(t.r - t.rr) < 1e-9, 'liq win r == rr');
+    }
+    for (const cut of [800, 1500, 2400]) {
+      const part = E.detectSignals(c.slice(0, cut), o);
+      const byCreated = new Map([...part.trades, ...part.missed, ...part.pending].map(t => [t.createdIdx, t]));
+      for (const t of all) {
+        if (t.createdIdx >= cut) continue;
+        const p = byCreated.get(t.createdIdx);
+        ok(!!p && Math.abs(p.tp - t.tp) < 1e-9 && Math.abs(p.entry - t.entry) < 1e-9, `liq look-ahead created@${t.createdIdx} prefix ${cut}`);
+        checked++;
+      }
+    }
+  }
+  console.log('liquidity look-ahead checks passed on', checked, 'orders');
+}
+
 console.log(fails ? `\n${fails} FAILURES` : '\nбарлығы жақсы');
 process.exit(fails ? 1 : 0);

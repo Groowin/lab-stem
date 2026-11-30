@@ -3,6 +3,7 @@
 Қолдану:
     python ml/extract.py                          # data/ ішіндегі барлық жұп, 15m және 1h базалық таймфрейм
     python ml/extract.py --base 15m --rr 2
+    python ml/extract.py --target liquidity      # тейк ликвидтік деңгейде
 
 Әр сетап үшін белгілер тек MSS шамы жабылған сәтке дейінгі деректен есептеледі (look-ahead жоқ).
 Жоғары таймфрейм (HTF) белгілері үшін тек жабылып біткен HTF шамдары алынады.
@@ -51,8 +52,8 @@ def htf_features(htf, t_close, d):
     }
 
 
-def build_rows(symbol, base_tf, candles, htfs, rr):
-    res = eng.detect(candles, rr=rr)
+def build_rows(symbol, base_tf, candles, htfs, rr, target="fixed"):
+    res = eng.detect(candles, rr=rr, target=target)
     H, L, C, T = candles["h"], candles["l"], candles["c"], candles["t"]
     atr = res["atr"]
     sec = TF_SEC[base_tf]
@@ -68,7 +69,7 @@ def build_rows(symbol, base_tf, candles, htfs, rr):
         win_atr = [x for x in atr[max(0, t - 199): t + 1] if not math.isnan(x)]
         f = tr["feats"]
         row = {
-            "symbol": symbol, "tf_min": sec // 60, "dir": d, "rr": rr,
+            "symbol": symbol, "tf_min": sec // 60, "dir": d, "rr": round(tr["rr"], 6), "risk_pct": tr["risk"] / tr["entry"],
             "t_create": t_close, "t_fill": T[tr["fill_idx"]], "t_exit": T[tr["exit_idx"]] + sec,
             "status": tr["status"], "r": round(tr["r"], 6), "y": int(tr["r"] > 0),
             "fvg_atr": f["fvg_atr"], "depth_atr": f["depth_atr"], "disp_atr": f["disp_atr"], "bars_to_mss": f["bars"],
@@ -99,7 +100,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data-dir", default=str(Path(__file__).resolve().parent.parent / "data"))
     ap.add_argument("--base", nargs="+", default=["15m", "1h"], help="сигнал іздейтін таймфреймдер")
-    ap.add_argument("--rr", type=float, default=2.0)
+    ap.add_argument("--rr", type=float, default=2.0, help="тұрақты RR (--target fixed кезінде)")
+    ap.add_argument("--target", choices=["fixed", "liquidity"], default="fixed", help="тейк: тұрақты RR немесе жақын бұзылмаған қарсы swing")
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
 
@@ -114,7 +116,7 @@ def main(argv=None):
             if base not in cache:
                 continue
             htfs = [prep_htf(cache[tf], tf) for tf in sorted(cache, key=TF_SEC.get) if TF_SEC[tf] > TF_SEC[base]]
-            rows = build_rows(sym, base, cache[base], htfs, a.rr)
+            rows = build_rows(sym, base, cache[base], htfs, a.rr, a.target)
             wins = sum(r["y"] for r in rows)
             print(f"{sym} {base}: {len(cache[base]['t'])} шам → {len(rows)} сетап, winrate {wins / len(rows) * 100:.0f}%" if rows else f"{sym} {base}: сетап жоқ")
             all_rows += rows
