@@ -31,6 +31,8 @@ button, select, input { font:inherit; color:inherit; }
   padding:10px 18px; background:var(--panel); border-bottom:1px solid var(--line);
 }
 .brand { font-weight:600; font-size:17px; letter-spacing:-.01em; margin-right:6px; }
+.navlink { color:var(--muted); text-decoration:none; padding:4px 0; border-bottom:2px solid transparent; }
+.navlink:hover { color:var(--ink); border-bottom-color:var(--accent); }
 .controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
 .ctl { display:flex; align-items:center; gap:7px; color:var(--muted); }
 select, .btn {
@@ -139,6 +141,7 @@ html.paper #chartWrap {
 
 <header class="top">
   <div class="brand">ICT Signal Lab</div>
+  <a class="navlink" href="strategies.html">Стратегиялар</a>
   <div class="controls">
     <label class="ctl">Дерек <select id="dataset" aria-label="Дерек көзі"></select></label>
     <label class="ctl">RR <select id="rr" aria-label="Risk/Reward"><option value="1.5">1.5</option><option value="2" selected>2</option><option value="3">3</option></select></label>

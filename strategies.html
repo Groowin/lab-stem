@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стратегиялар · ICT Signal Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --page:#E6ECE4; --panel:#F7F9F5; --chart:#F0F5EF; --ink:#1D2B2A; --muted:#5B6C68; --line:#C5D3C6; --grid:#CFE0D1;
+  --up:#16806A; --down:#C2402F; --accent:#2B4C7E;
+  --font:"Onest","Noto Sans","Segoe UI",system-ui,sans-serif;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:14px/1.5 var(--font); font-variant-numeric:tabular-nums; }
+a { color:inherit; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.top { display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px; padding:10px 18px; background:var(--panel); border-bottom:1px solid var(--line); }
+.brand { font-weight:600; font-size:17px; letter-spacing:-.01em; }
+.top nav { display:flex; gap:16px; }
+.top nav a { text-decoration:none; color:var(--muted); padding:4px 0; border-bottom:2px solid transparent; }
+.top nav a[aria-current="page"] { color:var(--ink); border-bottom-color:var(--accent); }
+.top .upd { margin-left:auto; color:var(--muted); font-size:12.5px; }
+main { max-width:1120px; margin:0 auto; padding:20px 18px 40px; }
+h1 { font-size:22px; font-weight:600; letter-spacing:-.02em; margin:6px 0 4px; }
+h2 { font-size:15px; font-weight:600; margin:28px 0 8px; }
+.lead { color:var(--muted); margin:0 0 6px; max-width:68ch; }
+#msg { padding:12px 14px; background:var(--panel); border:1px solid var(--line); border-radius:6px; }
+#msg[hidden] { display:none; }
+table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); }
+th, td { padding:9px 12px; text-align:right; border-top:1px solid var(--line); white-space:nowrap; }
+th { font-weight:500; color:var(--muted); font-size:12.5px; border-top:0; background:var(--panel); }
+th:first-child, td:first-child { text-align:left; }
+tbody tr.total td { font-weight:600; border-top:2px solid var(--line); }
+.wrap { overflow-x:auto; }
+.pos { display:inline-flex; align-items:center; gap:8px; min-width:120px; justify-content:flex-end; }
+.bar { position:relative; width:64px; height:6px; background:var(--grid); border-radius:3px; overflow:hidden; }
+.bar i { position:absolute; left:0; top:0; bottom:0; background:var(--accent); }
+.pos small { color:var(--muted); font-size:12px; }
+.up { color:var(--up); } .down { color:var(--down); }
+.hint { color:var(--muted); font-size:12.5px; margin:8px 0 0; max-width:80ch; }
+.pick { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin:6px 0 10px; }
+select { height:32px; padding:0 10px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--ink); font:inherit; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 18px; color:var(--muted); }
+.legend span::before { content:""; display:inline-block; width:14px; height:3px; margin-right:6px; vertical-align:middle; background:var(--c); border-radius:2px; }
+.chart { border:1px solid var(--line); border-radius:4px; background:var(--chart); }
+#eq { height:340px; } #dd { height:170px; margin-top:8px; }
+.cap { color:var(--muted); font-size:12.5px; margin:4px 0 0; }
+.note { margin-top:26px; padding:14px 16px; background:var(--panel); border:1px solid var(--line); border-radius:6px; color:var(--muted); font-size:13px; max-width:80ch; }
+.note p { margin:0 0 6px; } .note p:last-child { margin:0; }
+@media (max-width:700px) {
+  main { padding:14px 12px 32px; } .top { padding:10px 12px; } #eq { height:260px; } .top .upd { margin-left:0; width:100%; }
+  th, td { padding:8px 7px; } #sigTable .bar { display:none; } .pos { min-width:0; gap:4px; }
+  #sigTable th:nth-child(3), #sigTable td:nth-child(3), #mTable th:nth-child(3), #mTable td:nth-child(3), #mTable th:nth-child(7), #mTable td:nth-child(7) { display:none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">ICT Signal Lab</div>
+  <nav aria-label="Беттер"><a href="index.html">Сигнал графигі</a><a href="strategies.html" aria-current="page">Стратегиялар</a></nav>
+  <div class="upd" id="upd"></div>
+</header>
+
+<main>
+  <h1>Күндік тренд стратегиялары</h1>
+  <p class="lead">Әр күн жабылған соң есептеледі. Позиция өлшемі — капиталдың үлесі: 0% кэште тұрғаның, 100% барлық капитал нарықта.</p>
+  <p id="msg" hidden></p>
+
+  <h2>Бүгінгі сигнал</h2>
+  <div class="wrap"><table id="sigTable" aria-label="Бүгінгі сигналдар">
+    <thead><tr><th>Актив</th><th>Баға</th><th>1 күн</th><th>Donchian</th><th>TS моментум</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="hint">Көрсеткіш алдыңғы күнмен салыстырылады: ▲ позицияны көтеру, ▼ азайту. Позиция өлшемі тек сигнал ауысқанда немесе есептік мән 20%-дан артық өзгергенде қайта қаралады, сондықтан көп күн бойы өзгермей тұруы қалыпты.</p>
+
+  <h2>Нәтиже тарихта</h2>
+  <div class="pick">
+    <label>Қарау: <select id="scope" aria-label="Актив немесе портфель"></select></label>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="chart" id="eq" role="img" aria-label="Капитал қисығы, логарифмдік шкала"></div>
+  <p class="cap">Капитал, 1 бастапқы мән, логарифмдік шкала</p>
+  <div class="chart" id="dd" role="img" aria-label="Просадка"></div>
+  <p class="cap">Ең жоғары деңгейден просадка</p>
+
+  <h2>Көрсеткіштер</h2>
+  <div class="wrap"><table id="mTable" aria-label="Көрсеткіштер">
+    <thead><tr><th>Стратегия</th><th>Табыс/жыл</th><th>Тәуекел</th><th>Sharpe</th><th>Sharpe 95% аралығы</th><th>Макс. просадка</th><th>Нарықта</th><th>Бірінші жарты</th><th>Екінші жарты</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="hint">Sharpe аралығы нөлді қамтыса, нәтиже сенімсіз. Екі жарты — деректің бірінші және екінші жартысындағы Sharpe: екеуі де оң болғаны жақсы.</p>
+
+  <div class="note">
+    <p>Бұл тарихи backtest. Өткен нәтиже болашақты кепілдемейді, қаржы кеңесі емес.</p>
+    <p>Комиссия әр позиция өзгерісіне есептелген (<span id="cost">10</span> bps). Параметрлері әдебиеттен алынған, тарихқа қарап таңдалмаған.</p>
+    <p>Тек long позиция, Binance spot деректері. Бүгін жеңімпаз болып қалған активтердің нәтижесі шынайыдан оңтайлырақ көрінуі мүмкін.</p>
+  </div>
+</main>
+
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var NAMES = { 'Buy & hold': 'Buy & hold', 'TS моментум (ансамбль)': 'TS моментум', 'Donchian (ансамбль)': 'Donchian' };
+  var THEMES = {
+    paper:{page:'#E6ECE4',panel:'#F7F9F5',chart:'#F0F5EF',ink:'#1D2B2A',muted:'#5B6C68',line:'#C5D3C6',grid:'#CFE0D1',up:'#16806A',down:'#C2402F',accent:'#2B4C7E'},
+    classic:{page:'#0E111A',panel:'#161B28',chart:'#131722',ink:'#D1D4DC',muted:'#868993',line:'#2A2E39',grid:'#1E2330',up:'#26A69A',down:'#EF5350',accent:'#4C7DFF'},
+    night:{page:'#070B17',panel:'#0E1527',chart:'#0B1020',ink:'#E4E9F5',muted:'#8A95B2',line:'#1E2742',grid:'#141C33',up:'#4FD1B5',down:'#FF7A8A',accent:'#8AA2FF'},
+    scope:{page:'#030704',panel:'#08110A',chart:'#050A06',ink:'#C9F7D2',muted:'#6FA17B',line:'#173520',grid:'#0F2415',up:'#3DEB86',down:'#FF8A3D',accent:'#3DEB86'},
+    graphite:{page:'#161617',panel:'#202022',chart:'#1C1C1E',ink:'#ECECEC',muted:'#9A9A9F',line:'#38383B',grid:'#2A2A2C',up:'#F2F2F2',down:'#6B6B70',accent:'#E8E8E8'},
+    gold:{page:'#100C08',panel:'#1B1510',chart:'#17120D',ink:'#F0E6D2',muted:'#A89877',line:'#33291C',grid:'#241D14',up:'#E8B84A',down:'#B8567C',accent:'#E8B84A'}
+  };
+  var theme = 'paper';
+  try { var s = JSON.parse(localStorage.getItem('ictlab.v1')); if (s && THEMES[s.theme]) theme = s.theme; } catch (e) {}
+  var T = THEMES[theme];
+  Object.keys(T).forEach(function (k) { document.documentElement.style.setProperty('--' + k, T[k]); });
+  var dark = ['classic', 'night', 'scope', 'graphite', 'gold'].indexOf(theme) >= 0;
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+  var COLORS = { 'Buy & hold': T.muted, 'TS моментум (ансамбль)': T.up, 'Donchian (ансамбль)': T.accent };
+
+  var pct = function (x, d) { return x === null || x === undefined ? '–' : (x * 100).toFixed(d === undefined ? 0 : d) + '%'; };
+  var num = function (x, d) { return x === null || x === undefined ? '–' : x.toFixed(d === undefined ? 2 : d); };
+  function msg(t) { var m = $('#msg'); m.hidden = !t; m.textContent = t || ''; }
+
+  fetch('data/results.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(init).catch(function () {
+      msg('Нәтиже файлы табылмады (data/results.json). Жергілікті ашқанда: python fetch_data.py --tfs 1d --days 3000, сосын python ml/signals.py, сайтты python -m http.server 8000 арқылы аш.');
+    });
+
+  function init(R) {
+    $('#upd').textContent = 'Жаңартылды: ' + R.updated;
+    $('#cost').textContent = R.params.cost_bps;
+    var syms = Object.keys(R.symbols), S = ['TS моментум (ансамбль)', 'Donchian (ансамбль)'];
+
+    // ---- бүгінгі сигнал
+    function cell(sg) {
+      var e = sg.exposure, p = sg.prev_exposure, d = e - p;
+      var arrow = Math.abs(d) < 0.005 ? '' : d > 0 ? '<span class="up">▲</span>' : '<span class="down">▼</span>';
+      return '<span class="pos">' + arrow + '<span class="bar" aria-hidden="true"><i style="width:' + Math.min(100, e * 100) + '%"></i></span><b>' + pct(e) + '</b></span>';
+    }
+    var rows = syms.map(function (k) {
+      var x = R.symbols[k];
+      var ch = x.change_1d;
+      return '<tr><td>' + k.replace('USDT', '') + '</td><td>' + x.close.toLocaleString('en-US', { maximumFractionDigits: x.close >= 100 ? 1 : 4 }) +
+        '</td><td class="' + (ch >= 0 ? 'up' : 'down') + '">' + (ch >= 0 ? '+' : '−') + Math.abs(ch * 100).toFixed(1) + '%</td><td>' + cell(x.signals[S[1]]) + '</td><td>' + cell(x.signals[S[0]]) + '</td></tr>';
+    });
+    if (R.portfolio) rows.push('<tr class="total"><td>Портфель (тең салмақ)</td><td></td><td></td><td>' + cell(R.portfolio.signals[S[1]]) + '</td><td>' + cell(R.portfolio.signals[S[0]]) + '</td></tr>');
+    $('#sigTable tbody').innerHTML = rows.join('');
+
+    // ---- таңдау
+    var sel = $('#scope');
+    var opts = (R.portfolio ? [['__p', 'Портфель (' + R.portfolio.symbols.map(function (s) { return s.replace('USDT', ''); }).join(', ') + ')']] : []).concat(syms.map(function (k) { return [k, k.replace('USDT', '')]; }));
+    sel.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
+    $('#legend').innerHTML = R.strategies.map(function (n) { return '<span style="--c:' + COLORS[n] + '">' + NAMES[n] + '</span>'; }).join('');
+
+    // ---- графиктер
+    function mk(el, h) {
+      return LightweightCharts.createChart(el, {
+        width: el.clientWidth, height: h || el.clientHeight,
+        layout: { background: { type: 'solid', color: T.chart }, textColor: T.ink, fontFamily: 'Onest, system-ui, sans-serif', fontSize: 12 },
+        grid: { vertLines: { color: T.grid }, horzLines: { color: T.grid } },
+        rightPriceScale: { borderColor: T.line }, timeScale: { borderColor: T.line, rightOffset: 2 },
+        crosshair: { vertLine: { color: T.muted }, horzLine: { color: T.muted } }, handleScroll: true, handleScale: true
+      });
+    }
+    var eq = mk($('#eq')), dd = mk($('#dd'));
+    eq.priceScale('right').applyOptions({ mode: 1 });
+    var eqS = {}, ddS = {};
+    R.strategies.forEach(function (n) {
+      eqS[n] = eq.addLineSeries({ color: COLORS[n], lineWidth: n === 'Buy & hold' ? 1 : 2, priceLineVisible: false, lastValueVisible: false });
+      ddS[n] = dd.addLineSeries({ color: COLORS[n], lineWidth: n === 'Buy & hold' ? 1 : 2, priceLineVisible: false, lastValueVisible: false, priceFormat: { type: 'custom', formatter: function (v) { return (v * 100).toFixed(0) + '%'; } } });
+    });
+    var syncing = false;
+    function link(a, b) { a.timeScale().subscribeVisibleLogicalRangeChange(function (r) { if (syncing || !r) return; syncing = true; b.timeScale().setVisibleLogicalRange(r); syncing = false; }); }
+    link(eq, dd); link(dd, eq);
+    new ResizeObserver(function () { eq.applyOptions({ width: $('#eq').clientWidth }); dd.applyOptions({ width: $('#dd').clientWidth }); }).observe($('#eq'));
+
+    function show(key) {
+      var X = key === '__p' ? R.portfolio : R.symbols[key];
+      var dates = X.curves.dates;
+      R.strategies.forEach(function (n) {
+        eqS[n].setData(dates.map(function (d, i) { return { time: d, value: X.curves[n].equity[i] }; }));
+        ddS[n].setData(dates.map(function (d, i) { return { time: d, value: X.curves[n].dd[i] }; }));
+      });
+      eq.timeScale().fitContent();
+      $('#mTable tbody').innerHTML = R.strategies.map(function (n) {
+        var m = X.metrics[n];
+        return '<tr><td>' + NAMES[n] + '</td><td>' + pct(m.CAGR) + '</td><td>' + pct(m.vol) + '</td><td>' + num(m.Sharpe) + '</td><td>[' + num(m.lo) + '; ' + num(m.hi) + ']</td><td>' + pct(m.maxDD) + '</td><td>' + pct(m.in_mkt) + '</td><td>' + num(m.S1) + '</td><td>' + num(m.S2) + '</td></tr>';
+      }).join('');
+    }
+    sel.addEventListener('change', function () { show(sel.value); });
+    show(sel.value);
+  }
+})();
+</script>
+</body>
+</html>
