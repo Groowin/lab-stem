@@ -6,3 +6,5 @@ __pycache__/
 *.key
 .DS_Store
 node_modules/
+data/setups.csv
+data/model.txt

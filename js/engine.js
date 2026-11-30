@@ -168,7 +168,7 @@
     var closes = c.map(function (b) { return b.close; });
     var e50 = emaSeries(closes, 50), e200 = emaSeries(closes, 200);
 
-    var swH = [], swL = [], ctxs = [], pending = [], active = null;
+    var swH = [], swL = [], liveH = [], liveL = [], ctxs = [], pending = [], active = null;
     var trades = [], missed = [], nextId = 1;
 
     function closeTrade(tr, t, status, price) {
@@ -194,8 +194,8 @@
           if (c[m].high >= c[j].high) isH = false;
           if (c[m].low <= c[j].low) isL = false;
         }
-        if (isH) swH.push({ i: j, p: c[j].high, conf: t, swept: false });
-        if (isL) swL.push({ i: j, p: c[j].low, conf: t, swept: false });
+        if (isH) { var sh = { i: j, p: c[j].high, conf: t, swept: false }; swH.push(sh); liveH.push(sh); }
+        if (isL) { var sl_ = { i: j, p: c[j].low, conf: t, swept: false }; swL.push(sl_); liveL.push(sl_); }
       }
 
       // 2) ашық мәміле: SL/TP тексеру (бір шамда екеуі де тисе — SL, консервативті)
@@ -232,15 +232,18 @@
       if (isNaN(atr[t])) continue;
 
       // 4) liquidity sweep
+      // тек «тірі» swing-тер қаралады (бұзылмаған және maxSweepAge ішіндегі): әйтпесе ұзақ деректе баяу болады
       var bestH = null, bestL = null, s;
-      for (var a = 0; a < swH.length; a++) {
-        s = swH[a];
-        if (s.swept || s.conf >= t || t - s.i > o.maxSweepAge) continue;
+      liveH = liveH.filter(function (z) { return !z.swept && t - z.i <= o.maxSweepAge; });
+      liveL = liveL.filter(function (z) { return !z.swept && t - z.i <= o.maxSweepAge; });
+      for (var a = 0; a < liveH.length; a++) {
+        s = liveH[a];
+        if (s.conf >= t) continue;
         if (b.high > s.p) { s.swept = true; if (b.close < s.p && (!bestH || s.p > bestH.p)) bestH = s; }
       }
-      for (var d = 0; d < swL.length; d++) {
-        s = swL[d];
-        if (s.swept || s.conf >= t || t - s.i > o.maxSweepAge) continue;
+      for (var d = 0; d < liveL.length; d++) {
+        s = liveL[d];
+        if (s.conf >= t) continue;
         if (b.low < s.p) { s.swept = true; if (b.close > s.p && (!bestL || s.p < bestL.p)) bestL = s; }
       }
       if (bestH) ctxs.push({ dir: 'short', sweepIdx: t, swingIdx: bestH.i, level: bestH.p, extreme: b.high, depth: (b.high - bestH.p) / atr[t] });
