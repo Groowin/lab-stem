@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --page:#E6ECE4; --panel:#F7F9F5; --chart:#F0F5EF; --ink:#1D2B2A; --muted:#5B6C68; --line:#C5D3C6; --grid:#CFE0D1;
+  --page:#F3F4F6; --panel:#FFFFFF; --chart:#FFFFFF; --ink:#131722; --muted:#6B7280; --line:#E1E4EA; --grid:#EEF0F4;
   --up:#16806A; --down:#C2402F; --accent:#2B4C7E;
   --font:"Onest","Noto Sans","Segoe UI",system-ui,sans-serif;
 }
@@ -107,18 +107,14 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
   var $ = function (s) { return document.querySelector(s); };
   var NAMES = { 'Buy & hold': 'Buy & hold', 'TS моментум (ансамбль)': 'TS моментум', 'Donchian (ансамбль)': 'Donchian' };
   var THEMES = {
-    paper:{page:'#E6ECE4',panel:'#F7F9F5',chart:'#F0F5EF',ink:'#1D2B2A',muted:'#5B6C68',line:'#C5D3C6',grid:'#CFE0D1',up:'#16806A',down:'#C2402F',accent:'#2B4C7E'},
-    classic:{page:'#0E111A',panel:'#161B28',chart:'#131722',ink:'#D1D4DC',muted:'#868993',line:'#2A2E39',grid:'#1E2330',up:'#26A69A',down:'#EF5350',accent:'#4C7DFF'},
-    night:{page:'#070B17',panel:'#0E1527',chart:'#0B1020',ink:'#E4E9F5',muted:'#8A95B2',line:'#1E2742',grid:'#141C33',up:'#4FD1B5',down:'#FF7A8A',accent:'#8AA2FF'},
-    scope:{page:'#030704',panel:'#08110A',chart:'#050A06',ink:'#C9F7D2',muted:'#6FA17B',line:'#173520',grid:'#0F2415',up:'#3DEB86',down:'#FF8A3D',accent:'#3DEB86'},
-    graphite:{page:'#161617',panel:'#202022',chart:'#1C1C1E',ink:'#ECECEC',muted:'#9A9A9F',line:'#38383B',grid:'#2A2A2C',up:'#F2F2F2',down:'#6B6B70',accent:'#E8E8E8'},
-    gold:{page:'#100C08',panel:'#1B1510',chart:'#17120D',ink:'#F0E6D2',muted:'#A89877',line:'#33291C',grid:'#241D14',up:'#E8B84A',down:'#B8567C',accent:'#E8B84A'}
+    light:{page:'#F3F4F6',panel:'#FFFFFF',chart:'#FFFFFF',ink:'#131722',muted:'#6B7280',line:'#E1E4EA',grid:'#EEF0F4',up:'#16A34A',down:'#DC2626',accent:'#2962FF'},
+    dark:{page:'#0A0B0E',panel:'#111317',chart:'#000000',ink:'#E6E8EC',muted:'#8B909A',line:'#23262E',grid:'#1B1E26',up:'#22C55E',down:'#EF4444',accent:'#4C7DFF'}
   };
-  var theme = 'paper';
-  try { var s = JSON.parse(localStorage.getItem('ictlab.v1')); if (s && THEMES[s.theme]) theme = s.theme; } catch (e) {}
+  var theme = 'light';
+  try { var s = JSON.parse(localStorage.getItem('ictlab.v1')); if (s && s.theme) theme = THEMES[s.theme] ? s.theme : (s.theme === 'paper' ? 'light' : 'dark'); } catch (e) {}
   var T = THEMES[theme];
   Object.keys(T).forEach(function (k) { document.documentElement.style.setProperty('--' + k, T[k]); });
-  var dark = ['classic', 'night', 'scope', 'graphite', 'gold'].indexOf(theme) >= 0;
+  var dark = theme === 'dark';
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
   var COLORS = { 'Buy & hold': T.muted, 'TS моментум (ансамбль)': T.up, 'Donchian (ансамбль)': T.accent };
 

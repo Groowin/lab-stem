@@ -8,20 +8,29 @@
 
   /* ---------- тақырыптар ---------- */
   var THEMES = {
-    paper:    { name: 'Қағаз', scheme: 'light', paper: true, hollow: true, page: '#E6ECE4', panel: '#F7F9F5', chart: '#F0F5EF', ink: '#1D2B2A', muted: '#5B6C68', line: '#C5D3C6', grid: '#CFE0D1', up: '#16806A', down: '#C2402F', tp: '#1F9A5B', sl: '#D14A3C', accent: '#2B4C7E', fvg: '#2B4C7E', paperMinor: '#DDE9DE', paperMajor: '#C6D8C8' },
-    classic:  { name: 'Классика', scheme: 'dark', page: '#0E111A', panel: '#161B28', chart: '#131722', ink: '#D1D4DC', muted: '#868993', line: '#2A2E39', grid: '#1E2330', up: '#26A69A', down: '#EF5350', tp: '#2EBD85', sl: '#F6465D', accent: '#4C7DFF', fvg: '#4C7DFF' },
-    night:    { name: 'Түн', scheme: 'dark', page: '#070B17', panel: '#0E1527', chart: '#0B1020', ink: '#E4E9F5', muted: '#8A95B2', line: '#1E2742', grid: '#141C33', up: '#4FD1B5', down: '#FF7A8A', tp: '#4FD1B5', sl: '#FF6B7D', accent: '#8AA2FF', fvg: '#8AA2FF' },
-    scope:    { name: 'Осциллограф', scheme: 'dark', page: '#030704', panel: '#08110A', chart: '#050A06', ink: '#C9F7D2', muted: '#6FA17B', line: '#173520', grid: '#0F2415', up: '#3DEB86', down: '#FF8A3D', tp: '#3DEB86', sl: '#FF5A4F', accent: '#3DEB86', fvg: '#3DEB86' },
-    graphite: { name: 'Графит', scheme: 'dark', page: '#161617', panel: '#202022', chart: '#1C1C1E', ink: '#ECECEC', muted: '#9A9A9F', line: '#38383B', grid: '#2A2A2C', up: '#F2F2F2', down: '#6B6B70', tp: '#7BD88F', sl: '#F28B82', accent: '#E8E8E8', fvg: '#B0B0B8' },
-    gold:     { name: 'Алтын', scheme: 'dark', page: '#100C08', panel: '#1B1510', chart: '#17120D', ink: '#F0E6D2', muted: '#A89877', line: '#33291C', grid: '#241D14', up: '#E8B84A', down: '#B8567C', tp: '#6FCB7B', sl: '#E4624F', accent: '#E8B84A', fvg: '#E8B84A' }
+    light: { name: 'Ақ', scheme: 'light', page: '#F3F4F6', panel: '#FFFFFF', chart: '#FFFFFF', ink: '#131722', muted: '#6B7280', line: '#E1E4EA', up: '#16A34A', down: '#DC2626', tp: '#16A34A', sl: '#DC2626', accent: '#2962FF', fvg: '#2962FF' },
+    dark:  { name: 'Қара', scheme: 'dark', page: '#0A0B0E', panel: '#111317', chart: '#000000', ink: '#E6E8EC', muted: '#8B909A', line: '#23262E', up: '#22C55E', down: '#EF4444', tp: '#22C55E', sl: '#EF4444', accent: '#4C7DFF', fvg: '#4C7DFF' }
   };
-  var THEME_ORDER = ['paper', 'classic', 'night', 'scope', 'graphite', 'gold'];
+  var THEME_ORDER = ['light', 'dark'];
+  var FEES = { none: { name: 'Комиссиясыз', bps: 0 }, fut: { name: 'Futures 0.06%/жақ', bps: 6 }, spot: { name: 'Spot 0.11%/жақ', bps: 11 } };
+  var TFS = ['15m', '1h', '4h', '1d'];
 
   /* ---------- күй ---------- */
-  var state = { theme: 'paper', custom: {}, rr: 2, label: '', demo: true, candles: [], res: null, stats: null, selectedId: null, files: [], manifest: [] };
+  var state = { theme: 'light', custom: {}, rr: 2, fee: 'none', grid: false, sym: 'BTCUSDT', tf: '1h', label: '', demo: true, candles: [], res: null, stats: null, selectedId: null, files: [], manifest: [] };
   var STORE = 'ictlab.v1';
-  function load() { try { var s = JSON.parse(localStorage.getItem(STORE)); if (s) { if (THEMES[s.theme]) state.theme = s.theme; if (s.custom) state.custom = s.custom; if ([1.5, 2, 3].indexOf(s.rr) >= 0) state.rr = s.rr; } } catch (e) {} }
-  function save() { try { localStorage.setItem(STORE, JSON.stringify({ theme: state.theme, custom: state.custom, rr: state.rr })); } catch (e) {} }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(STORE)); if (!s) return;
+      if (THEMES[s.theme]) state.theme = s.theme; else if (s.theme) state.theme = s.theme === 'paper' ? 'light' : 'dark';
+      if (s.custom) { state.custom = s.custom; delete state.custom.chart; }
+      if ([1.5, 2, 3].indexOf(s.rr) >= 0) state.rr = s.rr;
+      if (FEES[s.fee]) state.fee = s.fee;
+      state.grid = !!s.grid;
+      if (typeof s.sym === 'string') state.sym = s.sym;
+      if (TFS.indexOf(s.tf) >= 0) state.tf = s.tf;
+    } catch (e) {}
+  }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify({ theme: state.theme, custom: state.custom, rr: state.rr, fee: state.fee, grid: state.grid, sym: state.sym, tf: state.tf })); } catch (e) {} }
 
   function colors() { return Object.assign({}, THEMES[state.theme], state.custom); }
   function hexToRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
@@ -167,26 +176,20 @@
   /* ---------- тақырыпты қолдану ---------- */
   function applyTheme() {
     var C = colors(), root = document.documentElement;
-    var paperOn = !!C.paper && !state.custom.chart;
-    ['page', 'panel', 'chart', 'ink', 'muted', 'line', 'grid', 'up', 'down', 'tp', 'sl', 'accent', 'fvg'].forEach(function (k) { root.style.setProperty('--' + k, C[k]); });
-    root.style.setProperty('--paper-minor', C.paperMinor || C.grid);
-    root.style.setProperty('--paper-major', C.paperMajor || C.grid);
+    ['page', 'panel', 'chart', 'ink', 'muted', 'line', 'up', 'down', 'tp', 'sl', 'accent', 'fvg'].forEach(function (k) { root.style.setProperty('--' + k, C[k]); });
     root.style.colorScheme = C.scheme;
-    root.classList.toggle('paper', paperOn);
-    var text = state.custom.chart ? (luminance(C.chart) < 0.4 ? '#D1D4DC' : '#27332F') : C.ink;
-    var hollow = !!C.hollow && !state.custom.up;
+    var gridC = C.scheme === 'dark' ? '#1B1E26' : '#EEF0F4';
     chart.applyOptions({
-      layout: { background: { type: 'solid', color: paperOn ? 'rgba(0,0,0,0)' : C.chart }, textColor: text },
-      grid: { vertLines: { color: C.grid, visible: !paperOn }, horzLines: { color: C.grid, visible: !paperOn } },
+      layout: { background: { type: 'solid', color: C.chart }, textColor: C.ink },
+      grid: { vertLines: { color: gridC, visible: state.grid }, horzLines: { color: gridC, visible: state.grid } },
       crosshair: { vertLine: { color: C.muted, labelBackgroundColor: C.accent }, horzLine: { color: C.muted, labelBackgroundColor: C.accent } },
       rightPriceScale: { borderColor: C.line }, timeScale: { borderColor: C.line }
     });
-    series.applyOptions({
-      upColor: hollow ? C.chart : C.up, downColor: C.down, borderUpColor: C.up, borderDownColor: C.down, wickUpColor: C.up, wickDownColor: C.down
-    });
-    $('#themeName').textContent = state.custom && Object.keys(state.custom).length ? THEMES[state.theme].name + ' +' : THEMES[state.theme].name;
+    series.applyOptions({ upColor: C.up, downColor: C.down, borderUpColor: C.up, borderDownColor: C.down, wickUpColor: C.up, wickDownColor: C.down });
+    $('#themeName').textContent = Object.keys(state.custom).length ? THEMES[state.theme].name + ' +' : THEMES[state.theme].name;
     document.querySelectorAll('.sw').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.theme === state.theme)); });
     document.querySelectorAll('#colorPop input[type=color]').forEach(function (i) { i.value = C[i.dataset.key]; });
+    $('#grid').checked = state.grid;
     if (state.res) { renderStats(); renderList(); }
     prim.refresh();
   }
@@ -196,7 +199,7 @@
     THEME_ORDER.forEach(function (k) {
       var t = THEMES[k], b = document.createElement('button');
       b.type = 'button'; b.className = 'sw'; b.dataset.theme = k; b.title = t.name; b.setAttribute('aria-label', t.name);
-      b.style.background = 'linear-gradient(90deg,' + t.chart + ' 0 46%,transparent 46%),linear-gradient(180deg,' + t.up + ' 0 50%,' + t.down + ' 50% 100%)';
+      b.style.background = 'linear-gradient(90deg,' + t.chart + ' 0 50%,' + t.page + ' 50% 100%)';
       b.addEventListener('click', function () { state.theme = k; state.custom = {}; save(); applyTheme(); });
       box.appendChild(b);
     });
@@ -236,6 +239,7 @@
   /* ---------- оң панель ---------- */
   function renderStats() {
     var s = state.stats;
+    $('#stExpL').textContent = state.fee === 'none' ? 'Expectancy, R · комиссиясыз' : 'Expectancy, R · комиссиямен';
     $('#stN').textContent = s.n || '–';
     $('#stWin').textContent = s.winrate === null ? '–' : Math.round(s.winrate * 100) + '%';
     var ex = $('#stExp');
@@ -251,7 +255,7 @@
     $('#eqLabel').textContent = 'Жиынтық R: ' + fr(s.total) + (s.open ? ' · ашық ' + s.open : '');
   }
 
-  var RES_TXT = { win: function (t) { return fr(t.r); }, loss: function (t) { return fr(t.r); }, timeout: function (t) { return fr(t.r) + ' · уақыт'; }, open: function () { return 'ашық'; }, pending: function () { return 'күтуде'; } };
+  var RES_TXT = { win: function (t) { return fr(netR(t)); }, loss: function (t) { return fr(netR(t)); }, timeout: function (t) { return fr(netR(t)) + ' · уақыт'; }, open: function () { return 'ашық'; }, pending: function () { return 'күтуде'; } };
   function listItems() { var r = state.res; return r.pending.concat(r.trades.slice().reverse()); }
 
   function renderList() {
@@ -297,9 +301,11 @@
   }
 
   /* ---------- дерек пен есептеу ---------- */
+  function netR(t) { var bps = FEES[state.fee].bps; return typeof t.r === 'number' && bps ? t.r - 2 * bps / 1e4 / (t.risk / t.entry) : t.r; }
+  function netTrades(trades) { return trades.map(function (t) { return typeof t.r === 'number' ? Object.assign({}, t, { r: netR(t) }) : t; }); }
   function recompute() {
     var res = E.detectSignals(state.candles, { rr: state.rr });
-    state.res = res; state.stats = E.computeStats(res.trades);
+    state.res = res; state.stats = E.computeStats(netTrades(res.trades));
     var c = state.candles;
     series.setMarkers(res.trades.map(function (t) {
       return { time: c[t.fillIdx].time, position: t.dir === 'long' ? 'belowBar' : 'aboveBar', shape: t.dir === 'long' ? 'arrowUp' : 'arrowDown', color: t.dir === 'long' ? colors().up : colors().down };
@@ -328,34 +334,52 @@
     n.hidden = !msg; n.textContent = msg || '';
   }
 
-  /* ---------- дерек көздері ---------- */
-  var sel = $('#dataset');
-  function fillDatasets() {
-    var opts = [['demo', 'Демо · BTCUSDT 15m']];
-    state.manifest.forEach(function (m, i) { opts.push(['m' + i, m.symbol + ' · ' + m.tf]); });
+  /* ---------- дерек көздері: символ + таймфрейм ---------- */
+  var symSel = $('#symbol'), cache = {};
+  function manifestEntry(sym, tf) { return state.manifest.filter(function (m) { return m.symbol === sym && m.tf === tf; })[0]; }
+  function fillSymbols() {
+    var syms = [], seen = {};
+    state.manifest.forEach(function (m) { if (!seen[m.symbol]) { seen[m.symbol] = 1; syms.push(m.symbol); } });
+    var opts = syms.map(function (x) { return [x, x]; });
     state.files.forEach(function (f, i) { opts.push(['f' + i, f.name]); });
-    var cur = sel.value;
-    sel.innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; }).join('');
-    if (opts.some(function (o) { return o[0] === cur; })) sel.value = cur;
+    opts.push(['demo', 'Демо (жасанды)']);
+    symSel.innerHTML = opts.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('');
+    if (opts.some(function (o) { return o[0] === state.sym; })) symSel.value = state.sym; else symSel.value = syms.length ? syms[0] : 'demo';
   }
-  sel.addEventListener('change', function () {
-    var v = sel.value; notice('');
-    if (v === 'demo') return setData('BTCUSDT · 15m (демо)', E.makeDemoCandles({ seed: 7 }), true);
-    if (v[0] === 'f') { var f = state.files[Number(v.slice(1))]; return setData(f.name, f.candles, false); }
-    var m = state.manifest[Number(v.slice(1))];
-    fetch('data/' + m.file, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function (j) { setData(m.symbol + ' · ' + m.tf, E.parseCandles(j), false); })
-      .catch(function () { notice('Дерек файлы ашылмады: data/' + m.file + '. fetch_data.py скриптін іске қосып, сайтты http арқылы аш (README-ді қара).'); });
+  function markTfs() {
+    var v = symSel.value;
+    document.querySelectorAll('#tfs button').forEach(function (b) {
+      var ok = v === 'demo' ? b.dataset.tf === '15m' : v[0] === 'f' ? false : !!manifestEntry(v, b.dataset.tf);
+      b.disabled = !ok; b.setAttribute('aria-pressed', String(ok && b.dataset.tf === state.tf));
+    });
+  }
+  function loadSelection() {
+    var v = symSel.value; notice('');
+    if (v === 'demo') { state.sym = v; markTfs(); return setData('BTCUSDT · 15m (демо)', E.makeDemoCandles({ seed: 7 }), true); }
+    if (v[0] === 'f') { var f = state.files[Number(v.slice(1))]; state.sym = v; markTfs(); return setData(f.name, f.candles, false); }
+    var tf = state.tf;
+    if (!manifestEntry(v, tf)) { var alt = TFS.filter(function (t) { return manifestEntry(v, t); })[0]; if (!alt) return notice('Бұл символға дерек жоқ.'); tf = alt; }
+    state.sym = v; state.tf = tf; save(); markTfs();
+    var m = manifestEntry(v, tf);
+    var get = cache[m.file] ? Promise.resolve(cache[m.file]) : fetch('data/' + m.file, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (j) { return (cache[m.file] = E.parseCandles(j)); });
+    get.then(function (c) { if (symSel.value === v && state.tf === tf) setData(m.symbol + ' · ' + m.tf, c, false); })
+      .catch(function () { notice('Дерек файлы ашылмады: data/' + m.file + '. Сайтты http арқылы аш (README-ді қара).'); });
+  }
+  symSel.addEventListener('change', function () { if (symSel.value[0] !== 'f' && symSel.value !== 'demo') state.sym = symSel.value; loadSelection(); });
+  $('#tfs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    state.tf = b.dataset.tf; save(); loadSelection();
   });
   $('#rr').addEventListener('change', function (e) { state.rr = Number(e.target.value); save(); recompute(); });
+  $('#fee').addEventListener('change', function (e) { state.fee = e.target.value; save(); recompute(); });
+  $('#grid').addEventListener('change', function (e) { state.grid = e.target.checked; save(); applyTheme(); });
 
   function readFile(file) {
     if (!file) return;
     file.text().then(function (txt) {
       var candles = E.parseCandles(txt);
       state.files.push({ name: file.name, candles: candles });
-      fillDatasets(); sel.value = 'f' + (state.files.length - 1);
-      notice(''); setData(file.name, candles, false);
+      fillSymbols(); symSel.value = 'f' + (state.files.length - 1); loadSelection();
     }).catch(function (err) { notice(err && err.message ? err.message : 'Файл оқылмады.'); });
   }
   $('#file').addEventListener('change', function (e) { readFile(e.target.files[0]); e.target.value = ''; });
@@ -364,14 +388,18 @@
 
   /* ---------- іске қосу ---------- */
   load(); $('#rr').value = String(state.rr);
-  buildSwatches(); fillDatasets(); applyTheme();
+  $('#fee').innerHTML = Object.keys(FEES).map(function (k) { return '<option value="' + k + '">' + FEES[k].name + '</option>'; }).join('');
+  $('#fee').value = state.fee;
+  buildSwatches(); fillSymbols(); applyTheme(); markTfs();
   setData('BTCUSDT · 15m (демо)', E.makeDemoCandles({ seed: 7 }), true);
 
-  // data/manifest.json болса (fetch_data.py жасайды), нақты деректі тізімге қосамыз. file:// кезінде үнсіз өтеді.
+  // data/manifest.json болса (fetch_data.py / GitHub Actions жасайды) — нақты Binance деректеріне көшеміз
   if (location.protocol !== 'file:') {
     fetch('data/manifest.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function (list) { if (Array.isArray(list) && list.length) { state.manifest = list; fillDatasets(); } })
-      .catch(function () {});
+      .then(function (list) {
+        if (!Array.isArray(list) || !list.length) return;
+        state.manifest = list; fillSymbols(); loadSelection();
+      }).catch(function () {});
   }
 
   window.__ictlab = { state: state, select: select, applyTheme: applyTheme, setData: setData, setTheme: function (k) { state.theme = k; state.custom = {}; applyTheme(); } };

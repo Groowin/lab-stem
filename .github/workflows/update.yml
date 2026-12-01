@@ -28,7 +28,12 @@ jobs:
       - name: Кітапханалар
         run: pip install numpy pandas
       - name: Binance-тен күндік дерек жүктеу
-        run: python fetch_data.py --symbols BTCUSDT ETHUSDT SOLUSDT BNBUSDT --tfs 1d --days 3000
+        run: |
+          S="BTCUSDT ETHUSDT SOLUSDT BNBUSDT"
+          python fetch_data.py --symbols $S --tfs 1d  --days 3000
+          python fetch_data.py --symbols $S --tfs 4h  --days 1000
+          python fetch_data.py --symbols $S --tfs 1h  --days 400
+          python fetch_data.py --symbols $S --tfs 15m --days 90
       - name: Тесттер
         run: python tests/test_backtest.py
       - name: Бүгінгі сигналдар мен нәтиже

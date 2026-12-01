@@ -9,9 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --page:#E6ECE4; --panel:#F7F9F5; --chart:#F0F5EF; --ink:#1D2B2A; --muted:#5B6C68; --line:#C5D3C6;
-  --grid:#CFE0D1; --up:#16806A; --down:#C2402F; --tp:#1F9A5B; --sl:#D14A3C; --accent:#2B4C7E; --fvg:#2B4C7E;
-  --paper-minor:#DDE9DE; --paper-major:#C6D8C8;
+  --page:#F3F4F6; --panel:#FFFFFF; --chart:#FFFFFF; --ink:#131722; --muted:#6B7280; --line:#E1E4EA;
+  --up:#16A34A; --down:#DC2626; --tp:#16A34A; --sl:#DC2626; --accent:#2962FF; --fvg:#2962FF;
   --font:"Onest","Noto Sans","Segoe UI",system-ui,sans-serif;
 }
 * { box-sizing:border-box; }
@@ -41,8 +40,14 @@ select, .btn {
 }
 select:hover, .btn:hover { border-color:var(--muted); }
 .btn { display:inline-flex; align-items:center; }
+#tfs { display:flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+#tfs button { height:30px; padding:0 11px; border:0; border-right:1px solid var(--line); background:var(--panel); cursor:pointer; }
+#tfs button:last-child { border-right:0; }
+#tfs button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+#tfs button:disabled { color:var(--muted); opacity:.45; cursor:not-allowed; }
+.chk { display:flex; align-items:center; gap:6px; color:var(--muted); cursor:pointer; }
 .themes { margin-left:auto; display:flex; align-items:center; gap:10px; position:relative; }
-#themeName { color:var(--muted); min-width:7ch; text-align:right; }
+#themeName { color:var(--muted); min-width:5ch; text-align:right; }
 #swatches { display:flex; gap:7px; }
 .sw {
   width:26px; height:26px; border-radius:50%; padding:0; cursor:pointer; border:0;
@@ -67,12 +72,6 @@ select:hover, .btn:hover { border-color:var(--muted); }
 #chartWrap {
   position:relative; flex:1; min-height:420px; border:1px solid var(--line); border-radius:4px;
   background-color:var(--chart); overflow:hidden;
-}
-html.paper #chartWrap {
-  background-image:
-    linear-gradient(var(--paper-minor) 1px, transparent 1px), linear-gradient(90deg, var(--paper-minor) 1px, transparent 1px),
-    linear-gradient(var(--paper-major) 1px, transparent 1px), linear-gradient(90deg, var(--paper-major) 1px, transparent 1px);
-  background-size:8px 8px, 8px 8px, 40px 40px, 40px 40px;
 }
 #chart { position:absolute; inset:0; }
 #legend {
@@ -143,8 +142,11 @@ html.paper #chartWrap {
   <div class="brand">ICT Signal Lab</div>
   <a class="navlink" href="strategies.html">Стратегиялар</a>
   <div class="controls">
-    <label class="ctl">Дерек <select id="dataset" aria-label="Дерек көзі"></select></label>
+    <label class="ctl">Символ <select id="symbol" aria-label="Символ"></select></label>
+    <div id="tfs" role="group" aria-label="Таймфрейм"><button type="button" data-tf="15m">15m</button><button type="button" data-tf="1h">1h</button><button type="button" data-tf="4h">4h</button><button type="button" data-tf="1d">1d</button></div>
     <label class="ctl">RR <select id="rr" aria-label="Risk/Reward"><option value="1.5">1.5</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+    <label class="ctl">Комиссия <select id="fee" aria-label="Комиссия"></select></label>
+    <label class="chk"><input type="checkbox" id="grid"> Тор</label>
     <label class="btn" for="file">Дерек жүктеу</label>
     <input id="file" type="file" accept=".json,.csv,application/json,text/csv" hidden>
   </div>
@@ -155,7 +157,6 @@ html.paper #chartWrap {
     <div id="colorPop" hidden>
       <label>Өсу шамы <input type="color" data-key="up"></label>
       <label>Түсу шамы <input type="color" data-key="down"></label>
-      <label>График фоны <input type="color" data-key="chart"></label>
       <label>Тейк (TP) <input type="color" data-key="tp"></label>
       <label>Стоп (SL) <input type="color" data-key="sl"></label>
       <button class="btn reset" id="colorReset" type="button">Тақырыптың түстеріне қайту</button>
@@ -177,7 +178,7 @@ html.paper #chartWrap {
       <div class="statGrid">
         <div class="stat"><div class="v" id="stN">–</div><div class="l">Жабылған мәміле</div></div>
         <div class="stat"><div class="v" id="stWin">–</div><div class="l">Winrate</div></div>
-        <div class="stat"><div class="v" id="stExp">–</div><div class="l">Expectancy, R</div></div>
+        <div class="stat"><div class="v" id="stExp">–</div><div class="l" id="stExpL">Expectancy, R</div></div>
         <div class="stat"><div class="v" id="stDD">–</div><div class="l">Ең терең просадка, R</div></div>
       </div>
       <svg class="eq" id="equity" viewBox="0 0 300 54" preserveAspectRatio="none" role="img" aria-label="Жиынтық R қисығы"></svg>
