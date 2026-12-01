@@ -1,4 +1,4 @@
-"""Тест үшін ұзақ жасанды дерек жасайды (нақты нарық емес!): 15m → 1h, 4h.
+"""Тест үшін ұзақ жасанды дерек жасайды (нақты нарық емес!): 15m → 1h, 4h, 1d.
 Мақсаты: құбырдың жұмыс істеуін және look-ahead/leak жоқ екенін тексеру.
 Қолдану: python tests/demo_data.py <шығыс қалта> [шам саны]   (Node.js керек)"""
 import json
@@ -28,7 +28,7 @@ def main():
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 60000
     for seed, sym in [(3, "AAAUSDT"), (11, "BBBUSDT")]:
         rows = json.loads(subprocess.run(["node", "-e", JS, str(ROOT / "js" / "engine.js"), str(seed), str(n)], capture_output=True, text=True, check=True).stdout)
-        for tf, sec in [("15m", 900), ("1h", 3600), ("4h", 14400)]:
+        for tf, sec in [("15m", 900), ("1h", 3600), ("4h", 14400), ("1d", 86400)]:
             (out / f"{sym}_{tf}.json").write_text(json.dumps(resample(rows, sec) if sec != 900 else rows, separators=(",", ":")))
     print("дайын:", out)
 

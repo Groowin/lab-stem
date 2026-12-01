@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import backtest as bt  # noqa: E402
 import engine as eng  # noqa: E402
 
 TF_SEC = {"1m": 60, "5m": 300, "15m": 900, "30m": 1800, "1h": 3600, "2h": 7200, "4h": 14400, "1d": 86400}
@@ -29,8 +30,11 @@ def _sign(x):
 
 def prep_htf(c, tf):
     """HTF үшін бір рет есептелетін қатарлар (бәрі себептік: тек өткенге қарайды)."""
-    return {"tf": tf, "sec": TF_SEC[tf], "t": c["t"], "c": c["c"], "h": c["h"], "l": c["l"],
-            "ema50": eng.ema_series(c["c"], 50), "ema200": eng.ema_series(c["c"], 200), "atr": eng.atr_series(c, 14)}
+    out = {"tf": tf, "sec": TF_SEC[tf], "t": c["t"], "c": c["c"], "h": c["h"], "l": c["l"],
+           "ema50": eng.ema_series(c["c"], 50), "ema200": eng.ema_series(c["c"], 200), "atr": eng.atr_series(c, 14)}
+    if tf == "1d":                                            # күндік тренд жүйесінің (Donchian ансамблі) күйі
+        out["donch"] = bt.raw_donchian({"h": c["h"], "l": c["l"], "c": c["c"]})
+    return out
 
 
 def htf_features(htf, t_close, d):
@@ -39,12 +43,17 @@ def htf_features(htf, t_close, d):
     idx = bisect.bisect_right(htf["t"], t_close - htf["sec"]) - 1
     nan = float("nan")
     if idx < 200:
-        return {p + "ema_side": nan, p + "ema_stack": nan, p + "range_pos": nan, p + "mom": nan}
+        r = {p + "ema_side": nan, p + "ema_stack": nan, p + "range_pos": nan, p + "mom": nan}
+        if "donch" in htf:
+            r[p + "donch_align"] = nan
+        return r
     cl = htf["c"][idx]
     lo, hi = min(htf["l"][idx - 49: idx + 1]), max(htf["h"][idx - 49: idx + 1])
     pos = (cl - lo) / (hi - lo) if hi > lo else 0.5
     a = htf["atr"][idx]
+    extra = {p + "donch_align": (htf["donch"][idx] if d > 0 else 1 - htf["donch"][idx])} if "donch" in htf else {}
     return {
+        **extra,
         p + "ema_side": _sign(cl - htf["ema50"][idx]) * d,
         p + "ema_stack": _sign(htf["ema50"][idx] - htf["ema200"][idx]) * d,
         p + "range_pos": (1 - pos) if d > 0 else pos,           # long үшін discount, short үшін premium → жоғары мән

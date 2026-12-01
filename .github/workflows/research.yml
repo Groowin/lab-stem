@@ -1,0 +1,59 @@
+name: Зерттеу (ICT + күндік тренд)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ml/**", ".github/workflows/research.yml", "fetch_data.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research
+  cancel-in-progress: true
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Кітапханалар
+        run: pip install numpy pandas scikit-learn lightgbm
+      - name: Дерек жүктеу (Binance)
+        run: |
+          S="BTCUSDT ETHUSDT SOLUSDT BNBUSDT"
+          python fetch_data.py --symbols $S --tfs 1d  --days 3000
+          python fetch_data.py --symbols $S --tfs 1h  --days 1500
+          python fetch_data.py --symbols $S --tfs 15m --days 1500
+      - name: Зерттеу есебі
+        run: |
+          mkdir -p /tmp/out
+          {
+            echo "Жасалды: $(date -u '+%Y-%m-%d %H:%M UTC'), commit ${GITHUB_SHA::7}"
+            echo; echo "######## 1) Тұрақты RR, комиссия 6 bps бір жақты ########"
+            python ml/extract.py --base 15m 1h --target fixed --out data/setups_fixed.csv
+            python ml/explore.py --setups data/setups_fixed.csv
+            echo; echo "######## 2) Ликвидтік тейк ########"
+            python ml/extract.py --base 15m 1h --target liquidity --out data/setups_liq.csv
+            python ml/explore.py --setups data/setups_liq.csv
+            echo; echo "######## 3) ML walk-forward (тұрақты RR) ########"
+            python ml/train.py --setups data/setups_fixed.csv --report /tmp/out/ml_fixed.json
+            echo; echo "######## 4) ML walk-forward (ликвидтік тейк) ########"
+            python ml/train.py --setups data/setups_liq.csv --report /tmp/out/ml_liq.json
+          } > /tmp/out/report.txt 2>&1 || true
+          tail -n 5 /tmp/out/report.txt
+      - name: Есепті research-output тармағына жариялау
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan research-output
+          git rm -rf -q . 
+          cp /tmp/out/* .
+          git add report.txt ml_fixed.json ml_liq.json
+          git commit -q -m "Зерттеу есебі $(date -u +%F)"
+          git push --force origin research-output

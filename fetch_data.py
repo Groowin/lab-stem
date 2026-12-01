@@ -96,8 +96,21 @@ def main(argv=None):
     if not manifest:
         print("Ешқандай дерек жүктелмеді. Интернетті тексер немесе VPN қос (Binance кейбір елдерде бұғатталған).")
         return 1
-    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
-    print(f"Дайын: {len(manifest)} файл. Енді сайтты ашу үшін: python -m http.server 8000")
+    # бұрынғы manifest-пен біріктіреміз: әр таймфреймді бөлек жүктесе де тізім толық қалады
+    mpath = OUT / "manifest.json"
+    merged = {}
+    if mpath.exists():
+        try:
+            for m in json.loads(mpath.read_text(encoding="utf-8")):
+                if (OUT / m["file"]).exists():
+                    merged[(m["symbol"], m["tf"])] = m
+        except (ValueError, KeyError, TypeError):
+            pass
+    for m in manifest:
+        merged[(m["symbol"], m["tf"])] = m
+    allm = sorted(merged.values(), key=lambda m: (m["symbol"], TF_SECONDS[m["tf"]]))
+    mpath.write_text(json.dumps(allm, indent=1), encoding="utf-8")
+    print(f"Дайын: {len(manifest)} файл жүктелді, manifest-те барлығы {len(allm)}. Енді сайтты ашу үшін: python -m http.server 8000")
     return 0
 
 
