@@ -39,9 +39,10 @@ tbody tr.total td { font-weight:600; border-top:2px solid var(--line); }
 .bar { position:relative; width:64px; height:6px; background:var(--grid); border-radius:3px; overflow:hidden; }
 .bar i { position:absolute; left:0; top:0; bottom:0; background:var(--accent); }
 .pos small { color:var(--muted); font-size:12px; }
-.up { color:var(--up); } .down { color:var(--down); }
+.up { color:var(--up); } .down { color:var(--down); } .hintc { color:var(--muted); }
 .hint { color:var(--muted); font-size:12.5px; margin:8px 0 0; max-width:80ch; }
 .pick { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin:6px 0 10px; }
+input[type=number] { height:32px; width:120px; padding:0 10px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--ink); font:inherit; }
 select { height:32px; padding:0 10px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--ink); font:inherit; }
 .legend { display:flex; flex-wrap:wrap; gap:6px 18px; color:var(--muted); }
 .legend span::before { content:""; display:inline-block; width:14px; height:3px; margin-right:6px; vertical-align:middle; background:var(--c); border-radius:2px; }
@@ -52,7 +53,7 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
 .note p { margin:0 0 6px; } .note p:last-child { margin:0; }
 @media (max-width:700px) {
   main { padding:14px 12px 32px; } .top { padding:10px 12px; } #eq { height:260px; } .top .upd { margin-left:0; width:100%; }
-  th, td { padding:8px 7px; } #sigTable .bar { display:none; } .pos { min-width:0; gap:4px; }
+  th, td { padding:8px 7px; } #sigTable .bar { display:none; } #cTable th:nth-child(4), #cTable td:nth-child(4) { display:none; } .pos { min-width:0; gap:4px; }
   #sigTable th:nth-child(3), #sigTable td:nth-child(3), #mTable th:nth-child(3), #mTable td:nth-child(3), #mTable th:nth-child(7), #mTable td:nth-child(7) { display:none; }
 }
 </style>
@@ -75,6 +76,17 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
     <tbody></tbody>
   </table></div>
   <p class="hint">Көрсеткіш алдыңғы күнмен салыстырылады: ▲ позицияны көтеру, ▼ азайту. Позиция өлшемі тек сигнал ауысқанда немесе есептік мән 20%-дан артық өзгергенде қайта қаралады, сондықтан көп күн бойы өзгермей тұруы қалыпты.</p>
+
+  <h2>Портфель калькуляторы</h2>
+  <div class="pick">
+    <label>Капитал, USDT <input id="capIn" type="number" min="0" step="100" value="1000" inputmode="decimal"></label>
+    <label>Стратегия <select id="calcStrat" aria-label="Стратегия"></select></label>
+  </div>
+  <div class="wrap"><table id="cTable" aria-label="Портфель калькуляторы">
+    <thead><tr><th>Актив</th><th>Үлес</th><th>Мақсат, USDT</th><th>Саны</th><th>Кешегіден</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="hint">Капитал активтерге тең бөлінеді, әр бөлік өз сигналына сәйкес нарықта тұрады. Spot үшін үлес 100%-бен шектелген (тарихи тест 2× дейін қолданған, сондықтан нақты нәтиже өзгеше болуы мүмкін). «Кешегіден» — кешегі мақсатпен салыстыру. Өз позицияңмен салыстырып ал.</p>
 
   <h2>Нәтиже тарихта</h2>
   <div class="pick">
@@ -146,6 +158,30 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
     });
     if (R.portfolio) rows.push('<tr class="total"><td>Портфель (тең салмақ)</td><td></td><td></td><td>' + cell(R.portfolio.signals[S[1]]) + '</td><td>' + cell(R.portfolio.signals[S[0]]) + '</td></tr>');
     $('#sigTable tbody').innerHTML = rows.join('');
+
+    // ---- портфель калькуляторы
+    var calc = { cap: 1000, strat: S[1] };
+    try { var cs = JSON.parse(localStorage.getItem('ictlab.calc')); if (cs) { if (cs.cap >= 0) calc.cap = cs.cap; if (S.indexOf(cs.strat) >= 0) calc.strat = cs.strat; } } catch (e) {}
+    $('#capIn').value = calc.cap;
+    $('#calcStrat').innerHTML = S.map(function (n) { return '<option value="' + n + '">' + NAMES[n] + '</option>'; }).join('');
+    $('#calcStrat').value = calc.strat;
+    var usd = function (x) { return x.toLocaleString('en-US', { maximumFractionDigits: 0 }); };
+    function renderCalc() {
+      var slice = calc.cap / syms.length, tot = 0;
+      var rws = syms.map(function (k) {
+        var x = R.symbols[k], sg = x.signals[calc.strat];
+        var e = Math.min(sg.exposure, 1), pe = Math.min(sg.prev_exposure, 1);
+        var tgt = slice * e, d = tgt - slice * pe; tot += tgt;
+        var act = Math.abs(d) < 0.01 * slice ? '<span class="hintc">өзгеріссіз</span>' : d > 0 ? '<span class="up">сатып ал +' + usd(d) + '</span>' : '<span class="down">сат −' + usd(-d) + '</span>';
+        return '<tr><td>' + k.replace('USDT', '') + '</td><td>' + pct(e) + '</td><td>' + usd(tgt) + '</td><td>' + (tgt / x.close).toLocaleString('en-US', { maximumFractionDigits: x.close >= 1000 ? 4 : 2 }) + '</td><td>' + act + '</td></tr>';
+      });
+      rws.push('<tr class="total"><td>Кэш</td><td>' + pct(calc.cap ? 1 - tot / calc.cap : 0) + '</td><td>' + usd(calc.cap - tot) + '</td><td></td><td></td></tr>');
+      $('#cTable tbody').innerHTML = rws.join('');
+    }
+    function saveCalc() { try { localStorage.setItem('ictlab.calc', JSON.stringify(calc)); } catch (e) {} }
+    $('#capIn').addEventListener('input', function (e) { calc.cap = Math.max(0, Number(e.target.value) || 0); saveCalc(); renderCalc(); });
+    $('#calcStrat').addEventListener('change', function (e) { calc.strat = e.target.value; saveCalc(); renderCalc(); });
+    renderCalc();
 
     // ---- таңдау
     var sel = $('#scope');
