@@ -109,7 +109,7 @@
     return res;
   }
 
-  var NAMES = { ifvg: 'IFVG', ob: 'OB', turtle: 'Turtle' };
+  var NAMES = { ifvg: 'IFVG', ob: 'OB', turtle: 'Turtle', ict: 'ICT' };
 
   function simulate(c, ents, atr, rr, model) {
     var n = c.length, free = -1, trades = [], pending = [], maxHold = 96, id = 1;
@@ -117,37 +117,37 @@
     ents.forEach(function (e) {
       var i = e.i;
       if (i <= free) return;
-      var d = e.dir, sl = e.sl, fill = null, entry, risk, tp, j;
+      var d = e.dir, sl = e.sl, fill = null, entry, risk, tp, j, rrE = e.rr || rr;
       if (e.entry === null) {
         if (i + 1 >= n) return;
         fill = i + 1; entry = c[fill].open;
         if ((d > 0 && entry <= sl) || (d < 0 && entry >= sl)) return;
       } else {
-        entry = e.entry; risk = Math.abs(entry - sl); tp = entry + d * rr * risk;
+        entry = e.entry; risk = Math.abs(entry - sl); tp = entry + d * rrE * risk;
         var cancelled = false;
         for (j = i + 1; j < Math.min(i + 1 + e.valid, n); j++) {
           if ((d > 0 && c[j].low <= entry) || (d < 0 && c[j].high >= entry)) { fill = j; break; }
           if ((d > 0 && c[j].high >= tp) || (d < 0 && c[j].low <= tp)) { cancelled = true; break; }
         }
         if (fill === null) {
-          if (!cancelled && i + 1 + e.valid > n) pending.push(build(e, atr, rr, model, id++, entry, sl, tp, risk, null, null, null, 'pending', null));
+          if (!cancelled && i + 1 + e.valid > n) pending.push(build(e, atr, rrE, e.model || model, id++, entry, sl, tp, risk, null, null, null, 'pending', null));
           return;
         }
       }
-      risk = Math.abs(entry - sl); tp = entry + d * rr * risk;
+      risk = Math.abs(entry - sl); tp = entry + d * rrE * risk;
       var r = null, ex = null, px = null, status = null, last = Math.min(fill + maxHold, n);
       for (j = fill; j < last; j++) {
         var hitSl = d > 0 ? c[j].low <= sl : c[j].high >= sl;
         var hitTp = d > 0 ? c[j].high >= tp : c[j].low <= tp;
         if (hitSl) { r = -1; ex = j; px = sl; status = 'loss'; break; }
-        if (hitTp && !(j === fill && e.entry !== null)) { r = rr; ex = j; px = tp; status = 'win'; break; }
+        if (hitTp && !(j === fill && e.entry !== null)) { r = rrE; ex = j; px = tp; status = 'win'; break; }
       }
       if (ex === null) {
         if (fill + maxHold > n) { status = 'open'; ex = null; free = n; }
         else { j = last - 1; ex = j; px = c[j].close; r = d * (px - entry) / risk; status = 'timeout'; }
       }
       if (ex !== null) free = ex;
-      trades.push(build(e, atr, rr, model, id++, entry, sl, tp, risk, fill, ex, px, status, r));
+      trades.push(build(e, atr, rrE, e.model || model, id++, entry, sl, tp, risk, fill, ex, px, status, r));
     });
     return { trades: trades, pending: pending };
   }
@@ -155,9 +155,9 @@
   function build(e, atr, rr, model, id, entry, sl, tp, risk, fill, ex, px, status, r) {
     var a = atr[e.i], z = e.zone;
     return {
-      id: id, model: model, modelName: NAMES[model], dir: e.dir > 0 ? 'long' : 'short', status: status,
+      id: id, model: model, modelName: NAMES[model] || model, dir: e.dir > 0 ? 'long' : 'short', status: status,
       createdIdx: e.i, fillIdx: fill, exitIdx: ex, exitPrice: px, entry: entry, sl: sl, tp: tp, rr: rr, risk: risk, atrAt: a, r: r,
-      swingIdx: z ? z.i0 : (e.swingIdx !== undefined ? e.swingIdx : e.i), sweepIdx: e.i, level: e.level,
+      swingIdx: z ? z.i0 : (e.swingIdx !== undefined ? e.swingIdx : e.i), sweepIdx: e.sweepIdx !== undefined ? e.sweepIdx : e.i, level: e.level,
       fvg: z ? { i0: z.i0, i1: e.i, lo: z.lo, hi: z.hi, size: z.hi - z.lo } : null,
       score: null, feats: { fvgAtr: z ? (z.hi - z.lo) / a : 0, depthAtr: 0, trend: 0.5 }
     };
@@ -171,5 +171,5 @@
     return out;
   }
 
-  return { detect: detect, entriesIfvg: entriesIfvg, entriesTurtle: entriesTurtle, entriesOb: entriesOb, NAMES: NAMES };
+  return { simulate: simulate, swings: swings, detect: detect, entriesIfvg: entriesIfvg, entriesTurtle: entriesTurtle, entriesOb: entriesOb, NAMES: NAMES };
 });
