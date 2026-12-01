@@ -17,7 +17,7 @@
   var TFS = ['15m', '1h', '4h', '1d'];
 
   /* ---------- күй ---------- */
-  var state = { theme: 'light', custom: {}, rr: 2, fee: 'none', model: 'ict', grid: false, sym: 'BTCUSDT', tf: '1h', label: '', demo: true, candles: [], res: null, stats: null, selectedId: null, files: [], manifest: [] };
+  var state = { theme: 'light', custom: {}, rr: 2, fee: 'none', live: true, model: 'ict', grid: false, sym: 'BTCUSDT', tf: '1h', label: '', demo: true, candles: [], res: null, stats: null, selectedId: null, files: [], manifest: [] };
   var STORE = 'ictlab.v1';
   function load() {
     try {
@@ -26,13 +26,13 @@
       if (s.custom) { state.custom = s.custom; delete state.custom.chart; }
       if ([1.5, 2, 3].indexOf(s.rr) >= 0) state.rr = s.rr;
       if (FEES[s.fee]) state.fee = s.fee;
-      state.grid = !!s.grid;
+      state.grid = !!s.grid; if (s.live === false) state.live = false;
       if (MODELS[s.model]) state.model = s.model;
       if (typeof s.sym === 'string') state.sym = s.sym;
       if (TFS.indexOf(s.tf) >= 0) state.tf = s.tf;
     } catch (e) {}
   }
-  function save() { try { localStorage.setItem(STORE, JSON.stringify({ theme: state.theme, custom: state.custom, rr: state.rr, fee: state.fee, model: state.model, grid: state.grid, sym: state.sym, tf: state.tf })); } catch (e) {} }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify({ theme: state.theme, custom: state.custom, rr: state.rr, fee: state.fee, model: state.model, live: state.live, grid: state.grid, sym: state.sym, tf: state.tf })); } catch (e) {} }
 
   function colors() { return Object.assign({}, THEMES[state.theme], state.custom); }
   function hexToRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
@@ -327,10 +327,85 @@
     series.setData(candles.map(function (b) { return { time: b.time, open: b.open, high: b.high, low: b.low, close: b.close }; }));
     renderLegend(candles[candles.length - 1], candles[candles.length - 2]);
     recompute();
-    var t = state.selectedId !== null ? findTrade(state.selectedId) : null;
-    if (t) select(t.id, true);
-    else chart.timeScale().setVisibleLogicalRange({ from: candles.length - 160, to: candles.length + 24 });
+    chart.timeScale().setVisibleLogicalRange({ from: candles.length - 160, to: candles.length + 24 });
+    liveStart();
   }
+
+  /* ---------- «соңғы шамға өту» көрсеткісі ---------- */
+  var toLatest = $('#toLatest');
+  chart.timeScale().subscribeVisibleLogicalRangeChange(function (r) {
+    toLatest.hidden = !r || !state.candles.length || r.to >= state.candles.length;
+  });
+  toLatest.addEventListener('click', function () { chart.timeScale().scrollToRealTime(); });
+
+  /* ---------- тікелей режим: Binance REST + WebSocket (кілт керек емес) ---------- */
+  var TFSEC = { '15m': 900, '1h': 3600, '4h': 14400, '1d': 86400 };
+  var live = { ws: null, timer: null, key: '' };
+  function liveActive() { return state.live && !state.demo && /^[A-Z0-9]+$/.test(state.sym) && state.sym !== 'demo' && !!TFSEC[state.tf]; }
+  function setDot(on, msg) {
+    var d = $('#liveDot'); d.hidden = !liveActive();
+    d.className = 'liveDot' + (on ? ' on' : ''); d.title = on ? 'Binance-пен тікелей байланыс' : (msg || 'Тікелей байланыс жоқ');
+  }
+  function liveStop() {
+    if (live.ws) { try { live.ws.onclose = null; live.ws.close(); } catch (e) {} live.ws = null; }
+    clearTimeout(live.timer); live.key = '';
+  }
+  function barFrom(k) { return { time: Math.floor(k[0] / 1000), open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] }; }
+  function plot(b) { return { time: b.time, open: b.open, high: b.high, low: b.low, close: b.close }; }
+  function liveStart() {
+    liveStop(); setDot(false);
+    if (!liveActive() || !state.candles.length) return;
+    var sym = state.sym, tf = state.tf, key = sym + tf; live.key = key;
+    var last = state.candles[state.candles.length - 1];
+    fetch('https://data-api.binance.vision/api/v3/klines?symbol=' + sym + '&interval=' + tf + '&startTime=' + (last.time * 1000) + '&limit=1000')
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (rows) {
+        if (live.key !== key) return;
+        var now = Date.now(), c = state.candles, changed = false, forming = null;
+        rows.forEach(function (k) {
+          var b = barFrom(k);
+          if (k[6] >= now) { forming = b; return; }
+          if (b.time === c[c.length - 1].time) { c[c.length - 1] = b; }
+          else if (b.time > c[c.length - 1].time) { c.push(b); changed = true; }
+        });
+        if (changed) {
+          c.forEach(function (b, i) { state.timeIndex[b.time] = i; });
+          series.setData(c.map(plot)); recompute();
+        }
+        if (forming) series.update(plot(forming));
+        renderLegend(forming || c[c.length - 1], c[c.length - 1]);
+        openSocket(sym, tf, key);
+      })
+      .catch(function (e) { if (window.console) console.warn('live:', e); setDot(false, 'Binance қолжетімсіз — сақталған дерек көрсетілуде'); });
+  }
+  function openSocket(sym, tf, key) {
+    var ws;
+    try { ws = new WebSocket('wss://data-stream.binance.vision/ws/' + sym.toLowerCase() + '@kline_' + tf); } catch (e) { return; }
+    live.ws = ws;
+    ws.onopen = function () { if (live.key === key) setDot(true); };
+    ws.onmessage = function (ev) {
+      if (live.key !== key) return;
+      var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (!m.k) return;
+      var b = { time: Math.floor(m.k.t / 1000), open: +m.k.o, high: +m.k.h, low: +m.k.l, close: +m.k.c, volume: +m.k.v };
+      var c = state.candles, lastT = c[c.length - 1].time;
+      if (b.time < lastT) return;
+      series.update(plot(b));
+      renderLegend(b, b.time === lastT ? c[c.length - 2] : c[c.length - 1]);
+      if (m.k.x) {                                    // шам жабылды: детекторға тек жабылған шамдар беріледі
+        if (b.time === lastT) c[c.length - 1] = b; else c.push(b);
+        state.timeIndex[b.time] = c.length - 1;
+        recompute();
+      }
+    };
+    ws.onclose = function () {
+      if (live.key !== key) return;
+      setDot(false, 'Байланыс үзілді, қайта қосылуда…');
+      live.timer = setTimeout(function () { if (live.key === key) liveStart(); }, 5000);
+    };
+    ws.onerror = function () { try { ws.close(); } catch (e) {} };
+  }
+  $('#live').addEventListener('change', function (e) { state.live = e.target.checked; save(); if (state.live) liveStart(); else { liveStop(); setDot(false); } });
 
   function notice(msg) {
     var n = $('#notice');
@@ -393,7 +468,7 @@
   /* ---------- іске қосу ---------- */
   load(); $('#rr').value = String(state.rr);
   $('#fee').innerHTML = Object.keys(FEES).map(function (k) { return '<option value="' + k + '">' + FEES[k].name + '</option>'; }).join('');
-  $('#fee').value = state.fee;
+  $('#fee').value = state.fee; $('#live').checked = state.live;
   $('#model').innerHTML = Object.keys(MODELS).map(function (k) { return '<option value="' + k + '">' + MODELS[k] + '</option>'; }).join('');
   $('#model').value = state.model;
   buildSwatches(); fillSymbols(); applyTheme(); markTfs();
@@ -408,5 +483,5 @@
       }).catch(function () {});
   }
 
-  window.__ictlab = { state: state, select: select, applyTheme: applyTheme, setData: setData, setTheme: function (k) { state.theme = k; state.custom = {}; applyTheme(); } };
+  window.__ictlab = { chart: chart, state: state, select: select, applyTheme: applyTheme, setData: setData, setTheme: function (k) { state.theme = k; state.custom = {}; applyTheme(); } };
 })();

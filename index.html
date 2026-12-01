@@ -46,7 +46,7 @@ select:hover, .btn:hover { border-color:var(--muted); }
 #tfs button[aria-pressed="true"] { background:var(--accent); color:#fff; }
 #tfs button:disabled { color:var(--muted); opacity:.45; cursor:not-allowed; }
 .chk { display:flex; align-items:center; gap:6px; color:var(--muted); cursor:pointer; }
-.themes { margin-left:auto; display:flex; align-items:center; gap:10px; position:relative; }
+.themes { margin-left:auto;  display:flex; align-items:center; gap:10px; position:relative; }
 #themeName { color:var(--muted); min-width:5ch; text-align:right; }
 #swatches { display:flex; gap:7px; }
 .sw {
@@ -54,8 +54,21 @@ select:hover, .btn:hover { border-color:var(--muted); }
   box-shadow:0 0 0 1px var(--line);
 }
 .sw[aria-pressed="true"] { box-shadow:0 0 0 2px var(--panel), 0 0 0 4px var(--accent); }
+.liveDot { width:9px; height:9px; border-radius:50%; background:var(--muted); display:inline-block; }
+.liveDot.on { background:var(--up); box-shadow:0 0 0 3px color-mix(in srgb, var(--up) 25%, transparent); }
+.btn.icon { padding:0; width:34px; justify-content:center; }
+#toLatest {
+  position:absolute; right:74px; bottom:34px; z-index:6; width:30px; height:30px; padding:0; display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--line); border-radius:50%; background:var(--panel); color:var(--ink); cursor:pointer; opacity:.9;
+  box-shadow:0 2px 8px rgba(0,0,0,.14);
+}
+#toLatest:hover { border-color:var(--accent); color:var(--accent); opacity:1; }
+#toLatest[hidden] { display:none; }
+#colorPop hr { border:0; border-top:1px solid var(--line); margin:8px 0; }
+#colorPop select { height:28px; }
+#colorPop .btn.reset { justify-content:center; cursor:pointer; }
 #colorPop {
-  position:absolute; right:0; top:42px; z-index:20; width:260px; padding:14px; background:var(--panel);
+  position:absolute; right:0; top:42px; z-index:20; width:290px; padding:14px; background:var(--panel);
   border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 28px rgba(0,0,0,.18);
 }
 #colorPop[hidden] { display:none; }
@@ -142,25 +155,30 @@ select:hover, .btn:hover { border-color:var(--muted); }
   <div class="brand">ICT Signal Lab</div>
   <a class="navlink" href="strategies.html">Стратегиялар</a>
   <div class="controls">
-    <label class="ctl">Символ <select id="symbol" aria-label="Символ"></select></label>
+    <select id="symbol" aria-label="Символ"></select>
     <div id="tfs" role="group" aria-label="Таймфрейм"><button type="button" data-tf="15m">15m</button><button type="button" data-tf="1h">1h</button><button type="button" data-tf="4h">4h</button><button type="button" data-tf="1d">1d</button></div>
-    <label class="ctl">Модель <select id="model" aria-label="Кіру моделі"></select></label>
-    <label class="ctl">RR <select id="rr" aria-label="Risk/Reward"><option value="1.5">1.5</option><option value="2" selected>2</option><option value="3">3</option></select></label>
-    <label class="ctl">Комиссия <select id="fee" aria-label="Комиссия"></select></label>
-    <label class="chk"><input type="checkbox" id="grid"> Тор</label>
-    <label class="btn" for="file">Дерек жүктеу</label>
-    <input id="file" type="file" accept=".json,.csv,application/json,text/csv" hidden>
+    <select id="model" aria-label="Кіру моделі"></select>
+    <span id="liveDot" class="liveDot" title="" hidden></span>
   </div>
   <div class="themes">
-    <span id="themeName"></span>
-    <div id="swatches" role="group" aria-label="Тақырып"></div>
-    <button class="btn" id="colorBtn" type="button" aria-expanded="false" aria-controls="colorPop">Түстер</button>
+    <button class="btn icon" id="colorBtn" type="button" aria-expanded="false" aria-controls="colorPop" aria-label="Баптаулар" title="Баптаулар">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+    </button>
     <div id="colorPop" hidden>
+      <label>Тақырып <span id="swatches" role="group" aria-label="Тақырып"></span></label>
+      <label>RR <select id="rr" aria-label="Risk/Reward"><option value="1.5">1.5</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+      <label>Комиссия <select id="fee" aria-label="Комиссия"></select></label>
+      <label>Тікелей режим (Binance) <input type="checkbox" id="live"></label>
+      <label>Тор <input type="checkbox" id="grid"></label>
+      <hr>
       <label>Өсу шамы <input type="color" data-key="up"></label>
       <label>Түсу шамы <input type="color" data-key="down"></label>
       <label>Тейк (TP) <input type="color" data-key="tp"></label>
       <label>Стоп (SL) <input type="color" data-key="sl"></label>
-      <button class="btn reset" id="colorReset" type="button">Тақырыптың түстеріне қайту</button>
+      <button class="btn reset" id="colorReset" type="button">Түстерді тақырыпқа қайтару</button>
+      <label class="btn reset" for="file">Өз деректі жүктеу (CSV/JSON)</label>
+      <input id="file" type="file" accept=".json,.csv,application/json,text/csv" hidden>
+      <span id="themeName" hidden></span>
     </div>
   </div>
 </header>
@@ -171,16 +189,19 @@ select:hover, .btn:hover { border-color:var(--muted); }
     <div id="chartWrap">
       <div id="legend"></div>
       <div id="chart"></div>
+      <button id="toLatest" type="button" aria-label="Соңғы шамға өту" title="Соңғы шамға өту" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg>
+      </button>
     </div>
   </section>
 
   <aside class="rail" aria-label="Сигналдар мен статистика">
     <div class="stats">
       <div class="statGrid">
-        <div class="stat"><div class="v" id="stN">–</div><div class="l">Жабылған мәміле</div></div>
+        <div class="stat"><div class="v" id="stN">–</div><div class="l">Мәміле</div></div>
         <div class="stat"><div class="v" id="stWin">–</div><div class="l">Winrate</div></div>
         <div class="stat"><div class="v" id="stExp">–</div><div class="l" id="stExpL">Expectancy, R</div></div>
-        <div class="stat"><div class="v" id="stDD">–</div><div class="l">Ең терең просадка, R</div></div>
+        <div class="stat" hidden><div class="v" id="stDD">–</div></div>
       </div>
       <svg class="eq" id="equity" viewBox="0 0 300 54" preserveAspectRatio="none" role="img" aria-label="Жиынтық R қисығы"></svg>
       <p class="eqLabel" id="eqLabel">Жиынтық R</p>
@@ -191,10 +212,7 @@ select:hover, .btn:hover { border-color:var(--muted); }
       <p id="empty" hidden>Бұл деректе сигнал табылмады. RR мәнін өзгертіп көр немесе басқа дерек жүктеп көр.</p>
     </div>
     <footer class="foot">
-      <p>Тест (4 символ, ~4 жыл, нақты Binance): ешбір модель комиссиядан кейін пайда бермеді. Графиктегі сигналдар — көрнекілік, кеңес емес.</p>
-      <p>Сапа балы — қарапайым эвристика, ықтималдық емес. Кейін ML моделі осының орнына келеді.</p>
-      <p>Демо деректегі нәтиже нақты нарықты көрсетпейді. Бұл қаржы кеңесі емес.</p>
-      <p>График: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a></p>
+      <p>Көрнекілік үшін, қаржы кеңесі емес. Тест нәтижесі: модельдер комиссиядан кейін пайда бермеді.</p>
     </footer>
   </aside>
 </main>
