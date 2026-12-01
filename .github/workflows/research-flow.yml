@@ -1,0 +1,52 @@
+name: Зерттеу (CVD / funding / OI)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ml/flow.py", "ml/fetch_flow.py", "tests/test_flow.py", ".github/workflows/research-flow.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-flow
+  cancel-in-progress: true
+
+jobs:
+  flow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pandas
+      - name: Тест
+        run: python tests/test_flow.py
+      - name: Ағын деректерін жүктеу
+        run: python ml/fetch_flow.py --days 1200 --out data/flow
+      - name: Есеп
+        run: |
+          mkdir -p /tmp/out
+          {
+            echo "Жасалды: $(date -u '+%Y-%m-%d %H:%M UTC'), commit ${GITHUB_SHA::7}"
+            echo; echo "######## НЕГІЗГІ: ұстау 24 сағ ########"
+            python ml/flow.py --data-dir data/flow --hold 24
+            echo; echo "######## ТЕКСЕРУ ҮШІН ҒАНА: ұстау 8 сағ ########"
+            python ml/flow.py --data-dir data/flow --hold 8
+            echo; echo "######## ТЕКСЕРУ ҮШІН ҒАНА: ұстау 72 сағ ########"
+            python ml/flow.py --data-dir data/flow --hold 72
+          } > /tmp/out/report.txt 2>&1 || true
+          tail -n 3 /tmp/out/report.txt
+      - name: Есепті research-flow тармағына жариялау
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan research-flow
+          git rm -rf -q .
+          cp /tmp/out/report.txt .
+          git add report.txt
+          git commit -q -m "Ағын есебі $(date -u +%F)"
+          git push --force origin research-flow
