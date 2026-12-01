@@ -35,7 +35,9 @@ jobs:
           python fetch_data.py --symbols $S --tfs 1h  --days 400
           python fetch_data.py --symbols $S --tfs 15m --days 90
       - name: Тесттер
-        run: python tests/test_backtest.py
+        run: |
+          python tests/test_backtest.py
+          python tests/test_models_parity.py
       - name: Бүгінгі сигналдар мен нәтиже
         run: python ml/signals.py
       - name: Сайтты жинау

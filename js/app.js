@@ -2,7 +2,7 @@
    График, тақырыптар, сигнал тізімі, дерек жүктеу. Сигнал логикасы engine.js ішінде. */
 (function () {
   'use strict';
-  var E = window.ICTEngine, LW = window.LightweightCharts;
+  var E = window.ICTEngine, M = window.ICTModels, LW = window.LightweightCharts;
   var $ = function (s) { return document.querySelector(s); };
   var FONT = '"Onest","Noto Sans","Segoe UI",system-ui,sans-serif';
 
@@ -13,10 +13,11 @@
   };
   var THEME_ORDER = ['light', 'dark'];
   var FEES = { none: { name: 'Комиссиясыз', bps: 0 }, fut: { name: 'Futures 0.06%/жақ', bps: 6 }, spot: { name: 'Spot 0.11%/жақ', bps: 11 } };
+  var MODELS = { ict: 'Sweep + MSS + FVG', ifvg: 'IFVG (инверсия)', ob: 'Order block', turtle: 'Turtle soup (EQH/EQL)' };
   var TFS = ['15m', '1h', '4h', '1d'];
 
   /* ---------- күй ---------- */
-  var state = { theme: 'light', custom: {}, rr: 2, fee: 'none', grid: false, sym: 'BTCUSDT', tf: '1h', label: '', demo: true, candles: [], res: null, stats: null, selectedId: null, files: [], manifest: [] };
+  var state = { theme: 'light', custom: {}, rr: 2, fee: 'none', model: 'ict', grid: false, sym: 'BTCUSDT', tf: '1h', label: '', demo: true, candles: [], res: null, stats: null, selectedId: null, files: [], manifest: [] };
   var STORE = 'ictlab.v1';
   function load() {
     try {
@@ -26,11 +27,12 @@
       if ([1.5, 2, 3].indexOf(s.rr) >= 0) state.rr = s.rr;
       if (FEES[s.fee]) state.fee = s.fee;
       state.grid = !!s.grid;
+      if (MODELS[s.model]) state.model = s.model;
       if (typeof s.sym === 'string') state.sym = s.sym;
       if (TFS.indexOf(s.tf) >= 0) state.tf = s.tf;
     } catch (e) {}
   }
-  function save() { try { localStorage.setItem(STORE, JSON.stringify({ theme: state.theme, custom: state.custom, rr: state.rr, fee: state.fee, grid: state.grid, sym: state.sym, tf: state.tf })); } catch (e) {} }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify({ theme: state.theme, custom: state.custom, rr: state.rr, fee: state.fee, model: state.model, grid: state.grid, sym: state.sym, tf: state.tf })); } catch (e) {} }
 
   function colors() { return Object.assign({}, THEMES[state.theme], state.custom); }
   function hexToRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
@@ -109,7 +111,7 @@
       var list = res.trades.concat(res.pending);
       var drawn = list.filter(function (t) {
         var end = t.exitIdx !== null && t.exitIdx !== undefined ? t.exitIdx : (t.fillIdx !== null ? t.fillIdx : t.createdIdx) + 40;
-        return end >= lo && Math.min(t.fvg.i0, t.swingIdx) <= hi;
+        return end >= lo && Math.min(t.fvg ? t.fvg.i0 : t.swingIdx, t.swingIdx) <= hi;
       });
       drawn.sort(function (a, b) { return (a.id === state.selectedId) - (b.id === state.selectedId); }); // таңдалған — ең үстінде
 
@@ -121,19 +123,19 @@
 
         // FVG
         var fEnd = isPend ? t.createdIdx + o.retraceWindow : t.fillIdx;
-        var fr_ = rect(t.fvg.i0, fEnd, t.fvg.lo, t.fvg.hi);
+        var fr_ = t.fvg ? rect(t.fvg.i0, fEnd, t.fvg.lo, t.fvg.hi) : null;
         var boxes = layer === 'boxes', top = layer === 'labels';
         if (boxes) paint(fr_, rgba(C.fvg, sel ? 0.2 : 0.11), rgba(C.fvg, sel ? 0.75 : 0.4), [3, 3], 1);
-        if (top && fr_ && sel && fr_.w > 30) label('FVG', fr_.x + 4, fr_.y + 11, rgba(C.fvg, 1));
+        if (top && fr_ && sel && fr_.w > 30) label(t.model === 'ob' ? 'OB' : t.model === 'ifvg' ? 'IFVG' : 'FVG', fr_.x + 4, fr_.y + 11, rgba(C.fvg, 1));
 
         // liquidity sweep сызығы
-        var ly = Y(t.level), lx0 = X(t.swingIdx), lx1 = X(t.sweepIdx);
+        var ly = t.level === null ? null : Y(t.level), lx0 = X(t.swingIdx), lx1 = X(t.sweepIdx);
         if (ly !== null && lx0 !== null && lx1 !== null) {
           if (boxes) {
             ctx.save(); ctx.setLineDash([4, 3]); ctx.strokeStyle = rgba(C.muted, sel ? 0.95 : 0.55); ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(lx0, ly); ctx.lineTo(lx1 + sp, ly); ctx.stroke(); ctx.restore();
           }
-          if (top && sel) label(long ? 'SSL sweep' : 'BSL sweep', lx1 - 22, long ? ly + 13 : ly - 5, C.muted);
+          if (top && sel) label(t.model === 'turtle' ? (long ? 'EQL sweep' : 'EQH sweep') : long ? 'SSL sweep' : 'BSL sweep', lx1 - 22, long ? ly + 13 : ly - 5, C.muted);
         }
 
         // TP және SL аймақтары
@@ -156,7 +158,7 @@
         if (tpR && tpR.w > 48 && tpR.h > 16) label(tpTxt, tpR.x + 5, long ? tpR.y + 12 : tpR.y + tpR.h - 5, C.ink);
         if (slR && slR.w > 48 && slR.h > 16) label(slTxt, slR.x + 5, long ? slR.y + slR.h - 5 : slR.y + 12, C.ink);
         if (ey !== null && ex0 !== null && (sel || sp > 7)) {
-          var name = (long ? 'Long' : 'Short') + ' · ' + t.score + (isPend ? ' · күтуде' : '');
+          var name = (long ? 'Long' : 'Short') + (t.score === null ? ' · ' + t.modelName : ' · ' + t.score) + (isPend ? ' · күтуде' : '');
           label(name, ex0 - sp / 2 + 5, long ? ey - 5 : ey + 13, C.ink);
         }
 
@@ -269,16 +271,17 @@
         '<span class="dir ' + t.dir + '" aria-hidden="true">' + (t.dir === 'long' ? '▲' : '▼') + '</span>' +
         '<span class="when"><b>' + (t.dir === 'long' ? 'Long' : 'Short') + '</b><small>' + esc(stamp(at)) + '</small></span>' +
         '<span class="res ' + cls + '">' + RES_TXT[t.status](t) + '</span>' +
-        '<span class="score" title="Сапа балы"><i style="--s:' + t.score + '%"></i>' + t.score + '</span></button>';
+        (t.score === null ? '<span class="score">' + esc(t.modelName) + '</span>' : '<span class="score" title="Сапа балы"><i style="--s:' + t.score + '%"></i>' + t.score + '</span>') + '</button>';
       if (sel) {
         html += '<dl class="detail">' +
           '<dt>Кіру</dt><dd>' + fp(t.entry) + '</dd>' +
           '<dt>Стоп</dt><dd>' + fp(t.sl) + '</dd>' +
           '<dt>Тейк</dt><dd>' + fp(t.tp) + '</dd>' +
           '<dt>Тәуекел</dt><dd>' + (t.risk / t.atrAt).toFixed(1) + ' ATR</dd>' +
+          (t.model ? (t.fvg ? '<dt>Аймақ өлшемі</dt><dd>' + t.feats.fvgAtr.toFixed(2) + ' ATR</dd>' : '') + '</dl>' :
           '<dt>Sweep тереңдігі</dt><dd>' + t.feats.depthAtr.toFixed(2) + ' ATR</dd>' +
           '<dt>FVG өлшемі</dt><dd>' + t.feats.fvgAtr.toFixed(2) + ' ATR</dd>' +
-          '<dt>Тренд сәйкестігі</dt><dd>' + (t.feats.trend === 1 ? 'толық' : t.feats.trend === 0.5 ? 'жартылай' : 'қарсы') + '</dd></dl>';
+          '<dt>Тренд сәйкестігі</dt><dd>' + (t.feats.trend === 1 ? 'толық' : t.feats.trend === 0.5 ? 'жартылай' : 'қарсы') + '</dd></dl>');
       }
       return html + '</li>';
     }).join('');
@@ -296,7 +299,7 @@
     var t = findTrade(id);
     if (t && focus) {
       var end = t.exitIdx !== null ? t.exitIdx : (t.fillIdx !== null ? t.fillIdx : t.createdIdx);
-      chart.timeScale().setVisibleLogicalRange({ from: Math.min(t.swingIdx, t.fvg.i0) - 22, to: end + 36 });
+      chart.timeScale().setVisibleLogicalRange({ from: Math.min(t.swingIdx, t.fvg ? t.fvg.i0 : t.swingIdx) - 22, to: end + 36 });
     }
   }
 
@@ -304,7 +307,7 @@
   function netR(t) { var bps = FEES[state.fee].bps; return typeof t.r === 'number' && bps ? t.r - 2 * bps / 1e4 / (t.risk / t.entry) : t.r; }
   function netTrades(trades) { return trades.map(function (t) { return typeof t.r === 'number' ? Object.assign({}, t, { r: netR(t) }) : t; }); }
   function recompute() {
-    var res = E.detectSignals(state.candles, { rr: state.rr });
+    var res = state.model === 'ict' ? E.detectSignals(state.candles, { rr: state.rr }) : M.detect(state.candles, state.model, { rr: state.rr });
     state.res = res; state.stats = E.computeStats(netTrades(res.trades));
     var c = state.candles;
     series.setMarkers(res.trades.map(function (t) {
@@ -371,6 +374,7 @@
     state.tf = b.dataset.tf; save(); loadSelection();
   });
   $('#rr').addEventListener('change', function (e) { state.rr = Number(e.target.value); save(); recompute(); });
+  $('#model').addEventListener('change', function (e) { state.model = e.target.value; save(); recompute(); });
   $('#fee').addEventListener('change', function (e) { state.fee = e.target.value; save(); recompute(); });
   $('#grid').addEventListener('change', function (e) { state.grid = e.target.checked; save(); applyTheme(); });
 
@@ -390,6 +394,8 @@
   load(); $('#rr').value = String(state.rr);
   $('#fee').innerHTML = Object.keys(FEES).map(function (k) { return '<option value="' + k + '">' + FEES[k].name + '</option>'; }).join('');
   $('#fee').value = state.fee;
+  $('#model').innerHTML = Object.keys(MODELS).map(function (k) { return '<option value="' + k + '">' + MODELS[k] + '</option>'; }).join('');
+  $('#model').value = state.model;
   buildSwatches(); fillSymbols(); applyTheme(); markTfs();
   setData('BTCUSDT · 15m (демо)', E.makeDemoCandles({ seed: 7 }), true);
 

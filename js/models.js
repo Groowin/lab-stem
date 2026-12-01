@@ -1,0 +1,175 @@
+/* ICT Signal Lab — models.js
+   Қосымша кіру модельдері: IFVG (инверсия), Order block, Turtle soup (EQH/EQL).
+   ml/models.py-дың дәл көшірмесі (parity-тест: tests/test_models_parity.py). Look-ahead жоқ.
+   Нәтиже форматы detectSignals-пен бірдей: { trades, pending, opts }. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./engine.js'));
+  else root.ICTModels = factory(root.ICTEngine);
+})(typeof self !== 'undefined' ? self : this, function (E) {
+  'use strict';
+  var RMIN = 0.35, RMAX = 4.0;
+
+  function swings(c, k) {
+    var out = {}, n = c.length;
+    for (var i = 2 * k; i < n; i++) {
+      var m = i - k, isH = true, isL = true;
+      for (var j = 1; j <= k; j++) {
+        if (!(c[m].high > c[m - j].high && c[m].high >= c[m + j].high)) isH = false;
+        if (!(c[m].low < c[m - j].low && c[m].low <= c[m + j].low)) isL = false;
+      }
+      if (isH) (out[i] = out[i] || []).push(['H', m, c[m].high]);
+      if (isL) (out[i] = out[i] || []).push(['L', m, c[m].low]);
+    }
+    return out;
+  }
+  function ok(a) { return a === a && a > 0; }
+
+  function entriesIfvg(c, atr) {
+    var cl = function (i) { return c[i].close; }, res = [], act = [];
+    for (var i = 2; i < c.length; i++) {
+      var a = atr[i];
+      if (!ok(a)) continue;
+      if (c[i].low > c[i - 2].high && c[i].low - c[i - 2].high >= 0.15 * a) act.push({ d: 1, lo: c[i - 2].high, hi: c[i].low, born: i });
+      else if (c[i].high < c[i - 2].low && c[i - 2].low - c[i].high >= 0.15 * a) act.push({ d: -1, lo: c[i].high, hi: c[i - 2].low, born: i });
+      var keep = [];
+      for (var q = 0; q < act.length; q++) {
+        var z = act[q];
+        if (i - z.born > 200) continue;
+        var mid = (z.lo + z.hi) / 2, risk;
+        if (z.born !== i && z.d === 1 && cl(i) < z.lo) {
+          risk = z.hi + 0.1 * a - mid;
+          if (RMIN * a <= risk && risk <= RMAX * a) res.push({ i: i, dir: -1, entry: mid, sl: z.hi + 0.1 * a, valid: 48, zone: { i0: z.born, lo: z.lo, hi: z.hi }, level: null });
+          continue;
+        }
+        if (z.born !== i && z.d === -1 && cl(i) > z.hi) {
+          risk = mid - (z.lo - 0.1 * a);
+          if (RMIN * a <= risk && risk <= RMAX * a) res.push({ i: i, dir: 1, entry: mid, sl: z.lo - 0.1 * a, valid: 48, zone: { i0: z.born, lo: z.lo, hi: z.hi }, level: null });
+          continue;
+        }
+        keep.push(z);
+      }
+      act = keep.slice(-30);
+    }
+    return res;
+  }
+
+  function entriesTurtle(c, atr) {
+    var sw = swings(c, 2), highs = [], lows = [], res = [], n = c.length, tol = 0.1, look = 80;
+    for (var i = 0; i < n; i++) {
+      (sw[i] || []).forEach(function (s) { (s[0] === 'H' ? highs : lows).push([s[1], s[2]]); });
+      var a = atr[i];
+      if (!ok(a) || i + 1 >= n) continue;
+      highs = highs.filter(function (x) { return i - x[0] <= look; });
+      lows = lows.filter(function (x) { return i - x[0] <= look; });
+      var cfg = [[-1, highs], [1, lows]];
+      for (var t = 0; t < 2; t++) {
+        var dr = cfg[t][0], pool = cfg[t][1], lv = pool.map(function (x) { return x[1]; });
+        var eq = lv.filter(function (p, j) { return lv.some(function (q, k) { return k !== j && Math.abs(p - q) <= tol * a; }); });
+        if (!eq.length) continue;
+        var level = dr < 0 ? Math.max.apply(null, eq) : Math.min.apply(null, eq);
+        var hit = dr < 0 ? (c[i].high > level && c[i].close < level) : (c[i].low < level && c[i].close > level);
+        if (!hit) continue;
+        var sl = dr < 0 ? c[i].high + 0.1 * a : c[i].low - 0.1 * a, risk = Math.abs(c[i].close - sl);
+        if (RMIN * a <= risk && risk <= RMAX * a) {
+          var first = pool.filter(function (x) { return Math.abs(x[1] - level) <= tol * a; })[0];
+          res.push({ i: i, dir: dr, entry: null, sl: sl, valid: 1, zone: null, level: level, swingIdx: first ? first[0] : i });
+          if (dr < 0) highs = highs.filter(function (x) { return x[1] < level - tol * a; });
+          else lows = lows.filter(function (x) { return x[1] > level + tol * a; });
+          break;
+        }
+      }
+    }
+    return res;
+  }
+
+  function entriesOb(c, atr) {
+    var sw = swings(c, 2), hi = [], lo = [], res = [];
+    for (var i = 0; i < c.length; i++) {
+      (sw[i] || []).forEach(function (s) { (s[0] === 'H' ? hi : lo).push(s[2]); });
+      hi = hi.slice(-3); lo = lo.slice(-3);
+      var a = atr[i];
+      if (!ok(a) || i < 6) continue;
+      var body = c[i].close - c[i].open, j, mid, sl, zl, zh;
+      if (body >= a && hi.length && c[i].close > Math.max.apply(null, hi)) {
+        for (j = i - 1; j > Math.max(i - 6, 0); j--) if (c[j].close < c[j].open) break;
+        if (j > Math.max(i - 6, 0)) {
+          zl = c[j].low; zh = c[j].high; mid = (zl + zh) / 2; sl = zl - 0.1 * a;
+          if (RMIN * a <= mid - sl && mid - sl <= RMAX * a && c[i].close > mid) res.push({ i: i, dir: 1, entry: mid, sl: sl, valid: 48, zone: { i0: j, lo: zl, hi: zh }, level: null });
+        }
+        hi = [];
+      } else if (-body >= a && lo.length && c[i].close < Math.min.apply(null, lo)) {
+        for (j = i - 1; j > Math.max(i - 6, 0); j--) if (c[j].close > c[j].open) break;
+        if (j > Math.max(i - 6, 0)) {
+          zl = c[j].low; zh = c[j].high; mid = (zl + zh) / 2; sl = zh + 0.1 * a;
+          if (RMIN * a <= sl - mid && sl - mid <= RMAX * a && c[i].close < mid) res.push({ i: i, dir: -1, entry: mid, sl: sl, valid: 48, zone: { i0: j, lo: zl, hi: zh }, level: null });
+        }
+        lo = [];
+      }
+    }
+    return res;
+  }
+
+  var NAMES = { ifvg: 'IFVG', ob: 'OB', turtle: 'Turtle' };
+
+  function simulate(c, ents, atr, rr, model) {
+    var n = c.length, free = -1, trades = [], pending = [], maxHold = 96, id = 1;
+    ents.sort(function (x, y) { return x.i - y.i; });
+    ents.forEach(function (e) {
+      var i = e.i;
+      if (i <= free) return;
+      var d = e.dir, sl = e.sl, fill = null, entry, risk, tp, j;
+      if (e.entry === null) {
+        if (i + 1 >= n) return;
+        fill = i + 1; entry = c[fill].open;
+        if ((d > 0 && entry <= sl) || (d < 0 && entry >= sl)) return;
+      } else {
+        entry = e.entry; risk = Math.abs(entry - sl); tp = entry + d * rr * risk;
+        var cancelled = false;
+        for (j = i + 1; j < Math.min(i + 1 + e.valid, n); j++) {
+          if ((d > 0 && c[j].low <= entry) || (d < 0 && c[j].high >= entry)) { fill = j; break; }
+          if ((d > 0 && c[j].high >= tp) || (d < 0 && c[j].low <= tp)) { cancelled = true; break; }
+        }
+        if (fill === null) {
+          if (!cancelled && i + 1 + e.valid > n) pending.push(build(e, atr, rr, model, id++, entry, sl, tp, risk, null, null, null, 'pending', null));
+          return;
+        }
+      }
+      risk = Math.abs(entry - sl); tp = entry + d * rr * risk;
+      var r = null, ex = null, px = null, status = null, last = Math.min(fill + maxHold, n);
+      for (j = fill; j < last; j++) {
+        var hitSl = d > 0 ? c[j].low <= sl : c[j].high >= sl;
+        var hitTp = d > 0 ? c[j].high >= tp : c[j].low <= tp;
+        if (hitSl) { r = -1; ex = j; px = sl; status = 'loss'; break; }
+        if (hitTp && !(j === fill && e.entry !== null)) { r = rr; ex = j; px = tp; status = 'win'; break; }
+      }
+      if (ex === null) {
+        if (fill + maxHold > n) { status = 'open'; ex = null; free = n; }
+        else { j = last - 1; ex = j; px = c[j].close; r = d * (px - entry) / risk; status = 'timeout'; }
+      }
+      if (ex !== null) free = ex;
+      trades.push(build(e, atr, rr, model, id++, entry, sl, tp, risk, fill, ex, px, status, r));
+    });
+    return { trades: trades, pending: pending };
+  }
+
+  function build(e, atr, rr, model, id, entry, sl, tp, risk, fill, ex, px, status, r) {
+    var a = atr[e.i], z = e.zone;
+    return {
+      id: id, model: model, modelName: NAMES[model], dir: e.dir > 0 ? 'long' : 'short', status: status,
+      createdIdx: e.i, fillIdx: fill, exitIdx: ex, exitPrice: px, entry: entry, sl: sl, tp: tp, rr: rr, risk: risk, atrAt: a, r: r,
+      swingIdx: z ? z.i0 : (e.swingIdx !== undefined ? e.swingIdx : e.i), sweepIdx: e.i, level: e.level,
+      fvg: z ? { i0: z.i0, i1: e.i, lo: z.lo, hi: z.hi, size: z.hi - z.lo } : null,
+      score: null, feats: { fvgAtr: z ? (z.hi - z.lo) / a : 0, depthAtr: 0, trend: 0.5 }
+    };
+  }
+
+  function detect(candles, model, opts) {
+    var rr = (opts && opts.rr) || 2, atr = E.atrSeries(candles, 14);
+    var fn = model === 'ifvg' ? entriesIfvg : model === 'ob' ? entriesOb : entriesTurtle;
+    var out = simulate(candles, fn(candles, atr), atr, rr, model);
+    out.opts = { retraceWindow: 48, rr: rr };
+    return out;
+  }
+
+  return { detect: detect, entriesIfvg: entriesIfvg, entriesTurtle: entriesTurtle, entriesOb: entriesOb, NAMES: NAMES };
+});

@@ -144,6 +144,7 @@ select:hover, .btn:hover { border-color:var(--muted); }
   <div class="controls">
     <label class="ctl">Символ <select id="symbol" aria-label="Символ"></select></label>
     <div id="tfs" role="group" aria-label="Таймфрейм"><button type="button" data-tf="15m">15m</button><button type="button" data-tf="1h">1h</button><button type="button" data-tf="4h">4h</button><button type="button" data-tf="1d">1d</button></div>
+    <label class="ctl">Модель <select id="model" aria-label="Кіру моделі"></select></label>
     <label class="ctl">RR <select id="rr" aria-label="Risk/Reward"><option value="1.5">1.5</option><option value="2" selected>2</option><option value="3">3</option></select></label>
     <label class="ctl">Комиссия <select id="fee" aria-label="Комиссия"></select></label>
     <label class="chk"><input type="checkbox" id="grid"> Тор</label>
@@ -190,6 +191,7 @@ select:hover, .btn:hover { border-color:var(--muted); }
       <p id="empty" hidden>Бұл деректе сигнал табылмады. RR мәнін өзгертіп көр немесе басқа дерек жүктеп көр.</p>
     </div>
     <footer class="foot">
+      <p>Тест (4 символ, ~4 жыл, нақты Binance): ешбір модель комиссиядан кейін пайда бермеді. Графиктегі сигналдар — көрнекілік, кеңес емес.</p>
       <p>Сапа балы — қарапайым эвристика, ықтималдық емес. Кейін ML моделі осының орнына келеді.</p>
       <p>Демо деректегі нәтиже нақты нарықты көрсетпейді. Бұл қаржы кеңесі емес.</p>
       <p>График: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a></p>
@@ -199,6 +201,7 @@ select:hover, .btn:hover { border-color:var(--muted); }
 
 <script src="vendor/lightweight-charts.standalone.production.js"></script>
 <script src="js/engine.js"></script>
+<script src="js/models.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
