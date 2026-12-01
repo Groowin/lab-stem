@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["ml/**", ".github/workflows/research.yml", "fetch_data.py"]
+    paths: ["ml/**", "tests/test_models.py", ".github/workflows/research.yml", "fetch_data.py"]
 
 permissions:
   contents: write
@@ -45,6 +45,10 @@ jobs:
             python ml/train.py --setups data/setups_fixed.csv --report /tmp/out/ml_fixed.json
             echo; echo "######## 4) ML walk-forward (ликвидтік тейк) ########"
             python ml/train.py --setups data/setups_liq.csv --report /tmp/out/ml_liq.json
+            echo; echo "######## 5) Басқа ICT модельдері: IFVG, Turtle soup, Order block (RR 2 және 3) ########"
+            python tests/test_models.py
+            python ml/models.py --base 15m 1h --rr 2
+            python ml/models.py --base 15m 1h --rr 3
           } > /tmp/out/report.txt 2>&1 || true
           tail -n 5 /tmp/out/report.txt
       - name: Есепті research-output тармағына жариялау
