@@ -234,7 +234,147 @@
     return res;
   }
 
-  var NAMES = { ifvg: 'IFVG', ob: 'OB', turtle: 'Turtle', ict: 'ICT', bpr: 'BPR', sb: 'SilverBullet', snr: 'MSNR' };
+  /* ---- Құрылым: BOS / CHoCH (swing k, шам ЖАБЫЛУЫ бойынша) ---- */
+  function structure(c, k) {
+    k = k || 2;
+    var sw = swings(c, k), n = c.length, lastH = null, lastL = null, trend = 0, ev = [];
+    for (var i = 0; i < n; i++) {
+      (sw[i] || []).forEach(function (q) { if (q[0] === 'H') lastH = { idx: q[1], p: q[2], broken: false }; else lastL = { idx: q[1], p: q[2], broken: false }; });
+      if (lastH && !lastH.broken && c[i].close > lastH.p) { ev.push({ i: i, type: trend >= 0 ? 'BOS' : 'CHOCH', dir: 1, ref: lastH, other: lastL }); lastH.broken = true; trend = 1; }
+      else if (lastL && !lastL.broken && c[i].close < lastL.p) { ev.push({ i: i, type: trend <= 0 ? 'BOS' : 'CHOCH', dir: -1, ref: lastL, other: lastH }); lastL.broken = true; trend = -1; }
+    }
+    return ev;
+  }
+  function extreme(c, a, b, hi) { var v = hi ? -Infinity : Infinity; for (var j = a; j <= b; j++) v = hi ? Math.max(v, c[j].high) : Math.min(v, c[j].low); return v; }
+
+  /* CHoCH: бағыт ауысуы. Кіру — бұзушы аяқтың 0.618 қайта қайтуы, стоп — аяқтың бастауы артында */
+  function entriesChoch(c, atr) {
+    var ev = structure(c, 2), res = [];
+    ev.forEach(function (e) {
+      if (e.type !== 'CHOCH' || !e.other) return;
+      var i = e.i, a = atr[i]; if (!ok(a)) return;
+      var d = e.dir, entry, sl, lo, hi, zl, zh;
+      if (d < 0) { hi = Math.max(e.other.p, extreme(c, e.other.idx, i, true)); lo = extreme(c, e.ref.idx, i, false); entry = lo + 0.618 * (hi - lo); sl = hi + 0.1 * a; zl = lo + 0.5 * (hi - lo); zh = lo + 0.79 * (hi - lo); if (!(entry > c[i].close)) return; }
+      else { lo = Math.min(e.other.p, extreme(c, e.other.idx, i, false)); hi = extreme(c, e.ref.idx, i, true); entry = hi - 0.618 * (hi - lo); sl = lo - 0.1 * a; zl = hi - 0.79 * (hi - lo); zh = hi - 0.5 * (hi - lo); if (!(entry < c[i].close)) return; }
+      var risk = Math.abs(entry - sl);
+      if (RMIN * a <= risk && risk <= RMAX * a) res.push({ i: i, dir: d, entry: entry, sl: sl, valid: 36, zone: { i0: e.ref.idx, lo: zl, hi: zh }, level: e.ref.p, swingIdx: e.other.idx, sweepIdx: i });
+    });
+    return res;
+  }
+  /* BOS: тренд жалғасы. Кіру — импульстің 0.5 қайта қайтуы, стоп — импульс бастауы артында */
+  function entriesBos(c, atr) {
+    var ev = structure(c, 2), res = [];
+    ev.forEach(function (e) {
+      if (e.type !== 'BOS' || !e.other) return;
+      var i = e.i, a = atr[i]; if (!ok(a)) return;
+      var d = e.dir, entry, sl, lo, hi, zl, zh;
+      if (d > 0) { lo = e.other.p; hi = extreme(c, e.other.idx, i, true); if (!(hi > lo)) return; entry = hi - 0.5 * (hi - lo); sl = lo - 0.1 * a; zl = hi - 0.62 * (hi - lo); zh = hi - 0.38 * (hi - lo); if (!(entry < c[i].close)) return; }
+      else { hi = e.other.p; lo = extreme(c, e.other.idx, i, false); if (!(hi > lo)) return; entry = lo + 0.5 * (hi - lo); sl = hi + 0.1 * a; zl = lo + 0.38 * (hi - lo); zh = lo + 0.62 * (hi - lo); if (!(entry > c[i].close)) return; }
+      var risk = Math.abs(entry - sl);
+      if (RMIN * a <= risk && risk <= RMAX * a) res.push({ i: i, dir: d, entry: entry, sl: sl, valid: 36, zone: { i0: e.other.idx, lo: zl, hi: zh }, level: e.ref.p, swingIdx: e.other.idx, sweepIdx: i });
+    });
+    return res;
+  }
+
+  /* Fib 141–161 бұрылыс аймағы: A→B импульс, C — қайта қайту (38–79%), D аймағы = C-дан 1.414–1.618·AB (AB=CD кеңеюі).
+     Аймаққа тиіп, одан жоғары/төмен жабылса — бұрылыс (келесі шам ашылуында кіру), стоп — аймақ артында. */
+  function entriesFz(c, atr) {
+    var sw = swings(c, 3), piv = [], res = [], n = c.length, act = null, i, i2;
+    function push(t, idx, p) {
+      var l = piv[piv.length - 1];
+      if (l && l.t === t) { if ((t === 'H' && p > l.p) || (t === 'L' && p < l.p)) piv[piv.length - 1] = { t: t, idx: idx, p: p }; return; }
+      piv.push({ t: t, idx: idx, p: p });
+    }
+    for (i = 0; i < n; i++) {
+      var changed = false;
+      (sw[i] || []).forEach(function (q) { push(q[0], q[1], q[2]); changed = true; });
+      if (changed && piv.length >= 3) {
+        var A = piv[piv.length - 3], B = piv[piv.length - 2], C = piv[piv.length - 1], ab, r;
+        act = null;
+        if (A.t === 'H' && C.t === 'H') { ab = A.p - B.p; r = (C.p - B.p) / ab; if (ab > 0 && r >= 0.382 && r <= 0.786) act = { d: 1, zh: C.p - 1.414 * ab, zl: C.p - 1.618 * ab, born: i }; }
+        else if (A.t === 'L' && C.t === 'L') { ab = B.p - A.p; r = (B.p - C.p) / ab; if (ab > 0 && r >= 0.382 && r <= 0.786) act = { d: -1, zl: C.p + 1.414 * ab, zh: C.p + 1.618 * ab, born: i }; }
+      }
+      var a = atr[i];
+      if (act && ok(a) && i + 1 < n && i > act.born) {
+        if (i - act.born > 80) act = null;
+        else if (act.d > 0) {
+          if (c[i].close < act.zl) act = null;
+          else if (c[i].low <= act.zh && c[i].close > act.zh) {
+            var sl = Math.min(c[i].low, act.zl) - 0.1 * a, risk = Math.abs(c[i].close - sl);
+            if (RMIN * a <= risk && risk <= RMAX * a) res.push({ i: i, dir: 1, entry: null, sl: sl, valid: 1, zone: null, level: act.zh, swingIdx: act.born });
+            act = null;
+          }
+        } else {
+          if (c[i].close > act.zh) act = null;
+          else if (c[i].high >= act.zl && c[i].close < act.zl) {
+            var sl2 = Math.max(c[i].high, act.zh) + 0.1 * a, risk2 = Math.abs(c[i].close - sl2);
+            if (RMIN * a <= risk2 && risk2 <= RMAX * a) res.push({ i: i, dir: -1, entry: null, sl: sl2, valid: 1, zone: null, level: act.zl, swingIdx: act.born });
+            act = null;
+          }
+        }
+      }
+    }
+    return res;
+  }
+
+  /* ---- Мультитаймфрейм құрылымы: жоғары ТФ шамдары (тек ЖАБЫЛҒАН) бойынша тренд: 2 соңғы биіктік пен төмендік бірге өседі/түседі ---- */
+  function htfTrend(c, sec) {
+    var n = c.length, out = new Array(n), h = [], closedAt = new Array(n), i, bs = 3600;
+    var d = []; for (i = 1; i < Math.min(n, 200); i++) d.push(c[i].time - c[i - 1].time); d.sort(function (x, y) { return x - y; }); if (d.length) bs = d[d.length >> 1];
+    var cur = -1;
+    for (i = 0; i < n; i++) {
+      var b = Math.floor(c[i].time / sec) * sec;
+      if (!h.length || h[h.length - 1].b !== b) h.push({ b: b, time: b, open: c[i].open, high: c[i].high, low: c[i].low, close: c[i].close, volume: 0 });
+      else { var x = h[h.length - 1]; x.high = Math.max(x.high, c[i].high); x.low = Math.min(x.low, c[i].low); x.close = c[i].close; }
+      closedAt[i] = c[i].time + bs >= b + sec ? h.length - 1 : h.length - 2;
+    }
+    var sw = swings(h, 2), highs = [], lows = [], tr = new Array(h.length);
+    for (i = 0; i < h.length; i++) {
+      (sw[i] || []).forEach(function (q) { (q[0] === 'H' ? highs : lows).push(q[2]); });
+      var H = highs.length, L = lows.length;
+      tr[i] = H >= 2 && L >= 2 ? (highs[H - 1] > highs[H - 2] && lows[L - 1] > lows[L - 2] ? 1 : highs[H - 1] < highs[H - 2] && lows[L - 1] < lows[L - 2] ? -1 : 0) : 0;
+    }
+    for (i = 0; i < n; i++) out[i] = closedAt[i] >= 0 ? tr[closedAt[i]] : 0;
+    return out;
+  }
+
+  /* ---- SMT: екі корреляцияланған актив (BTC/ETH). Соңғы N шамда тек біреуі жаңа экстремум жасады → дивергенция ---- */
+  function smtFlags(c, ref, N) {
+    N = N || 24;
+    var n = c.length, bull = new Array(n), bear = new Array(n), idx = {}, i, j;
+    for (j = 0; j < ref.length; j++) idx[ref[j].time] = j;
+    for (i = 0; i < n; i++) {
+      bull[i] = bear[i] = false;
+      j = idx[c[i].time];
+      if (j === undefined || i < 2 * N || j < 2 * N) continue;
+      if (ref[j - 2 * N + 1].time !== c[i - 2 * N + 1].time) continue;
+      var cl = extreme(c, i - N + 1, i, false), cp = extreme(c, i - 2 * N + 1, i - N, false), rl = extreme(ref, j - N + 1, j, false), rp = extreme(ref, j - 2 * N + 1, j - N, false);
+      var ch = extreme(c, i - N + 1, i, true), chp = extreme(c, i - 2 * N + 1, i - N, true), rh = extreme(ref, j - N + 1, j, true), rhp = extreme(ref, j - 2 * N + 1, j - N, true);
+      bull[i] = (cl < cp) !== (rl < rp);
+      bear[i] = (ch > chp) !== (rh > rhp);
+    }
+    return { bull: bull, bear: bear };
+  }
+
+  /* ---- AMD / PO3: Азия диапазоны (00–07 UTC) sweep болып, қайта ішке жабылды (07–16 UTC) ---- */
+  function amdFlags(c) {
+    var n = c.length, bull = new Array(n), bear = new Array(n), day = -1, aH = -Infinity, aL = Infinity, cnt = 0, i, j;
+    for (i = 0; i < n; i++) {
+      bull[i] = bear[i] = false;
+      var d = Math.floor(c[i].time / 86400), h = Math.floor((c[i].time % 86400) / 3600);
+      if (d !== day) { day = d; aH = -Infinity; aL = Infinity; cnt = 0; }
+      if (h < 7) { aH = Math.max(aH, c[i].high); aL = Math.min(aL, c[i].low); cnt++; continue; }
+      if (h >= 16 || cnt < 4) continue;
+      for (j = Math.max(0, i - 16); j <= i; j++) {
+        if (Math.floor(c[j].time / 86400) !== d || Math.floor((c[j].time % 86400) / 3600) < 7) continue;
+        if (c[j].low < aL && c[i].close > aL) bull[i] = true;
+        if (c[j].high > aH && c[i].close < aH) bear[i] = true;
+      }
+    }
+    return { bull: bull, bear: bear };
+  }
+
+  var NAMES = { ifvg: 'IFVG', ob: 'OB', turtle: 'Turtle', ict: 'ICT', bpr: 'BPR', sb: 'SilverBullet', snr: 'MSNR', choch: 'CHoCH', bos: 'BOS', fz: 'Fib141-161' };
 
   function simulate(c, ents, atr, rr, model) {
     var n = c.length, free = -1, trades = [], pending = [], maxHold = 96, id = 1;
@@ -290,11 +430,11 @@
 
   function detect(candles, model, opts) {
     var rr = (opts && opts.rr) || 2, atr = E.atrSeries(candles, 14);
-    var fn = model === 'ifvg' ? entriesIfvg : model === 'ob' ? entriesOb : model === 'bpr' ? entriesBpr : model === 'sb' ? entriesSb : model === 'snr' ? entriesSnr : entriesTurtle;
+    var fn = model === 'ifvg' ? entriesIfvg : model === 'ob' ? entriesOb : model === 'bpr' ? entriesBpr : model === 'sb' ? entriesSb : model === 'snr' ? entriesSnr : model === 'choch' ? entriesChoch : model === 'bos' ? entriesBos : model === 'fz' ? entriesFz : entriesTurtle;
     var out = simulate(candles, fn(candles, atr), atr, rr, model);
     out.opts = { retraceWindow: 48, rr: rr };
     return out;
   }
 
-  return { simulate: simulate, swings: swings, detect: detect, entriesIfvg: entriesIfvg, entriesTurtle: entriesTurtle, entriesOb: entriesOb, entriesBpr: entriesBpr, entriesSb: entriesSb, entriesSnr: entriesSnr, snrLevels: snrLevels, snrFresh: snrFresh, nyHour: nyHour, NAMES: NAMES };
+  return { simulate: simulate, swings: swings, detect: detect, entriesIfvg: entriesIfvg, entriesTurtle: entriesTurtle, entriesOb: entriesOb, entriesBpr: entriesBpr, entriesSb: entriesSb, entriesSnr: entriesSnr, snrLevels: snrLevels, snrFresh: snrFresh, nyHour: nyHour, structure: structure, entriesChoch: entriesChoch, entriesBos: entriesBos, entriesFz: entriesFz, htfTrend: htfTrend, smtFlags: smtFlags, amdFlags: amdFlags, NAMES: NAMES };
 });

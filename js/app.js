@@ -13,7 +13,7 @@
   };
   var THEME_ORDER = ['light', 'dark'];
   var FEES = { none: { name: 'Комиссиясыз', bps: 0 }, fut: { name: 'Futures 0.06%/жақ', bps: 6 }, spot: { name: 'Spot 0.11%/жақ', bps: 11 } };
-  var MODELS = { conf: 'Confluence (бәрі біріккен)', ict: 'Sweep + MSS + FVG', ifvg: 'IFVG (инверсия)', ob: 'Order block', turtle: 'Turtle soup (EQH/EQL)', bpr: 'BPR (баланстық аймақ)', sb: 'Silver Bullet (NY терезелері)', snr: 'MSNR (fresh A/V деңгей)', aplus: 'A+ үміткер (4h, тәжірибелік)' };
+  var MODELS = { conf: 'Confluence (бәрі біріккен)', ict: 'Sweep + MSS + FVG', ifvg: 'IFVG (инверсия)', ob: 'Order block', turtle: 'Turtle soup (EQH/EQL)', bpr: 'BPR (баланстық аймақ)', sb: 'Silver Bullet (NY терезелері)', snr: 'MSNR (fresh A/V деңгей)', aplus: 'A+ үміткер (4h, тәжірибелік)', choch: 'CHoCH (құрылым ауысуы)', bos: 'BOS (тренд жалғасы)', fz: 'Fib 1.41–1.61 бұрылыс' };
   var APLUS = { model: 'snr', tags: ['Bias', 'Liq'], rr: 2, slBuf: 0.3, tf: '4h' };
   var TFS = ['15m', '1h', '4h', '1d'];
 
@@ -127,7 +127,7 @@
         var fr_ = t.fvg ? rect(t.fvg.i0, fEnd, t.fvg.lo, t.fvg.hi) : null;
         var boxes = layer === 'boxes', top = layer === 'labels';
         if (boxes) paint(fr_, rgba(C.fvg, sel ? 0.2 : 0.11), rgba(C.fvg, sel ? 0.75 : 0.4), [3, 3], 1);
-        if (top && fr_ && sel && fr_.w > 30) label(t.model === 'ob' ? 'OB' : t.model === 'ifvg' ? 'IFVG' : t.model === 'bpr' ? 'BPR' : t.model === 'sb' ? 'SB' : t.model === 'snr' ? 'MSNR' : 'FVG', fr_.x + 4, fr_.y + 11, rgba(C.fvg, 1));
+        if (top && fr_ && sel && fr_.w > 30) label(t.model === 'ob' ? 'OB' : t.model === 'ifvg' ? 'IFVG' : t.model === 'bpr' ? 'BPR' : t.model === 'sb' ? 'SB' : t.model === 'snr' ? 'MSNR' : t.model === 'choch' ? 'CHoCH' : t.model === 'bos' ? 'BOS' : 'FVG', fr_.x + 4, fr_.y + 11, rgba(C.fvg, 1));
 
         // liquidity sweep сызығы
         var ly = t.level === null ? null : Y(t.level), lx0 = X(t.swingIdx), lx1 = X(t.sweepIdx);

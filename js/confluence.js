@@ -7,11 +7,11 @@
   else root.ICTConfluence = factory(root.ICTEngine, root.ICTModels);
 })(typeof self !== 'undefined' ? self : this, function (E, M) {
   'use strict';
-  var TAGS = ['HTF', 'Bias', 'P/D', 'Fibo', 'Liq', 'KZ', 'Vol', 'SNR', 'Кластер'];
+  var TAGS = ['HTF', 'Bias', 'MTF', 'P/D', 'Fibo', 'Liq', 'KZ', 'Vol', 'SNR', 'SMT', 'AMD', 'CHoCH', 'BOS', 'Кластер'];
   var TAG_HELP = {
     'HTF': 'Күндік тренд бағытымен (EMA50/EMA200)', 'Bias': 'Күн bias-ы (ертеңгі PDH/PDL жабылу логикасы) сигнал бағытымен сәйкес', 'P/D': 'Premium/Discount: long — дисконтта, short — премиумда',
     'Fibo': 'Соңғы импульстің 50–79% кері қайтуында (OTE)', 'Liq': 'Алдыңғы күн биігі/төмені (немесе тең деңгей) ликвидтігі алынды',
-    'KZ': 'Killzone уақыты (Лондон/Нью-Йорк)', 'Vol': 'Соңғы шамдарда көлем өсімі', 'SNR': 'Malaysian SnR: fresh A/V деңгейінің жанында (0.3 ATR)', 'Кластер': 'Басқа модельдің аймағымен беттесті'
+    'KZ': 'Killzone уақыты (Лондон/Нью-Йорк)', 'Vol': 'Соңғы шамдарда көлем өсімі', 'SNR': 'Malaysian SnR: fresh A/V деңгейінің жанында (0.3 ATR)', 'MTF': 'Екі жоғары таймфреймнің құрылымы (HH/HL немесе LH/LL) сигнал бағытымен', 'SMT': 'BTC/ETH дивергенциясы: екі активтің біреуі ғана жаңа экстремум жасады', 'AMD': 'PO3: Азия диапазоны sweep болып, қайта ішке жабылды', 'CHoCH': 'Соңғы 30 шамда сигнал бағытындағы CHoCH', 'BOS': 'Соңғы 30 шамда сигнал бағытындағы BOS', 'Кластер': 'Басқа модельдің аймағымен беттесті'
   };
 
   function ema(a, n) { var k = 2 / (n + 1), out = [], p = null; for (var i = 0; i < a.length; i++) { p = p === null ? a[i] : a[i] * k + p * (1 - k); out.push(p); } return out; }
@@ -64,14 +64,18 @@
       ents.push({ i: t.createdIdx, dir: t.dir === 'long' ? 1 : -1, entry: t.entry, sl: t.sl, valid: 36, model: 'ict', level: t.level, swingIdx: t.swingIdx, sweepIdx: t.sweepIdx,
         zone: t.fvg ? { i0: t.fvg.i0, lo: t.fvg.lo, hi: t.fvg.hi } : null });
     });
-    ['ifvg', 'ob', 'turtle', 'bpr', 'sb', 'snr'].forEach(function (m) {
-      var fn = { ifvg: M.entriesIfvg, ob: M.entriesOb, turtle: M.entriesTurtle, bpr: M.entriesBpr, sb: M.entriesSb, snr: M.entriesSnr }[m];
+    ['ifvg', 'ob', 'turtle', 'bpr', 'sb', 'snr', 'choch', 'bos', 'fz'].forEach(function (m) {
+      var fn = { ifvg: M.entriesIfvg, ob: M.entriesOb, turtle: M.entriesTurtle, bpr: M.entriesBpr, sb: M.entriesSb, snr: M.entriesSnr, choch: M.entriesChoch, bos: M.entriesBos, fz: M.entriesFz }[m];
       fn(c, atr).forEach(function (e) { e.model = m; ents.push(e); });
     });
 
     var slBuf = opts.slBuf || 0;
     if (slBuf > 0) ents.forEach(function (e) { var aa = atr[e.i]; if (aa > 0) e.sl = e.dir > 0 ? e.sl - slBuf * aa : e.sl + slBuf * aa; });
     var lv = M.snrLevels(c), lvByBorn = lv;                // born бойынша өспелі
+    var stEv = M.structure(c, 2), smt = opts.ref ? M.smtFlags(c, opts.ref, 24) : null, amd = intraday && bs <= 3600 ? M.amdFlags(c) : null;
+    var HS = bs <= 900 ? [3600, 14400] : bs <= 3600 ? [14400, 86400] : bs <= 14400 ? [86400, 604800] : null;
+    var mtf1 = HS ? M.htfTrend(c, HS[0]) : null, mtf2 = HS ? M.htfTrend(c, HS[1]) : null;
+    function evNear(i, type, d) { var lo = 0, hi = stEv.length; while (lo < hi) { var m = (lo + hi) >> 1; if (stEv[m].i <= i) lo = m + 1; else hi = m; } for (var q = lo - 1; q >= 0 && stEv[q].i >= i - 30; q--) if (stEv[q].dir === d && stEv[q].type === type) return true; return false; }
     /* 2) әр ордерге расталулар */
     function volOk(i) {
       var s = 0, m = 0, j; if (i < 25) return false;
@@ -86,6 +90,11 @@
       // HTF тренд
       if (dc.trend[i] === d) tags.push('HTF');
       if (intraday && dc.bias[i] === d) tags.push('Bias');
+      if (mtf1 && mtf1[i] === d && mtf2[i] === d) tags.push('MTF');
+      if (smt && (d > 0 ? smt.bull[i] : smt.bear[i])) tags.push('SMT');
+      if (amd && (d > 0 ? amd.bull[i] : amd.bear[i])) tags.push('AMD');
+      if (evNear(i, 'CHOCH', d)) tags.push('CHoCH');
+      if (evNear(i, 'BOS', d)) tags.push('BOS');
       // Premium / Discount (соңғы 100 шам диапазоны)
       var hi = -Infinity, lo = Infinity;
       for (j = Math.max(0, i - 100); j <= i; j++) { if (c[j].high > hi) hi = c[j].high; if (c[j].low < lo) lo = c[j].low; }
@@ -163,9 +172,15 @@
     });
 
     var kept = ents.filter(function (e) { return e.score >= minScore && e.score >= 0; });
-    var out = M.simulate(c, kept, atr, fixedRr, 'ict');
+    var out;
+    if (opts.perModel) {                 // зерттеу режимі: әр модель өз алдына (бір модель көп сигналмен басқаларын «жауып» тастамасын)
+      out = { trades: [], pending: [] };
+      var by = {}; kept.forEach(function (e) { (by[e.model] = by[e.model] || []).push(e); });
+      Object.keys(by).forEach(function (k) { var r = M.simulate(c, by[k], atr, fixedRr, 'ict'); out.trades = out.trades.concat(r.trades); out.pending = out.pending.concat(r.pending); });
+      var nid = 1; out.trades.sort(function (a, b) { return a.createdIdx - b.createdIdx; }); out.trades.forEach(function (t) { t.id = nid++; }); out.pending.forEach(function (t) { t.id = nid++; });
+    } else out = M.simulate(c, kept, atr, fixedRr, 'ict');
     function enrich(t) {
-      var src = kept.filter(function (e) { return e.i === t.createdIdx && e.sl === t.sl; })[0];
+      var src = kept.filter(function (e) { return e.i === t.createdIdx && e.sl === t.sl && e.model === t.model; })[0];
       t.tags = src ? src.tags : []; t.conf = t.tags.length; t.score = Math.round(t.conf / TAGS.length * 100);
       return t;
     }
