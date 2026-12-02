@@ -13,18 +13,19 @@
   };
   var THEME_ORDER = ['light', 'dark'];
   var FEES = { none: { name: 'Комиссиясыз', bps: 0 }, fut: { name: 'Futures 0.06%/жақ', bps: 6 }, spot: { name: 'Spot 0.11%/жақ', bps: 11 } };
-  var MODELS = { conf: 'Confluence (бәрі біріккен)', ict: 'Sweep + MSS + FVG', ifvg: 'IFVG (инверсия)', ob: 'Order block', turtle: 'Turtle soup (EQH/EQL)', bpr: 'BPR (баланстық аймақ)', sb: 'Silver Bullet (NY терезелері)', snr: 'MSNR (fresh A/V деңгей)' };
+  var MODELS = { conf: 'Confluence (бәрі біріккен)', ict: 'Sweep + MSS + FVG', ifvg: 'IFVG (инверсия)', ob: 'Order block', turtle: 'Turtle soup (EQH/EQL)', bpr: 'BPR (баланстық аймақ)', sb: 'Silver Bullet (NY терезелері)', snr: 'MSNR (fresh A/V деңгей)', aplus: 'A+ үміткер (4h, тәжірибелік)' };
+  var APLUS = { model: 'snr', tags: ['Bias', 'Liq'], rr: 2, slBuf: 0.3, tf: '4h' };
   var TFS = ['15m', '1h', '4h', '1d'];
 
   /* ---------- күй ---------- */
-  var state = { theme: 'light', custom: {}, rr: 'auto', fee: 'none', live: true, model: 'conf', minScore: 2, rail: false, acct: 1000, riskPct: 1, grid: false, sym: 'BTCUSDT', tf: '1h', label: '', demo: true, candles: [], res: null, stats: null, selectedId: null, files: [], manifest: [] };
+  var state = { theme: 'light', custom: {}, rr: 'auto', fee: 'none', live: true, model: 'conf', minScore: 2, rail: false, acct: 1000, riskPct: 1, slBuf: 0, grid: false, sym: 'BTCUSDT', tf: '1h', label: '', demo: true, candles: [], res: null, stats: null, selectedId: null, files: [], manifest: [] };
   var STORE = 'ictlab.v1';
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(STORE)); if (!s) return;
       if (THEMES[s.theme]) state.theme = s.theme; else if (s.theme) state.theme = s.theme === 'paper' ? 'light' : 'dark';
       if (s.custom) { state.custom = s.custom; delete state.custom.chart; }
-      if (s.v === 2) { if ([1.5, 2, 3, 'auto', 'ext'].indexOf(s.rr) >= 0) state.rr = s.rr; if (s.minScore >= 0 && s.minScore <= 8) state.minScore = s.minScore; state.rail = !!s.rail; if (s.acct >= 0) state.acct = s.acct; if (s.riskPct > 0 && s.riskPct <= 100) state.riskPct = s.riskPct; }
+      if (s.v === 2) { if ([1.5, 2, 3, 'auto', 'ext'].indexOf(s.rr) >= 0) state.rr = s.rr; if (s.minScore >= 0 && s.minScore <= 8) state.minScore = s.minScore; state.rail = !!s.rail; if (s.acct >= 0) state.acct = s.acct; if ([0, 0.15, 0.3, 0.5].indexOf(s.slBuf) >= 0) state.slBuf = s.slBuf; if (s.riskPct > 0 && s.riskPct <= 100) state.riskPct = s.riskPct; }
       if (FEES[s.fee]) state.fee = s.fee;
       state.grid = !!s.grid; if (s.live === false) state.live = false;
       if (s.v === 2 && MODELS[s.model]) state.model = s.model;
@@ -32,7 +33,7 @@
       if (TFS.indexOf(s.tf) >= 0) state.tf = s.tf;
     } catch (e) {}
   }
-  function save() { try { localStorage.setItem(STORE, JSON.stringify({ v: 2, acct: state.acct, riskPct: state.riskPct, minScore: state.minScore, rail: state.rail, theme: state.theme, custom: state.custom, rr: state.rr, fee: state.fee, model: state.model, live: state.live, grid: state.grid, sym: state.sym, tf: state.tf })); } catch (e) {} }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify({ v: 2, acct: state.acct, riskPct: state.riskPct, slBuf: state.slBuf, minScore: state.minScore, rail: state.rail, theme: state.theme, custom: state.custom, rr: state.rr, fee: state.fee, model: state.model, live: state.live, grid: state.grid, sym: state.sym, tf: state.tf })); } catch (e) {} }
 
   function colors() { return Object.assign({}, THEMES[state.theme], state.custom); }
   function hexToRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
@@ -319,7 +320,12 @@
   function netTrades(trades) { return trades.map(function (t) { return typeof t.r === 'number' ? Object.assign({}, t, { r: netR(t) }) : t; }); }
   function recompute() {
     var auto = state.rr === 'auto', fx = typeof state.rr === 'number' ? state.rr : 2, res;
-    if (state.model === 'conf') res = CF.detect(state.candles, { rr: state.rr, minScore: state.minScore });
+    if (state.model === 'aplus') {                  // зерттеуде holdout-та оң шыққан үміткер: тек 4h, RR 2, стоп +0.3 ATR, MSNR + Bias + Liq
+      res = state.tf === APLUS.tf ? CF.detect(state.candles, { rr: APLUS.rr, minScore: 0, slBuf: APLUS.slBuf }) : { trades: [], pending: [], opts: { retraceWindow: 48, rr: APLUS.rr } };
+      var okA = function (t) { return t.model === APLUS.model && APLUS.tags.every(function (g) { return t.tags.indexOf(g) >= 0; }); };
+      res = Object.assign({}, res, { trades: res.trades.filter(okA), pending: res.pending.filter(okA) });
+    }
+    else if (state.model === 'conf') res = CF.detect(state.candles, { rr: state.rr, minScore: state.minScore, slBuf: state.slBuf });
     else if (state.model === 'ict') res = E.detectSignals(state.candles, { rr: fx, target: auto ? 'liquidity' : 'fixed' });
     else res = M.detect(state.candles, state.model, { rr: fx });
     state.res = res; state.stats = E.computeStats(netTrades(res.trades));
@@ -469,6 +475,7 @@
   $('#railBtn').addEventListener('click', function () { state.rail = !state.rail; save(); applyRail(); });
   function applyRail() { document.querySelector('.layout').classList.toggle('noRail', !state.rail); $('#railBtn').setAttribute('aria-pressed', String(state.rail)); }
   $('#model').addEventListener('change', function (e) { state.model = e.target.value; save(); recompute(); });
+  $('#slBuf').addEventListener('change', function (e) { state.slBuf = Number(e.target.value); save(); recompute(); });
   $('#fee').addEventListener('change', function (e) { state.fee = e.target.value; save(); recompute(); });
   $('#grid').addEventListener('change', function (e) { state.grid = e.target.checked; save(); applyTheme(); });
 
@@ -487,7 +494,7 @@
   /* ---------- іске қосу ---------- */
   load(); $('#rr').value = String(state.rr); $('#minScore').value = String(state.minScore); $('#acct').value = state.acct; $('#riskPct').value = state.riskPct; applyRail();
   $('#fee').innerHTML = Object.keys(FEES).map(function (k) { return '<option value="' + k + '">' + FEES[k].name + '</option>'; }).join('');
-  $('#fee').value = state.fee; $('#live').checked = state.live;
+  $('#fee').value = state.fee; $('#slBuf').value = String(state.slBuf); $('#live').checked = state.live;
   $('#model').innerHTML = Object.keys(MODELS).map(function (k) { return '<option value="' + k + '">' + MODELS[k] + '</option>'; }).join('');
   $('#model').value = state.model;
   buildSwatches(); fillSymbols(); applyTheme(); markTfs();

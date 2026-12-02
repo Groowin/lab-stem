@@ -245,7 +245,7 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
 (function () {
   'use strict';
   var URL_LOG = 'https://raw.githubusercontent.com/Groowin/lab-stem/forward-log/log.json';
-  var MN = { ict: 'ICT', ifvg: 'IFVG', ob: 'Order block', turtle: 'Turtle soup' }, ST = { pending: 'күтуде', open: 'ашық', win: 'тейк', loss: 'стоп', timeout: 'уақыт', cancelled: 'күшін жойды' };
+  var MN = { 'A+': 'A+ үміткер (MSNR 4h)', ict: 'ICT', ifvg: 'IFVG', ob: 'Order block', turtle: 'Turtle soup', bpr: 'BPR', sb: 'Silver Bullet', snr: 'MSNR' }, ST = { pending: 'күтуде', open: 'ашық', win: 'тейк', loss: 'стоп', timeout: 'уақыт', cancelled: 'күшін жойды' };
   var BPS = 12;
   var q = function (s) { return document.querySelector(s); };
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };

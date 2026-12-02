@@ -177,6 +177,7 @@ select:hover, .btn:hover { border-color:var(--muted); }
       <label>Тақырып <span id="swatches" role="group" aria-label="Тақырып"></span></label>
       <label>RR <select id="rr" aria-label="Risk/Reward"><option value="auto">Авто (ликвидтікке)</option><option value="1.5">1.5</option><option value="2">2</option><option value="3">3</option><option value="ext">Fib ext 1.27–1.62</option></select></label>
       <label>Мин. расталу (Confluence) <select id="minScore" aria-label="Минималды расталу"><option value="0">0 · бәрі</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+      <label>Стоп буфері <select id="slBuf" aria-label="Стоп буфері"><option value="0">0</option><option value="0.15">+0.15 ATR</option><option value="0.3">+0.3 ATR</option><option value="0.5">+0.5 ATR</option></select></label>
       <label>Комиссия <select id="fee" aria-label="Комиссия"></select></label>
       <label>Депозит, USDT <input type="number" id="acct" min="0" step="100" inputmode="decimal"></label>
       <label>Тәуекел, % <input type="number" id="riskPct" min="0.1" max="100" step="0.1" inputmode="decimal"></label>
@@ -221,7 +222,7 @@ select:hover, .btn:hover { border-color:var(--muted); }
     <div class="log">
       <h2>Сигналдар <span id="sigCount"></span></h2>
       <ul id="sigList"></ul>
-      <p id="empty" hidden>Бұл деректе сигнал табылмады. RR мәнін өзгертіп көр немесе басқа дерек жүктеп көр.</p>
+      <p id="empty" hidden>Бұл деректе сигнал табылмады. RR мәнін өзгертіп көр немесе басқа дерек жүктеп көр. «A+ үміткер» тек 4h таймфреймде жұмыс істейді.</p>
     </div>
     <footer class="foot">
       <p>Көрнекілік үшін, қаржы кеңесі емес. Тест нәтижесі: модельдер комиссиядан кейін пайда бермеді.</p>

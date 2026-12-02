@@ -6,20 +6,25 @@ const E = require('../js/engine.js'), C = require('../js/confluence.js');
 const SEC = { '1h': 3600, '4h': 14400 };
 
 /** Бір серия (символ+ТФ) үшін журналды жаңартады. c — жабылған шамдар. */
-function step(log, sym, tf, c, now) {
+const APLUS = { label: 'A+', tf: '4h', opts: { rr: 2, minScore: 0, slBuf: 0.3 }, ok: t => t.model === 'snr' && t.tags.includes('Bias') && t.tags.includes('Liq') };
+const BASE = { label: null, opts: { rr: 'auto', minScore: 0 }, ok: () => true };
+
+function step(log, sym, tf, c, now, cfg) {
+  cfg = cfg || BASE;
   const byKey = new Map(log.items.map(x => [x.key, x]));
   const n = c.length; let added = 0, updated = 0;
   if (n < 500) return { added, updated };
-  const res = C.detect(c, { rr: 'auto', minScore: 0 });
-  const all = res.trades.concat(res.pending);
+  const res = C.detect(c, cfg.opts);
+  const all = res.trades.concat(res.pending).filter(cfg.ok);
+  const lab = t => cfg.label || t.model;
   const found = new Set();
   for (const t of all) {
-    const k = `${sym}|${tf}|${c[t.createdIdx].time}|${t.dir}|${t.model}`; found.add(k);
+    const k = `${sym}|${tf}|${c[t.createdIdx].time}|${t.dir}|${lab(t)}`; found.add(k);
     let it = byKey.get(k);
     if (!it) {
       const fresh = t.createdIdx >= n - 2 && (t.fillIdx === null || t.fillIdx >= n - 1) && (t.exitIdx === null || t.exitIdx >= n - 1);
       if (!fresh) continue;
-      it = { key: k, symbol: sym, tf, model: t.model, dir: t.dir, created: c[t.createdIdx].time, seen_at: now, entry: t.entry, sl: t.sl, tp: t.tp, rr: +t.rr.toFixed(2),
+      it = { key: k, symbol: sym, tf, model: lab(t), dir: t.dir, created: c[t.createdIdx].time, seen_at: now, entry: t.entry, sl: t.sl, tp: t.tp, rr: +t.rr.toFixed(2),
         risk_pct: +(t.risk / t.entry).toFixed(5), score: t.conf, tags: t.tags, status: 'pending', r: null, filled: null, closed: null };
       log.items.push(it); byKey.set(k, it); added++;
     }
@@ -34,7 +39,7 @@ function step(log, sym, tf, c, now) {
     if (it.status !== before) updated++;
   }
   for (const it of log.items) {            // сетап енді жоқ және ордер мерзімі өтті → толмады
-    if (it.symbol !== sym || it.tf !== tf || it.status !== 'pending' || found.has(it.key)) continue;
+    if (it.symbol !== sym || it.tf !== tf || it.status !== 'pending' || found.has(it.key) || (cfg.label ? it.model !== cfg.label : it.model === 'A+')) continue;
     if ((c[n - 1].time - it.created) / SEC[tf] > 50) { it.status = 'cancelled'; updated++; }
   }
   return { added, updated };
@@ -48,7 +53,9 @@ function main() {
   let added = 0, updated = 0;
   for (const tf of ['1h', '4h']) for (const sym of syms) {
     const f = path.join(dir, `${sym}_${tf}.json`); if (!fs.existsSync(f)) continue;
-    const r = step(log, sym, tf, E.parseCandles(fs.readFileSync(f, 'utf8')), now); added += r.added; updated += r.updated;
+    const c = E.parseCandles(fs.readFileSync(f, 'utf8'));
+    const cfgs = tf === APLUS.tf ? [BASE, APLUS] : [BASE];
+    for (const cfg of cfgs) { const r = step(log, sym, tf, c, now, cfg); added += r.added; updated += r.updated; }
   }
   log.updated = now;
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -57,4 +64,4 @@ function main() {
   console.log(`Forward: +${added} жаңа, ${updated} жаңарды. Барлығы ${log.items.length} (pending ${cnt('pending')}, open ${cnt('open')}, win ${cnt('win')}, loss ${cnt('loss')}, timeout ${cnt('timeout')}, cancelled ${cnt('cancelled')})`);
 }
 if (require.main === module) main();
-module.exports = { step };
+module.exports = { step, APLUS, BASE };
