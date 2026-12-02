@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["js/confluence.js", "js/models.js", "js/engine.js", "tests/research_combo.js", ".github/workflows/research-combo.yml"]
+    paths: ["js/confluence.js", "js/models.js", "js/engine.js", "tests/research_combo.js", "tests/research_candidate.js", ".github/workflows/research-combo.yml"]
 
 permissions:
   contents: write
@@ -36,6 +36,8 @@ jobs:
           {
             echo "Жасалды: $(date -u '+%Y-%m-%d %H:%M UTC'), commit ${GITHUB_SHA::7}"
             node tests/research_combo.js data 6 1h,4h
+            echo; echo '######## ҮМІТКЕРЛЕРДІҢ БЕРІКТІГІ ########'
+            node tests/research_candidate.js data 6
           } > /tmp/out/report.txt 2>&1 || true
           tail -n 4 /tmp/out/report.txt
       - name: Есепті research-combo тармағына жариялау
