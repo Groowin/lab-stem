@@ -15,7 +15,7 @@ function fmt(tr) {
   return `n=${String(n).padEnd(5)} win=${(win * 100).toFixed(0).padStart(3)}%  орт.RR=${rr.toFixed(1)}  брутто=${g >= 0 ? '+' : ''}${g.toFixed(3)}R  нетто=${m >= 0 ? '+' : ''}${m.toFixed(3)}R ±${ci.toFixed(3)} ${m - ci > 0 ? '*' : ''}`;
 }
 
-for (const mode of ['auto', 2]) {
+for (const mode of ['auto', 'ext', 2]) {
   const all = [];
   for (const tf of TFS) for (const s of syms) {
     const f = path.join(dir, `${s}_${tf}.json`); if (!fs.existsSync(f)) continue;
@@ -29,12 +29,12 @@ for (const mode of ['auto', 2]) {
   }
   all.sort((a, b) => a.time - b.time);
   const mid = all.length ? all[Math.floor(all.length * 0.5)].time : 0;
-  console.log(`\n################ TP режимі: ${mode === 'auto' ? 'АВТО RR (ликвидтікке)' : 'тұрақты RR ' + mode}, комиссия ${bps} bps/жақ ################`);
+  console.log(`\n################ TP режимі: ${mode === 'auto' ? 'АВТО RR (ликвидтікке)' : mode === 'ext' ? 'Fib extension 1.27/1.41/1.62' : 'тұрақты RR ' + mode}, комиссия ${bps} bps/жақ ################`);
   console.log('Барлығы: ' + fmt(all));
   console.log('\n-- Балл бойынша (расталу саны)');
-  for (let k = 0; k <= 7; k++) { const sub = all.filter(t => t.score === k); if (sub.length) console.log(`  балл ${k}:   ${fmt(sub)}`); }
+  for (let k = 0; k <= 8; k++) { const sub = all.filter(t => t.score === k); if (sub.length) console.log(`  балл ${k}:   ${fmt(sub)}`); }
   console.log('\n-- Балл ≥ k (A+ сүзгі)');
-  for (let k = 2; k <= 6; k++) {
+  for (let k = 2; k <= 7; k++) {
     const sub = all.filter(t => t.score >= k);
     if (sub.length < 8) continue;
     console.log(`  ≥${k}:        ${fmt(sub)}\n     1-жарты ${fmt(sub.filter(t => t.time < mid))}\n     2-жарты ${fmt(sub.filter(t => t.time >= mid))}`);
@@ -47,7 +47,7 @@ for (const mode of ['auto', 2]) {
     console.log(`  ${tag.padEnd(8)} бар: ${fmt(all.filter(t => t.tags.includes(tag)))}\n  ${''.padEnd(8)} жоқ: ${fmt(all.filter(t => !t.tags.includes(tag)))}`);
   }
   console.log('\n-- Модель бойынша');
-  for (const m of ['ict', 'ifvg', 'ob', 'turtle']) console.log(`  ${m.padEnd(8)} ${fmt(all.filter(t => t.model === m))}`);
+  for (const m of ['ict', 'ifvg', 'ob', 'turtle', 'bpr', 'sb']) console.log(`  ${m.padEnd(8)} ${fmt(all.filter(t => t.model === m))}`);
   console.log('\n-- Таймфрейм бойынша');
   for (const tf of TFS) console.log(`  ${tf.padEnd(8)} ${fmt(all.filter(t => t.tf === tf))}`);
 }

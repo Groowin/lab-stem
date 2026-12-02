@@ -13,7 +13,7 @@
   };
   var THEME_ORDER = ['light', 'dark'];
   var FEES = { none: { name: 'Комиссиясыз', bps: 0 }, fut: { name: 'Futures 0.06%/жақ', bps: 6 }, spot: { name: 'Spot 0.11%/жақ', bps: 11 } };
-  var MODELS = { conf: 'Confluence (бәрі біріккен)', ict: 'Sweep + MSS + FVG', ifvg: 'IFVG (инверсия)', ob: 'Order block', turtle: 'Turtle soup (EQH/EQL)' };
+  var MODELS = { conf: 'Confluence (бәрі біріккен)', ict: 'Sweep + MSS + FVG', ifvg: 'IFVG (инверсия)', ob: 'Order block', turtle: 'Turtle soup (EQH/EQL)', bpr: 'BPR (баланстық аймақ)', sb: 'Silver Bullet (NY терезелері)' };
   var TFS = ['15m', '1h', '4h', '1d'];
 
   /* ---------- күй ---------- */
@@ -24,7 +24,7 @@
       var s = JSON.parse(localStorage.getItem(STORE)); if (!s) return;
       if (THEMES[s.theme]) state.theme = s.theme; else if (s.theme) state.theme = s.theme === 'paper' ? 'light' : 'dark';
       if (s.custom) { state.custom = s.custom; delete state.custom.chart; }
-      if (s.v === 2) { if ([1.5, 2, 3, 'auto'].indexOf(s.rr) >= 0) state.rr = s.rr; if (s.minScore >= 0 && s.minScore <= 6) state.minScore = s.minScore; state.rail = !!s.rail; if (s.acct >= 0) state.acct = s.acct; if (s.riskPct > 0 && s.riskPct <= 100) state.riskPct = s.riskPct; }
+      if (s.v === 2) { if ([1.5, 2, 3, 'auto', 'ext'].indexOf(s.rr) >= 0) state.rr = s.rr; if (s.minScore >= 0 && s.minScore <= 8) state.minScore = s.minScore; state.rail = !!s.rail; if (s.acct >= 0) state.acct = s.acct; if (s.riskPct > 0 && s.riskPct <= 100) state.riskPct = s.riskPct; }
       if (FEES[s.fee]) state.fee = s.fee;
       state.grid = !!s.grid; if (s.live === false) state.live = false;
       if (s.v === 2 && MODELS[s.model]) state.model = s.model;
@@ -56,7 +56,7 @@
     width: wrap.clientWidth, height: wrap.clientHeight,
     layout: { fontFamily: FONT, fontSize: 12 },
     rightPriceScale: { borderVisible: false, scaleMargins: { top: 0.1, bottom: 0.1 } },
-    timeScale: { borderVisible: false, timeVisible: true, secondsVisible: false, rightOffset: 24, fixRightEdge: true, barSpacing: 9, minBarSpacing: 2 },
+    timeScale: { borderVisible: false, timeVisible: true, secondsVisible: false, rightOffset: 24, fixRightEdge: false, barSpacing: 9, minBarSpacing: 2 },
     crosshair: { mode: LW.CrosshairMode.Normal },
     localization: { timeFormatter: function (t) { return stamp(t); } },
     handleScale: { axisPressedMouseMove: { time: true, price: true } }
@@ -126,7 +126,7 @@
         var fr_ = t.fvg ? rect(t.fvg.i0, fEnd, t.fvg.lo, t.fvg.hi) : null;
         var boxes = layer === 'boxes', top = layer === 'labels';
         if (boxes) paint(fr_, rgba(C.fvg, sel ? 0.2 : 0.11), rgba(C.fvg, sel ? 0.75 : 0.4), [3, 3], 1);
-        if (top && fr_ && sel && fr_.w > 30) label(t.model === 'ob' ? 'OB' : t.model === 'ifvg' ? 'IFVG' : 'FVG', fr_.x + 4, fr_.y + 11, rgba(C.fvg, 1));
+        if (top && fr_ && sel && fr_.w > 30) label(t.model === 'ob' ? 'OB' : t.model === 'ifvg' ? 'IFVG' : t.model === 'bpr' ? 'BPR' : t.model === 'sb' ? 'SB' : 'FVG', fr_.x + 4, fr_.y + 11, rgba(C.fvg, 1));
 
         // liquidity sweep сызығы
         var ly = t.level === null ? null : Y(t.level), lx0 = X(t.swingIdx), lx1 = X(t.sweepIdx);
@@ -158,7 +158,7 @@
         if (sel && tpR && tpR.w > 48 && tpR.h > 16) label(tpTxt, tpR.x + 5, long ? tpR.y + 12 : tpR.y + tpR.h - 5, C.ink);
         if (sel && slR && slR.w > 48 && slR.h > 16) label(slTxt, slR.x + 5, long ? slR.y + slR.h - 5 : slR.y + 12, C.ink);
         if (ey !== null && ex0 !== null && sel) {
-          var name = (long ? 'Long' : 'Short') + (t.tags ? ' · ' + t.modelName + ' ' + t.conf + '/7' : t.score === null ? ' · ' + t.modelName : ' · ' + t.score) + (isPend ? ' · күтуде' : '');
+          var name = (long ? 'Long' : 'Short') + (t.tags ? ' · ' + t.modelName + ' ' + t.conf + '/' + CF.TAGS.length : t.score === null ? ' · ' + t.modelName : ' · ' + t.score) + (isPend ? ' · күтуде' : '');
           label(name, ex0 - sp / 2 + 5, long ? ey - 5 : ey + 13, C.ink);
         }
 
@@ -280,7 +280,7 @@
         '<span class="dir ' + t.dir + '" aria-hidden="true">' + (t.dir === 'long' ? '▲' : '▼') + '</span>' +
         '<span class="when"><b>' + (t.dir === 'long' ? 'Long' : 'Short') + '</b><small>' + esc(stamp(at)) + '</small></span>' +
         '<span class="res ' + cls + '">' + RES_TXT[t.status](t) + '</span>' +
-        (t.tags ? '<span class="score" title="' + esc(t.tags.join(', ')) + '">' + esc(t.modelName) + ' ' + t.conf + '/7</span>' : t.score === null ? '<span class="score">' + esc(t.modelName) + '</span>' : '<span class="score" title="Сапа балы"><i style="--s:' + t.score + '%"></i>' + t.score + '</span>') + '</button>';
+        (t.tags ? '<span class="score" title="' + esc(t.tags.join(', ')) + '">' + esc(t.modelName) + ' ' + t.conf + '/' + CF.TAGS.length + '</span>' : t.score === null ? '<span class="score">' + esc(t.modelName) + '</span>' : '<span class="score" title="Сапа балы"><i style="--s:' + t.score + '%"></i>' + t.score + '</span>') + '</button>';
       if (sel) {
         html += '<dl class="detail">' +
           '<dt>Кіру</dt><dd>' + fp(t.entry) + '</dd>' +
@@ -318,7 +318,7 @@
   function netR(t) { var bps = FEES[state.fee].bps; return typeof t.r === 'number' && bps ? t.r - 2 * bps / 1e4 / (t.risk / t.entry) : t.r; }
   function netTrades(trades) { return trades.map(function (t) { return typeof t.r === 'number' ? Object.assign({}, t, { r: netR(t) }) : t; }); }
   function recompute() {
-    var auto = state.rr === 'auto', fx = auto ? 2 : state.rr, res;
+    var auto = state.rr === 'auto', fx = typeof state.rr === 'number' ? state.rr : 2, res;
     if (state.model === 'conf') res = CF.detect(state.candles, { rr: state.rr, minScore: state.minScore });
     else if (state.model === 'ict') res = E.detectSignals(state.candles, { rr: fx, target: auto ? 'liquidity' : 'fixed' });
     else res = M.detect(state.candles, state.model, { rr: fx });
@@ -462,7 +462,7 @@
     var b = e.target.closest('button'); if (!b || b.disabled) return;
     state.tf = b.dataset.tf; save(); loadSelection();
   });
-  $('#rr').addEventListener('change', function (e) { state.rr = e.target.value === 'auto' ? 'auto' : Number(e.target.value); save(); recompute(); });
+  $('#rr').addEventListener('change', function (e) { state.rr = (e.target.value === 'auto' || e.target.value === 'ext') ? e.target.value : Number(e.target.value); save(); recompute(); });
   $('#acct').addEventListener('input', function (e) { state.acct = Math.max(0, Number(e.target.value) || 0); save(); renderList(); });
   $('#riskPct').addEventListener('input', function (e) { var v = Number(e.target.value); if (v > 0 && v <= 100) { state.riskPct = v; save(); renderList(); } });
   $('#minScore').addEventListener('change', function (e) { state.minScore = Number(e.target.value); save(); recompute(); });

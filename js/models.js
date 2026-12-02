@@ -109,7 +109,72 @@
     return res;
   }
 
-  var NAMES = { ifvg: 'IFVG', ob: 'OB', turtle: 'Turtle', ict: 'ICT' };
+
+  /* BPR (Balanced Price Range): қарама-қарсы екі FVG-дің қиылысы. Аймақ = тек қиылысу, кіру — оның ортасы (лимит). */
+  function entriesBpr(c, atr) {
+    var res = [], act = [];
+    for (var i = 2; i < c.length; i++) {
+      var a = atr[i]; if (!ok(a)) continue;
+      var nf = null;
+      if (c[i].low > c[i - 2].high && c[i].low - c[i - 2].high >= 0.15 * a) nf = { d: 1, lo: c[i - 2].high, hi: c[i].low, born: i };
+      else if (c[i].high < c[i - 2].low && c[i - 2].low - c[i].high >= 0.15 * a) nf = { d: -1, lo: c[i].high, hi: c[i - 2].low, born: i };
+      if (nf) {
+        for (var q = act.length - 1; q >= 0; q--) {
+          var z = act[q];
+          if (z.d !== -nf.d || i - z.born > 40) continue;
+          var lo = Math.max(z.lo, nf.lo), hi = Math.min(z.hi, nf.hi);
+          if (hi - lo < 0.1 * a) continue;
+          var mid = (lo + hi) / 2, sl = nf.d > 0 ? Math.min(z.lo, nf.lo) - 0.1 * a : Math.max(z.hi, nf.hi) + 0.1 * a, risk = Math.abs(mid - sl);
+          if (RMIN * a <= risk && risk <= RMAX * a) {
+            res.push({ i: i, dir: nf.d, entry: mid, sl: sl, valid: 48, zone: { i0: z.born - 2, lo: lo, hi: hi }, level: null });
+            act.splice(q, 1);
+            break;
+          }
+        }
+        act.push(nf);
+      }
+      act = act.filter(function (z) { return i - z.born <= 60; }).slice(-30);
+    }
+    return res;
+  }
+
+  /* Нью-Йорк уақытындағы сағат (жазғы/қысқы уақытты ескереді) */
+  function nyHour(t) {
+    var y = new Date(t * 1000).getUTCFullYear();
+    function nthSun(m, n) { var f = new Date(Date.UTC(y, m, 1)).getUTCDay(); return 1 + ((7 - f) % 7) + 7 * (n - 1); }
+    var s = Date.UTC(y, 2, nthSun(2, 2), 7) / 1000, e = Date.UTC(y, 10, nthSun(10, 1), 6) / 1000;
+    var off = t >= s && t < e ? -4 : -5;
+    return Math.floor((((t + off * 3600) % 86400) + 86400) % 86400 / 3600);
+  }
+
+  /* Silver Bullet: NY 03–04, 10–11, 14–15 терезесінде ликвидтік sweep-тен кейінгі displacement FVG-сі; кіру — FVG ортасы, стоп — sweep артында */
+  function entriesSb(c, atr) {
+    var sw = swings(c, 2), highs = [], lows = [], res = [], n = c.length;
+    if (n < 3 || c[2].time - c[1].time > 3600) return res;          // тек ≤1h
+    for (var i = 0; i < n; i++) {
+      (sw[i] || []).forEach(function (s) { (s[0] === 'H' ? highs : lows).push([s[1], s[2]]); });
+      highs = highs.filter(function (x) { return i - x[0] <= 40; }); lows = lows.filter(function (x) { return i - x[0] <= 40; });
+      var a = atr[i]; if (i < 3 || !ok(a)) continue;
+      var h = nyHour(c[i].time); if (h !== 3 && h !== 10 && h !== 14) continue;
+      var up = c[i].low > c[i - 2].high && c[i].low - c[i - 2].high >= 0.15 * a, dn = c[i].high < c[i - 2].low && c[i - 2].low - c[i].high >= 0.15 * a;
+      if (!up && !dn) continue;
+      if (Math.abs(c[i - 1].close - c[i - 1].open) < 0.8 * a) continue;            // displacement
+      var d = up ? 1 : -1, pool = d > 0 ? lows : highs, best = null, j, m;
+      for (var q = pool.length - 1; q >= 0 && !best; q--) {
+        var L = pool[q];
+        for (j = L[0] + 1; j < i; j++) if (d > 0 ? c[j].low < L[1] : c[j].high > L[1]) { best = { sweep: j, level: L[1], idx: L[0] }; break; }
+      }
+      if (!best) continue;
+      var ext = d > 0 ? Infinity : -Infinity;
+      for (m = best.sweep; m <= i; m++) ext = d > 0 ? Math.min(ext, c[m].low) : Math.max(ext, c[m].high);
+      var lo = up ? c[i - 2].high : c[i].high, hi = up ? c[i].low : c[i - 2].low, mid = (lo + hi) / 2;
+      var sl = d > 0 ? ext - 0.1 * a : ext + 0.1 * a, risk = Math.abs(mid - sl);
+      if (RMIN * a <= risk && risk <= RMAX * a) res.push({ i: i, dir: d, entry: mid, sl: sl, valid: 24, zone: { i0: i - 2, lo: lo, hi: hi }, level: best.level, swingIdx: best.idx, sweepIdx: best.sweep });
+    }
+    return res;
+  }
+
+  var NAMES = { ifvg: 'IFVG', ob: 'OB', turtle: 'Turtle', ict: 'ICT', bpr: 'BPR', sb: 'SilverBullet' };
 
   function simulate(c, ents, atr, rr, model) {
     var n = c.length, free = -1, trades = [], pending = [], maxHold = 96, id = 1;
@@ -165,11 +230,11 @@
 
   function detect(candles, model, opts) {
     var rr = (opts && opts.rr) || 2, atr = E.atrSeries(candles, 14);
-    var fn = model === 'ifvg' ? entriesIfvg : model === 'ob' ? entriesOb : entriesTurtle;
+    var fn = model === 'ifvg' ? entriesIfvg : model === 'ob' ? entriesOb : model === 'bpr' ? entriesBpr : model === 'sb' ? entriesSb : entriesTurtle;
     var out = simulate(candles, fn(candles, atr), atr, rr, model);
     out.opts = { retraceWindow: 48, rr: rr };
     return out;
   }
 
-  return { simulate: simulate, swings: swings, detect: detect, entriesIfvg: entriesIfvg, entriesTurtle: entriesTurtle, entriesOb: entriesOb, NAMES: NAMES };
+  return { simulate: simulate, swings: swings, detect: detect, entriesIfvg: entriesIfvg, entriesTurtle: entriesTurtle, entriesOb: entriesOb, entriesBpr: entriesBpr, entriesSb: entriesSb, nyHour: nyHour, NAMES: NAMES };
 });

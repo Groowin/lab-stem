@@ -7,9 +7,9 @@
   else root.ICTConfluence = factory(root.ICTEngine, root.ICTModels);
 })(typeof self !== 'undefined' ? self : this, function (E, M) {
   'use strict';
-  var TAGS = ['HTF', 'P/D', 'Fibo', 'Liq', 'KZ', 'Vol', 'Кластер'];
+  var TAGS = ['HTF', 'Bias', 'P/D', 'Fibo', 'Liq', 'KZ', 'Vol', 'Кластер'];
   var TAG_HELP = {
-    'HTF': 'Күндік тренд бағытымен (EMA50/EMA200)', 'P/D': 'Premium/Discount: long — дисконтта, short — премиумда',
+    'HTF': 'Күндік тренд бағытымен (EMA50/EMA200)', 'Bias': 'Күн bias-ы (ертеңгі PDH/PDL жабылу логикасы) сигнал бағытымен сәйкес', 'P/D': 'Premium/Discount: long — дисконтта, short — премиумда',
     'Fibo': 'Соңғы импульстің 50–79% кері қайтуында (OTE)', 'Liq': 'Алдыңғы күн биігі/төмені (немесе тең деңгей) ликвидтігі алынды',
     'KZ': 'Killzone уақыты (Лондон/Нью-Йорк)', 'Vol': 'Соңғы шамдарда көлем өсімі', 'Кластер': 'Басқа модельдің аймағымен беттесті'
   };
@@ -21,19 +21,27 @@
     var n = c.length, days = [], map = {}, i, d;
     for (i = 0; i < n; i++) {
       d = Math.floor(c[i].time / 86400);
-      if (map[d] === undefined) { map[d] = days.length; days.push({ d: d, h: c[i].high, l: c[i].low, c: c[i].close }); }
+      if (map[d] === undefined) { map[d] = days.length; days.push({ d: d, o: c[i].open, h: c[i].high, l: c[i].low, c: c[i].close }); }
       else { var x = days[map[d]]; x.h = Math.max(x.h, c[i].high); x.l = Math.min(x.l, c[i].low); x.c = c[i].close; }
     }
     var cl = days.map(function (x) { return x.c; }), e50 = ema(cl, 50), e200 = ema(cl, 200);
-    var pdh = new Array(n), pdl = new Array(n), tr = new Array(n);
+    function biasOf(y, p) {              // TTrades/ICT daily bias: кешегі күннің өткен күнге қатынасы
+      var hs = y.h > p.h, ls = y.l < p.l;
+      if (hs && ls) return y.c > p.h ? 1 : y.c < p.l ? -1 : 0;
+      if (hs) return y.c > p.h ? 1 : -1;
+      if (ls) return y.c < p.l ? -1 : 1;
+      return p.c > p.o ? 1 : -1;         // inside bar: алдыңғы шамнан
+    }
+    var pdh = new Array(n), pdl = new Array(n), tr = new Array(n), bias = new Array(n);
     for (i = 0; i < n; i++) {
       var di = map[Math.floor(c[i].time / 86400)], intraday = true;
       var pj = di - 1;
-      if (pj < 0) { pdh[i] = pdl[i] = NaN; tr[i] = 0; continue; }
+      if (pj < 0) { pdh[i] = pdl[i] = NaN; tr[i] = 0; bias[i] = 0; continue; }
+      bias[i] = pj >= 1 ? biasOf(days[pj], days[pj - 1]) : 0;
       pdh[i] = days[pj].h; pdl[i] = days[pj].l;
       tr[i] = pj < 200 ? 0 : (cl[pj] > e50[pj] && e50[pj] > e200[pj] ? 1 : cl[pj] < e50[pj] && e50[pj] < e200[pj] ? -1 : 0);
     }
-    return { pdh: pdh, pdl: pdl, trend: tr };
+    return { pdh: pdh, pdl: pdl, trend: tr, bias: bias };
   }
 
   function barSeconds(c) {
@@ -43,7 +51,7 @@
 
   function detect(c, opts) {
     opts = opts || {};
-    var n = c.length, auto = opts.rr === 'auto' || opts.rr === undefined, fixedRr = typeof opts.rr === 'number' ? opts.rr : 2;
+    var n = c.length, ext = opts.rr === 'ext', auto = opts.rr === 'auto' || opts.rr === undefined, fixedRr = typeof opts.rr === 'number' ? opts.rr : 2;
     var minScore = opts.minScore === undefined ? 0 : opts.minScore;
     var atr = E.atrSeries(c, 14), bs = barSeconds(c), intraday = bs < 86400;
     var sw = M.swings(c, 2), list = [], cnt = new Array(n), i, k;
@@ -56,8 +64,8 @@
       ents.push({ i: t.createdIdx, dir: t.dir === 'long' ? 1 : -1, entry: t.entry, sl: t.sl, valid: 36, model: 'ict', level: t.level, swingIdx: t.swingIdx, sweepIdx: t.sweepIdx,
         zone: t.fvg ? { i0: t.fvg.i0, lo: t.fvg.lo, hi: t.fvg.hi } : null });
     });
-    ['ifvg', 'ob', 'turtle'].forEach(function (m) {
-      var fn = m === 'ifvg' ? M.entriesIfvg : m === 'ob' ? M.entriesOb : M.entriesTurtle;
+    ['ifvg', 'ob', 'turtle', 'bpr', 'sb'].forEach(function (m) {
+      var fn = { ifvg: M.entriesIfvg, ob: M.entriesOb, turtle: M.entriesTurtle, bpr: M.entriesBpr, sb: M.entriesSb }[m];
       fn(c, atr).forEach(function (e) { e.model = m; ents.push(e); });
     });
 
@@ -73,6 +81,7 @@
       if (!(a > 0)) { e.score = -1; return; }
       // HTF тренд
       if (dc.trend[i] === d) tags.push('HTF');
+      if (intraday && dc.bias[i] === d) tags.push('Bias');
       // Premium / Discount (соңғы 100 шам диапазоны)
       var hi = -Infinity, lo = Infinity;
       for (j = Math.max(0, i - 100); j <= i; j++) { if (c[j].high > hi) hi = c[j].high; if (c[j].low < lo) lo = c[j].low; }
@@ -84,6 +93,7 @@
         if (d > 0) { if (!H && s.kind === 'H') H = s; else if (H && s.kind === 'L' && s.idx < H.idx) { L = s; break; } }
         else { if (!L && s.kind === 'L') L = s; else if (L && s.kind === 'H' && s.idx < L.idx) { H = s; break; } }
       }
+      e.leg = H && L && H.p - L.p >= a ? { H: H.p, L: L.p } : null;
       if (H && L && H.p - L.p >= a) {
         var ret = d > 0 ? (H.p - px) / (H.p - L.p) : (px - L.p) / (H.p - L.p);
         if (ret >= 0.5 && ret <= 0.79) tags.push('Fibo');
@@ -117,6 +127,17 @@
       if (e.score < 0) return;
       var risk = Math.abs(e.px - e.sl), d = e.dir, best = null, i = e.i, jj, s, broken, t;
       if (!(risk > 0)) { e.score = -1; return; }
+      if (ext) {                         // Fib extension мақсаттары: 1.272 / 1.414 / 1.618 (соңғы импульс аяғынан)
+        if (!e.leg) { e.score = -1; return; }
+        var rg = e.leg.H - e.leg.L, got = null;
+        [1.272, 1.414, 1.618].forEach(function (k) {
+          if (got !== null) return;
+          var dd = d > 0 ? e.leg.L + k * rg - e.px : e.px - (e.leg.H - k * rg);
+          if (dd >= 1.5 * risk && dd <= 6 * risk) got = dd;
+        });
+        if (got === null) e.score = -1; else e.rr = got / risk;
+        return;
+      }
       if (!auto) { e.rr = fixedRr; return; }
       for (jj = cnt[i] - 1; jj >= 0 && jj >= cnt[i] - 60; jj--) {
         s = list[jj];
@@ -139,7 +160,7 @@
       return t;
     }
     out.trades.forEach(enrich); out.pending.forEach(enrich);
-    out.opts = { retraceWindow: 48, rr: auto ? 'auto' : fixedRr };
+    out.opts = { retraceWindow: 48, rr: auto ? 'auto' : ext ? 'ext' : fixedRr };
     out.total = ents.length; out.eligible = kept.length;
     return out;
   }
