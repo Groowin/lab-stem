@@ -105,6 +105,18 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
   </table></div>
   <p class="hint">Sharpe аралығы нөлді қамтыса, нәтиже сенімсіз. Екі жарты — деректің бірінші және екінші жартысындағы Sharpe: екеуі де оң болғаны жақсы.</p>
 
+  <h2>Forward-тест (шынайы уақытта)</h2>
+  <p class="lead" id="fwLead">Сетаптар сағат сайын Binance деректерінен автоматты тіркеледі. Кіру, стоп, тейк сетап пайда болған сәтте бекітіледі, кейін өзгермейді, сондықтан бұл нәтижені тарихқа қарап «түзету» мүмкін емес.</p>
+  <div class="wrap"><table id="fwSum" aria-label="Forward-тест қорытындысы">
+    <thead><tr><th>Модель</th><th>Жабылған</th><th>Win %</th><th>Gross R</th><th>Net R (12 bps)</th><th>Күтуде/ашық</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="wrap" style="margin-top:10px"><table id="fwLast" aria-label="Соңғы сетаптар">
+    <thead><tr><th>Уақыт (UTC)</th><th>Актив · ТФ</th><th>Модель</th><th>Бағыт</th><th>RR</th><th>Күйі</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <p class="hint" id="fwHint"></p>
+
   <div class="note">
     <p>Бұл тарихи backtest. Өткен нәтиже болашақты кепілдемейді, қаржы кеңесі емес.</p>
     <p>Комиссия әр позиция өзгерісіне есептелген (<span id="cost">10</span> bps). Параметрлері әдебиеттен алынған, тарихқа қарап таңдалмаған.</p>
@@ -227,6 +239,44 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
     sel.addEventListener('change', function () { show(sel.value); });
     show(sel.value);
   }
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var URL_LOG = 'https://raw.githubusercontent.com/Groowin/lab-stem/forward-log/log.json';
+  var MN = { ict: 'ICT', ifvg: 'IFVG', ob: 'Order block', turtle: 'Turtle soup' }, ST = { pending: 'күтуде', open: 'ашық', win: 'тейк', loss: 'стоп', timeout: 'уақыт', cancelled: 'күшін жойды' };
+  var BPS = 12;
+  var q = function (s) { return document.querySelector(s); };
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var fr = function (x) { return (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(1) + 'R'; };
+  var clsR = function (x) { return x >= 0 ? 'up' : 'down'; };
+  function stamp(t) { return new Date(t * 1000).toISOString().slice(5, 16).replace('T', ' '); }
+  function empty(text) {
+    q('#fwSum tbody').innerHTML = '<tr><td colspan="6" style="text-align:left">' + esc(text) + '</td></tr>';
+    q('#fwLast tbody').innerHTML = '';
+  }
+  fetch(URL_LOG, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (L) {
+    var items = (L && L.items) || [];
+    if (!items.length) { empty('Журнал әлі бос: бірінші сетап пайда болғанда осында көрінеді (Actions сағат сайын тексереді).'); return; }
+    var done = function (x) { return x.status === 'win' || x.status === 'loss' || x.status === 'timeout'; };
+    var net = function (x) { return x.r - (BPS / 1e4) / x.risk_pct; };      // BPS — екі жақты (кіру+шығу) жиынтық комиссия
+    var groups = Object.keys(MN).map(function (k) { return [MN[k], items.filter(function (x) { return x.model === k; })]; }).concat([['Барлығы', items]]);
+    q('#fwSum tbody').innerHTML = groups.map(function (g, i) {
+      var all = g[1], d = all.filter(done), w = d.filter(function (x) { return x.r > 0; }).length;
+      var gr = d.reduce(function (a, x) { return a + x.r; }, 0), nr = d.reduce(function (a, x) { return a + net(x); }, 0);
+      var live = all.filter(function (x) { return x.status === 'pending' || x.status === 'open'; }).length;
+      return '<tr' + (i === groups.length - 1 ? ' class="total"' : '') + '><td>' + esc(g[0]) + '</td><td>' + d.length + '</td><td>' + (d.length ? Math.round(w / d.length * 100) + '%' : '–') + '</td><td class="' + (d.length ? clsR(gr) : '') + '">' + (d.length ? fr(gr) : '–') + '</td><td class="' + (d.length ? clsR(nr) : '') + '">' + (d.length ? fr(nr) : '–') + '</td><td>' + live + '</td></tr>';
+    }).join('');
+    var last = items.slice().sort(function (a, b) { return b.created - a.created; }).slice(0, 8);
+    q('#fwLast tbody').innerHTML = last.map(function (x) {
+      var st = ST[x.status] + (done(x) ? ' ' + (x.r >= 0 ? '+' : '−') + Math.abs(x.r).toFixed(1) + 'R' : '');
+      return '<tr><td>' + stamp(x.created) + '</td><td>' + esc(x.symbol.replace('USDT', '')) + ' · ' + esc(x.tf) + '</td><td>' + esc(MN[x.model] || x.model) + '</td><td class="' + (x.dir === 'long' ? 'up' : 'down') + '">' + (x.dir === 'long' ? 'Long' : 'Short') + '</td><td>' + x.rr.toFixed(1) + '</td><td>' + esc(st) + '</td></tr>';
+    }).join('');
+    var nd = items.filter(done).length;
+    q('#fwHint').textContent = 'Журнал басталды: ' + String(L.started || '').slice(0, 10) + ', жаңартылды: ' + String(L.updated || '').slice(0, 16).replace('T', ' ') + ' UTC. ' +
+      (nd < 30 ? 'Жабылған мәміле ' + nd + ': 30-дан аз болса қорытынды шығаруға болмайды, кездейсоқ ауытқу басым.' : 'Net R комиссиямен (' + BPS + ' bps) есептелген. Нәтиже нөлден айқын жоғары болғанда ғана сенуге болады.');
+  }).catch(function () { empty('Журнал әлі жарияланбаған немесе оқылмады. GitHub → Actions → «Forward-тест журналы» жұмысын бір рет қолмен іске қос.'); });
 })();
 </script>
 </body>

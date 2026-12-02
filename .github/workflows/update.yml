@@ -38,6 +38,7 @@ jobs:
         run: |
           python tests/test_backtest.py
           python tests/test_models_parity.py
+          node tests/test_forward.js
       - name: Бүгінгі сигналдар мен нәтиже
         run: python ml/signals.py
       - name: Сайтты жинау

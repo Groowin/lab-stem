@@ -17,14 +17,14 @@
   var TFS = ['15m', '1h', '4h', '1d'];
 
   /* ---------- күй ---------- */
-  var state = { theme: 'light', custom: {}, rr: 'auto', fee: 'none', live: true, model: 'conf', minScore: 2, rail: false, grid: false, sym: 'BTCUSDT', tf: '1h', label: '', demo: true, candles: [], res: null, stats: null, selectedId: null, files: [], manifest: [] };
+  var state = { theme: 'light', custom: {}, rr: 'auto', fee: 'none', live: true, model: 'conf', minScore: 2, rail: false, acct: 1000, riskPct: 1, grid: false, sym: 'BTCUSDT', tf: '1h', label: '', demo: true, candles: [], res: null, stats: null, selectedId: null, files: [], manifest: [] };
   var STORE = 'ictlab.v1';
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(STORE)); if (!s) return;
       if (THEMES[s.theme]) state.theme = s.theme; else if (s.theme) state.theme = s.theme === 'paper' ? 'light' : 'dark';
       if (s.custom) { state.custom = s.custom; delete state.custom.chart; }
-      if (s.v === 2) { if ([1.5, 2, 3, 'auto'].indexOf(s.rr) >= 0) state.rr = s.rr; if (s.minScore >= 0 && s.minScore <= 6) state.minScore = s.minScore; state.rail = !!s.rail; }
+      if (s.v === 2) { if ([1.5, 2, 3, 'auto'].indexOf(s.rr) >= 0) state.rr = s.rr; if (s.minScore >= 0 && s.minScore <= 6) state.minScore = s.minScore; state.rail = !!s.rail; if (s.acct >= 0) state.acct = s.acct; if (s.riskPct > 0 && s.riskPct <= 100) state.riskPct = s.riskPct; }
       if (FEES[s.fee]) state.fee = s.fee;
       state.grid = !!s.grid; if (s.live === false) state.live = false;
       if (s.v === 2 && MODELS[s.model]) state.model = s.model;
@@ -32,7 +32,7 @@
       if (TFS.indexOf(s.tf) >= 0) state.tf = s.tf;
     } catch (e) {}
   }
-  function save() { try { localStorage.setItem(STORE, JSON.stringify({ v: 2, minScore: state.minScore, rail: state.rail, theme: state.theme, custom: state.custom, rr: state.rr, fee: state.fee, model: state.model, live: state.live, grid: state.grid, sym: state.sym, tf: state.tf })); } catch (e) {} }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify({ v: 2, acct: state.acct, riskPct: state.riskPct, minScore: state.minScore, rail: state.rail, theme: state.theme, custom: state.custom, rr: state.rr, fee: state.fee, model: state.model, live: state.live, grid: state.grid, sym: state.sym, tf: state.tf })); } catch (e) {} }
 
   function colors() { return Object.assign({}, THEMES[state.theme], state.custom); }
   function hexToRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
@@ -260,6 +260,14 @@
   var RES_TXT = { win: function (t) { return fr(netR(t)); }, loss: function (t) { return fr(netR(t)); }, timeout: function (t) { return fr(netR(t)) + ' · уақыт'; }, open: function () { return 'ашық'; }, pending: function () { return 'күтуде'; } };
   function listItems() { var r = state.res; return r.pending.concat(r.trades.slice().reverse()); }
 
+  function sizeRows(t) {
+    var riskUsd = state.acct * state.riskPct / 100, units = riskUsd / t.risk, notional = units * t.entry;
+    var feeUsd = notional * 2 * (FEES[state.fee].bps || 0) / 1e4;
+    return '<dt>Көлем</dt><dd>' + units.toLocaleString('en-US', { maximumFractionDigits: t.entry >= 1000 ? 4 : 2 }) + '</dd>' +
+      '<dt>Позиция</dt><dd>' + Math.round(notional).toLocaleString('en-US') + ' USDT' + (state.acct > 0 ? ' · ' + (notional / state.acct).toFixed(1) + '×' : '') + '</dd>' +
+      '<dt>Тәуекел</dt><dd>' + riskUsd.toFixed(2) + ' USDT' + (feeUsd ? ' + ком. ' + feeUsd.toFixed(2) : '') + '</dd>' +
+      (feeUsd > 0.3 * riskUsd ? '<dt>Ескерту</dt><dd class="warnTxt">Комиссия тәуекелдің ' + Math.round(feeUsd / riskUsd * 100) + '%-ы: стоп тым жақын</dd>' : '');
+  }
   function renderList() {
     var items = listItems(), ul = $('#sigList'), c = state.candles;
     $('#sigCount').textContent = items.length ? '(' + items.length + ')' : '';
@@ -278,7 +286,8 @@
           '<dt>Кіру</dt><dd>' + fp(t.entry) + '</dd>' +
           '<dt>Стоп</dt><dd>' + fp(t.sl) + '</dd>' +
           '<dt>Тейк</dt><dd>' + fp(t.tp) + '</dd>' +
-          '<dt>Тәуекел</dt><dd>' + (t.risk / t.atrAt).toFixed(1) + ' ATR</dd>' +
+          '<dt>Стоп қашықтығы</dt><dd>' + (t.risk / t.entry * 100).toFixed(2) + '% · ' + (t.risk / t.atrAt).toFixed(1) + ' ATR</dd>' +
+          sizeRows(t) +
           (t.tags ? '<dt>Расталу</dt><dd class="tags">' + (t.tags.length ? t.tags.map(function (g) { return '<i title="' + esc(CF.TAG_HELP[g]) + '">' + esc(g) + '</i>'; }).join('') : 'жоқ') + '</dd>' : '') +
           (t.model ? (t.fvg ? '<dt>Аймақ өлшемі</dt><dd>' + t.feats.fvgAtr.toFixed(2) + ' ATR</dd>' : '') + '</dl>' :
           '<dt>Sweep тереңдігі</dt><dd>' + t.feats.depthAtr.toFixed(2) + ' ATR</dd>' +
@@ -454,6 +463,8 @@
     state.tf = b.dataset.tf; save(); loadSelection();
   });
   $('#rr').addEventListener('change', function (e) { state.rr = e.target.value === 'auto' ? 'auto' : Number(e.target.value); save(); recompute(); });
+  $('#acct').addEventListener('input', function (e) { state.acct = Math.max(0, Number(e.target.value) || 0); save(); renderList(); });
+  $('#riskPct').addEventListener('input', function (e) { var v = Number(e.target.value); if (v > 0 && v <= 100) { state.riskPct = v; save(); renderList(); } });
   $('#minScore').addEventListener('change', function (e) { state.minScore = Number(e.target.value); save(); recompute(); });
   $('#railBtn').addEventListener('click', function () { state.rail = !state.rail; save(); applyRail(); });
   function applyRail() { document.querySelector('.layout').classList.toggle('noRail', !state.rail); $('#railBtn').setAttribute('aria-pressed', String(state.rail)); }
@@ -474,7 +485,7 @@
   window.addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer && e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
 
   /* ---------- іске қосу ---------- */
-  load(); $('#rr').value = String(state.rr); $('#minScore').value = String(state.minScore); applyRail();
+  load(); $('#rr').value = String(state.rr); $('#minScore').value = String(state.minScore); $('#acct').value = state.acct; $('#riskPct').value = state.riskPct; applyRail();
   $('#fee').innerHTML = Object.keys(FEES).map(function (k) { return '<option value="' + k + '">' + FEES[k].name + '</option>'; }).join('');
   $('#fee').value = state.fee; $('#live').checked = state.live;
   $('#model').innerHTML = Object.keys(MODELS).map(function (k) { return '<option value="' + k + '">' + MODELS[k] + '</option>'; }).join('');
