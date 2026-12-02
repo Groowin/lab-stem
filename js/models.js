@@ -174,7 +174,67 @@
     return res;
   }
 
-  var NAMES = { ifvg: 'IFVG', ob: 'OB', turtle: 'Turtle', ict: 'ICT', bpr: 'BPR', sb: 'SilverBullet' };
+  /* Malaysian SnR: A-level (жабылу бағасының шыңы) / V-level (аңғары). Level — сызықтық (close) графиктің бұрылысы, фитильсіз.
+     Fresh: түзілгеннен кейін ешбір фитиль тиген жоқ. Дене деңгейді кессе — қайта fresh. Деңгей шам жабылғанда (m+1) ғана белгілі. */
+  var SNR_AGE = 600, SNR_K = 3;
+  function snrLevels(c) {
+    var n = c.length, all = [], act = [], i, q;
+    for (i = 1; i < n; i++) {
+      for (q = 0; q < act.length; q++) {            // i шамы бұрынғы деңгейлерге тиді ме
+        var L = act[q];
+        if (i <= L.born) continue;
+        var bodyCross = Math.min(c[i].open, c[i].close) < L.p && L.p < Math.max(c[i].open, c[i].close);
+        var touch = c[i].low <= L.p && L.p <= c[i].high;
+        if (bodyCross) { if (!L.state) { L.ev.push([i, true]); L.state = true; } }
+        else if (touch && L.state) { L.ev.push([i, false]); L.state = false; }
+      }
+      act = act.filter(function (x) { return i - x.born <= SNR_AGE; });
+      var m = i - SNR_K;
+      if (m >= SNR_K) {                              // m — жабылу бойынша ±SNR_K шамдағы шың/аңғар
+        var isA = true, isV = true, j;
+        for (j = 1; j <= SNR_K; j++) {
+          if (!(c[m].close > c[m - j].close && c[m].close >= c[m + j].close)) isA = false;
+          if (!(c[m].close < c[m - j].close && c[m].close <= c[m + j].close)) isV = false;
+        }
+        if (isA) { var a = { kind: 'A', p: c[m].close, at: m, born: i, ev: [], state: true }; all.push(a); act.push(a); }
+        if (isV) { var v = { kind: 'V', p: c[m].close, at: m, born: i, ev: [], state: true }; all.push(v); act.push(v); }
+      }
+    }
+    return all;
+  }
+  /* i шамы ашылғанда (i-1 дейінгі мәлімет) деңгей fresh па */
+  function snrFresh(L, i) {
+    if (i <= L.born) return false;
+    var st = true;
+    for (var k = 0; k < L.ev.length && L.ev[k][0] < i; k++) st = L.ev[k][1];
+    return st;
+  }
+  /* Реакция: fresh V-ға фитильмен тиіп, үстінде жабылды → long; fresh A-ға тиіп, астында жабылды → short. Кіру — келесі шам ашылуында. */
+  function entriesSnr(c, atr) {
+    var lv = snrLevels(c), res = [], n = c.length, byBorn = {};
+    lv.forEach(function (L) { (byBorn[L.born] = byBorn[L.born] || []).push(L); });
+    var act = [];
+    for (var i = 0; i < n; i++) {
+      var a = atr[i];
+      act = act.filter(function (x) { return i - x.born <= SNR_AGE; });
+      if (ok(a) && i + 1 < n) {
+        for (var q = 0; q < act.length; q++) {
+          var L = act[q];
+          if (!snrFresh(L, i)) continue;
+          var d = 0;
+          if (L.kind === 'V' && c[i].low <= L.p && c[i].close > L.p) d = 1;
+          else if (L.kind === 'A' && c[i].high >= L.p && c[i].close < L.p) d = -1;
+          if (!d) continue;
+          var sl = d > 0 ? Math.min(c[i].low, L.p) - 0.1 * a : Math.max(c[i].high, L.p) + 0.1 * a, risk = Math.abs(c[i].close - sl);
+          if (RMIN * a <= risk && risk <= RMAX * a) { res.push({ i: i, dir: d, entry: null, sl: sl, valid: 1, zone: null, level: L.p, swingIdx: L.at }); break; }
+        }
+      }
+      (byBorn[i] || []).forEach(function (L) { act.push(L); });
+    }
+    return res;
+  }
+
+  var NAMES = { ifvg: 'IFVG', ob: 'OB', turtle: 'Turtle', ict: 'ICT', bpr: 'BPR', sb: 'SilverBullet', snr: 'MSNR' };
 
   function simulate(c, ents, atr, rr, model) {
     var n = c.length, free = -1, trades = [], pending = [], maxHold = 96, id = 1;
@@ -230,11 +290,11 @@
 
   function detect(candles, model, opts) {
     var rr = (opts && opts.rr) || 2, atr = E.atrSeries(candles, 14);
-    var fn = model === 'ifvg' ? entriesIfvg : model === 'ob' ? entriesOb : model === 'bpr' ? entriesBpr : model === 'sb' ? entriesSb : entriesTurtle;
+    var fn = model === 'ifvg' ? entriesIfvg : model === 'ob' ? entriesOb : model === 'bpr' ? entriesBpr : model === 'sb' ? entriesSb : model === 'snr' ? entriesSnr : entriesTurtle;
     var out = simulate(candles, fn(candles, atr), atr, rr, model);
     out.opts = { retraceWindow: 48, rr: rr };
     return out;
   }
 
-  return { simulate: simulate, swings: swings, detect: detect, entriesIfvg: entriesIfvg, entriesTurtle: entriesTurtle, entriesOb: entriesOb, entriesBpr: entriesBpr, entriesSb: entriesSb, nyHour: nyHour, NAMES: NAMES };
+  return { simulate: simulate, swings: swings, detect: detect, entriesIfvg: entriesIfvg, entriesTurtle: entriesTurtle, entriesOb: entriesOb, entriesBpr: entriesBpr, entriesSb: entriesSb, entriesSnr: entriesSnr, snrLevels: snrLevels, snrFresh: snrFresh, nyHour: nyHour, NAMES: NAMES };
 });

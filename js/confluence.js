@@ -7,11 +7,11 @@
   else root.ICTConfluence = factory(root.ICTEngine, root.ICTModels);
 })(typeof self !== 'undefined' ? self : this, function (E, M) {
   'use strict';
-  var TAGS = ['HTF', 'Bias', 'P/D', 'Fibo', 'Liq', 'KZ', 'Vol', 'Кластер'];
+  var TAGS = ['HTF', 'Bias', 'P/D', 'Fibo', 'Liq', 'KZ', 'Vol', 'SNR', 'Кластер'];
   var TAG_HELP = {
     'HTF': 'Күндік тренд бағытымен (EMA50/EMA200)', 'Bias': 'Күн bias-ы (ертеңгі PDH/PDL жабылу логикасы) сигнал бағытымен сәйкес', 'P/D': 'Premium/Discount: long — дисконтта, short — премиумда',
     'Fibo': 'Соңғы импульстің 50–79% кері қайтуында (OTE)', 'Liq': 'Алдыңғы күн биігі/төмені (немесе тең деңгей) ликвидтігі алынды',
-    'KZ': 'Killzone уақыты (Лондон/Нью-Йорк)', 'Vol': 'Соңғы шамдарда көлем өсімі', 'Кластер': 'Басқа модельдің аймағымен беттесті'
+    'KZ': 'Killzone уақыты (Лондон/Нью-Йорк)', 'Vol': 'Соңғы шамдарда көлем өсімі', 'SNR': 'Malaysian SnR: fresh A/V деңгейінің жанында (0.3 ATR)', 'Кластер': 'Басқа модельдің аймағымен беттесті'
   };
 
   function ema(a, n) { var k = 2 / (n + 1), out = [], p = null; for (var i = 0; i < a.length; i++) { p = p === null ? a[i] : a[i] * k + p * (1 - k); out.push(p); } return out; }
@@ -64,17 +64,21 @@
       ents.push({ i: t.createdIdx, dir: t.dir === 'long' ? 1 : -1, entry: t.entry, sl: t.sl, valid: 36, model: 'ict', level: t.level, swingIdx: t.swingIdx, sweepIdx: t.sweepIdx,
         zone: t.fvg ? { i0: t.fvg.i0, lo: t.fvg.lo, hi: t.fvg.hi } : null });
     });
-    ['ifvg', 'ob', 'turtle', 'bpr', 'sb'].forEach(function (m) {
-      var fn = { ifvg: M.entriesIfvg, ob: M.entriesOb, turtle: M.entriesTurtle, bpr: M.entriesBpr, sb: M.entriesSb }[m];
+    ['ifvg', 'ob', 'turtle', 'bpr', 'sb', 'snr'].forEach(function (m) {
+      var fn = { ifvg: M.entriesIfvg, ob: M.entriesOb, turtle: M.entriesTurtle, bpr: M.entriesBpr, sb: M.entriesSb, snr: M.entriesSnr }[m];
       fn(c, atr).forEach(function (e) { e.model = m; ents.push(e); });
     });
 
+    var slBuf = opts.slBuf || 0;
+    if (slBuf > 0) ents.forEach(function (e) { var aa = atr[e.i]; if (aa > 0) e.sl = e.dir > 0 ? e.sl - slBuf * aa : e.sl + slBuf * aa; });
+    var lv = M.snrLevels(c), lvByBorn = lv;                // born бойынша өспелі
     /* 2) әр ордерге расталулар */
     function volOk(i) {
       var s = 0, m = 0, j; if (i < 25) return false;
       for (j = i - 24; j < i - 4; j++) s += c[j].volume; s /= 20; if (!(s > 0)) return false;
       for (j = i - 4; j <= i; j++) m = Math.max(m, c[j].volume); return m >= 1.5 * s;
     }
+    function lvLo(i) { var lo = 0, hi = lv.length; while (lo < hi) { var mid = (lo + hi) >> 1; if (lv[mid].born < i - 600) lo = mid + 1; else hi = mid; } return lo; }
     ents.forEach(function (e) {
       var i = e.i, d = e.dir, a = atr[i], px = e.entry === null ? c[i].close : e.entry, tags = [], j;
       e.px = px;
@@ -111,6 +115,12 @@
       if (intraday) { var h = Math.floor((c[i].time % 86400) / 3600); if ((h >= 7 && h <= 10) || (h >= 12 && h <= 15)) tags.push('KZ'); }
       // Көлем
       if (volOk(i)) tags.push('Vol');
+      // MSNR: fresh A/V деңгейі жақын (long — V төменде/жанында, short — A жоғарыда/жанында)
+      for (var q = lvLo(i); q < lv.length && lv[q].born < i; q++) {
+        var Lv = lv[q];
+        if (i - Lv.born > 600 || Math.abs(Lv.p - px) > 0.3 * a) continue;
+        if (((d > 0 && Lv.kind === 'V') || (d < 0 && Lv.kind === 'A')) && M.snrFresh(Lv, i)) { tags.push('SNR'); break; }
+      }
       e.tags = tags;
     });
     // Кластер: басқа модельдің сол бағыттағы ордері жақын (48 шам, 0.5 ATR)
@@ -160,7 +170,7 @@
       return t;
     }
     out.trades.forEach(enrich); out.pending.forEach(enrich);
-    out.opts = { retraceWindow: 48, rr: auto ? 'auto' : ext ? 'ext' : fixedRr };
+    out.opts = { retraceWindow: 48, rr: auto ? 'auto' : ext ? 'ext' : fixedRr, slBuf: slBuf };
     out.total = ents.length; out.eligible = kept.length;
     return out;
   }
