@@ -23,7 +23,7 @@ const cc = c.slice(0, 5000), r1 = C.detect(cc, { rr: 'auto' }), key2 = t => `${t
 const r2 = C.detect(c.slice(0, 4000), { rr: 'auto' });
 const s1 = new Map(r1.trades.map(t => [key2(t), t.tags.join()]));
 let tagBad = 0, tagCmp = 0;
-for (const t of r2.trades) { if (t.createdIdx > 3990) continue; const k = key2(t); if (s1.has(k)) { tagCmp++; if (s1.get(k) !== t.tags.join()) tagBad++; } }
+for (const t of r2.trades) { if (t.createdIdx >= 3998) continue; const k = key2(t); if (s1.has(k)) { tagCmp++; if (s1.get(k) !== t.tags.join()) tagBad++; } }
 console.log(`confluence теги: салыстырылды ${tagCmp}, сәйкессіз ${tagBad}`); bad += tagBad;
 // кездейсоқ серуен: брутто орта R ~ 0
 for (const mode of ['auto', 'ext', 2]) {

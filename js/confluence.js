@@ -123,11 +123,11 @@
       }
       e.tags = tags;
     });
-    // Кластер: басқа модельдің сол бағыттағы ордері жақын (48 шам, 0.5 ATR)
+    // Кластер: басқа модельдің сол бағыттағы ордері ӨТКЕНДЕ немесе сол шамда болды (48 шам, 0.5 ATR); болашақты қарамайды
     ents.forEach(function (e) {
       if (e.score === -1) return;
       var a = atr[e.i];
-      var hit = ents.some(function (o) { return o !== e && o.model !== e.model && o.dir === e.dir && Math.abs(o.i - e.i) <= 48 && Math.abs((o.entry === null ? o.px : o.entry) - e.px) <= 0.5 * a; });
+      var hit = ents.some(function (o) { return o !== e && o.model !== e.model && o.dir === e.dir && o.i <= e.i && e.i - o.i <= 48 && Math.abs((o.entry === null ? o.px : o.entry) - e.px) <= 0.5 * a; });
       if (hit) e.tags.push('Кластер');
       e.score = e.tags.length;
     });
