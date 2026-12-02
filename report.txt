@@ -1,0 +1,424 @@
+Жасалды: 2026-12-02 19:58 UTC, commit c0af7fd
+
+################ TP: авто RR, стоп буфері +0 ATR, комиссия 6 bps/жақ ################
+Барлығы        n=13424 win= 28% RR=3.0 gross=+0.011 net=-0.181±0.029
+  discovery    n=6712  win= 29% RR=3.0 gross=+0.020 net=-0.170±0.041
+  holdout      n=6712  win= 28% RR=3.0 gross=+0.003 net=-0.192±0.041
+
+Тексерілген комбинация (n≥150 discovery): 601
+Discovery-де net>0: 61; олардың holdout-та (n≥100) net>0: 4/61, holdout орташа net -0.100R
+
+-- Discovery бойынша ТОП-10 (net R) → holdout
+ bpr     бәрі [Vol]
+    disc n=166   win= 34% RR=3.7 gross=+0.487 net=+0.281±0.341
+    HOLD n=175   win= 21% RR=3.6 gross=-0.070 net=-0.303±0.275
+ bpr     бәрі [Кластер]
+    disc n=202   win= 33% RR=3.7 gross=+0.419 net=+0.198±0.302
+    HOLD n=222   win= 22% RR=3.6 gross=-0.094 net=-0.344±0.241
+ бәрі    4h   [Bias+Vol+SNR]
+    disc n=217   win= 35% RR=3.0 gross=+0.274 net=+0.168±0.244
+    HOLD n=216   win= 31% RR=2.9 gross=+0.090 net=-0.021±0.229
+ бәрі    4h   [Bias+Vol]
+    disc n=333   win= 34% RR=2.9 gross=+0.263 net=+0.166±0.199
+    HOLD n=352   win= 30% RR=3.0 gross=+0.067 net=-0.036±0.178
+ бәрі    4h   [Bias+P/D+SNR]
+    disc n=158   win= 35% RR=3.0 gross=+0.263 net=+0.151±0.285
+    HOLD n=180   win= 28% RR=3.0 gross=+0.004 net=-0.108±0.244
+ snr     4h   [Vol+Кластер]
+    disc n=173   win= 35% RR=2.8 gross=+0.235 net=+0.145±0.265
+    HOLD n=185   win= 30% RR=2.8 gross=+0.066 net=-0.030±0.249
+ бәрі    4h   [Vol+Кластер]
+    disc n=292   win= 34% RR=3.0 gross=+0.237 net=+0.144±0.209
+    HOLD n=304   win= 28% RR=3.0 gross=-0.003 net=-0.106±0.191
+ бәрі    4h   [Bias+P/D+Vol]
+    disc n=153   win= 33% RR=3.0 gross=+0.239 net=+0.143±0.299
+    HOLD n=182   win= 30% RR=3.0 gross=+0.075 net=-0.018±0.247
+ бәрі    4h   [Bias+P/D]
+    disc n=245   win= 33% RR=3.0 gross=+0.242 net=+0.140±0.234
+    HOLD n=294   win= 29% RR=3.0 gross=+0.031 net=-0.069±0.193
+ bpr     бәрі [–]
+    disc n=236   win= 31% RR=3.7 gross=+0.346 net=+0.134±0.275
+    HOLD n=264   win= 22% RR=3.6 gross=-0.070 net=-0.305±0.222
+
+-- Winrate жоғары (net>-0.1R) → holdout
+ snr     бәрі [Bias+P/D+Fibo]
+    disc n=153   win= 37% RR=2.6 gross=+0.247 net=+0.049±0.273
+    HOLD n=168   win= 24% RR=2.8 gross=-0.150 net=-0.334±0.245
+ snr     1h   [Liq+Vol+Кластер]
+    disc n=304   win= 37% RR=2.7 gross=+0.212 net=+0.019±0.193
+    HOLD n=250   win= 35% RR=2.6 gross=+0.134 net=-0.051±0.204
+ snr     бәрі [Liq+Vol+Кластер]
+    disc n=416   win= 36% RR=2.7 gross=+0.209 net=+0.043±0.166
+    HOLD n=355   win= 33% RR=2.7 gross=+0.096 net=-0.064±0.171
+ snr     1h   [Bias+P/D+Liq]
+    disc n=214   win= 36% RR=2.8 gross=+0.212 net=+0.011±0.237
+    HOLD n=185   win= 30% RR=2.8 gross=-0.007 net=-0.176±0.226
+ snr     бәрі [Fibo+Vol+Кластер]
+    disc n=167   win= 36% RR=2.6 gross=+0.185 net=-0.003±0.254
+    HOLD n=170   win= 33% RR=2.6 gross=+0.132 net=-0.041±0.262
+
+################ TP: авто RR, стоп буфері +0.3 ATR, комиссия 6 bps/жақ ################
+Барлығы        n=10231 win= 30% RR=2.7 gross=+0.022 net=-0.108±0.032
+  discovery    n=5114  win= 31% RR=2.7 gross=+0.024 net=-0.103±0.044
+  holdout      n=5117  win= 30% RR=2.8 gross=+0.020 net=-0.114±0.045
+
+Тексерілген комбинация (n≥150 discovery): 498
+Discovery-де net>0: 146; олардың holdout-та (n≥100) net>0: 18/146, holdout орташа net -0.073R
+
+-- Discovery бойынша ТОП-10 (net R) → holdout
+ бәрі    4h   [Bias+Vol+SNR]
+    disc n=172   win= 41% RR=2.6 gross=+0.390 net=+0.318±0.267
+    HOLD n=169   win= 29% RR=2.6 gross=-0.087 net=-0.165±0.222
+ snr     4h   [Bias+Vol]
+    disc n=205   win= 41% RR=2.5 gross=+0.367 net=+0.300±0.234
+    HOLD n=204   win= 32% RR=2.5 gross=-0.007 net=-0.078±0.207
+ бәрі    4h   [Bias+Vol]
+    disc n=272   win= 40% RR=2.6 gross=+0.348 net=+0.279±0.208
+    HOLD n=271   win= 33% RR=2.6 gross=+0.070 net=-0.002±0.191
+ бәрі    4h   [Bias+Liq+Vol]
+    disc n=190   win= 41% RR=2.5 gross=+0.335 net=+0.266±0.244
+    HOLD n=170   win= 32% RR=2.6 gross=+0.057 net=-0.017±0.242
+ бәрі    4h   [Vol+Кластер]
+    disc n=251   win= 38% RR=2.6 gross=+0.278 net=+0.208±0.213
+    HOLD n=237   win= 29% RR=2.7 gross=-0.028 net=-0.102±0.207
+ бәрі    4h   [P/D+Vol+Кластер]
+    disc n=154   win= 38% RR=2.7 gross=+0.271 net=+0.199±0.276
+    HOLD n=141   win= 27% RR=2.8 gross=-0.055 net=-0.124±0.278
+ бәрі    4h   [Bias+SNR]
+    disc n=247   win= 38% RR=2.6 gross=+0.270 net=+0.196±0.217
+    HOLD n=270   win= 31% RR=2.7 gross=-0.012 net=-0.094±0.183
+ бәрі    4h   [Vol+SNR+Кластер]
+    disc n=179   win= 37% RR=2.7 gross=+0.260 net=+0.189±0.255
+    HOLD n=173   win= 27% RR=2.7 gross=-0.085 net=-0.163±0.235
+ snr     4h   [Liq+Vol]
+    disc n=329   win= 38% RR=2.5 gross=+0.248 net=+0.184±0.181
+    HOLD n=302   win= 33% RR=2.5 gross=+0.030 net=-0.040±0.174
+ бәрі    4h   [Liq+Vol+Кластер]
+    disc n=181   win= 38% RR=2.6 gross=+0.253 net=+0.182±0.251
+    HOLD n=151   win= 31% RR=2.7 gross=+0.029 net=-0.043±0.260
+
+-- Winrate жоғары (net>-0.1R) → holdout
+ snr     4h   [Bias+Vol]
+    disc n=205   win= 41% RR=2.5 gross=+0.367 net=+0.300±0.234
+    HOLD n=204   win= 32% RR=2.5 gross=-0.007 net=-0.078±0.207
+ бәрі    4h   [Bias+Vol+SNR]
+    disc n=172   win= 41% RR=2.6 gross=+0.390 net=+0.318±0.267
+    HOLD n=169   win= 29% RR=2.6 gross=-0.087 net=-0.165±0.222
+ бәрі    4h   [Bias+Liq+Vol]
+    disc n=190   win= 41% RR=2.5 gross=+0.335 net=+0.266±0.244
+    HOLD n=170   win= 32% RR=2.6 gross=+0.057 net=-0.017±0.242
+ бәрі    4h   [Bias+Vol]
+    disc n=272   win= 40% RR=2.6 gross=+0.348 net=+0.279±0.208
+    HOLD n=271   win= 33% RR=2.6 gross=+0.070 net=-0.002±0.191
+ snr     бәрі [HTF+KZ+SNR]
+    disc n=194   win= 39% RR=2.5 gross=+0.258 net=+0.127±0.231
+    HOLD n=269   win= 24% RR=2.8 gross=-0.154 net=-0.293±0.190
+
+################ TP: RR 2, стоп буфері +0 ATR, комиссия 6 bps/жақ ################
+Барлығы        n=17264 win= 34% RR=2.0 gross=+0.014 net=-0.182±0.021
+  discovery    n=8632  win= 34% RR=2.0 gross=+0.004 net=-0.183±0.030
+  holdout      n=8632  win= 34% RR=2.0 gross=+0.025 net=-0.180±0.030
+
+Тексерілген комбинация (n≥150 discovery): 664
+Discovery-де net>0: 14; олардың holdout-та (n≥100) net>0: 0/14, holdout орташа net -0.095R
+
+-- Discovery бойынша ТОП-10 (net R) → holdout
+ snr     4h   [Bias+Liq+Vol]
+    disc n=269   win= 40% RR=2.0 gross=+0.200 net=+0.106±0.175
+    HOLD n=258   win= 35% RR=2.0 gross=+0.052 net=-0.047±0.175
+ бәрі    1h   [P/D+Fibo+Liq]
+    disc n=189   win= 43% RR=2.0 gross=+0.302 net=+0.098±0.212
+    HOLD n=225   win= 33% RR=2.0 gross=-0.005 net=-0.204±0.187
+ бәрі    4h   [Bias+Liq+Vol]
+    disc n=324   win= 39% RR=2.0 gross=+0.163 net=+0.066±0.159
+    HOLD n=319   win= 34% RR=2.0 gross=+0.023 net=-0.078±0.156
+ snr     4h   [Liq+Vol]
+    disc n=539   win= 38% RR=2.0 gross=+0.135 net=+0.044±0.122
+    HOLD n=527   win= 36% RR=2.0 gross=+0.083 net=-0.016±0.123
+ snr     1h   [Fibo+Liq]
+    disc n=190   win= 42% RR=2.0 gross=+0.263 net=+0.042±0.211
+    HOLD n=207   win= 34% RR=2.0 gross=+0.023 net=-0.196±0.196
+ snr     бәрі [Bias+Liq+Vol]
+    disc n=549   win= 40% RR=2.0 gross=+0.176 net=+0.037±0.122
+    HOLD n=536   win= 37% RR=2.0 gross=+0.111 net=-0.046±0.123
+ snr     4h   [Bias+Liq]
+    disc n=444   win= 38% RR=2.0 gross=+0.123 net=+0.018±0.135
+    HOLD n=439   win= 35% RR=2.0 gross=+0.055 net=-0.050±0.134
+ бәрі    1h   [Fibo+Liq+SNR]
+    disc n=198   win= 41% RR=2.0 gross=+0.242 net=+0.018±0.206
+    HOLD n=229   win= 37% RR=2.0 gross=+0.100 net=-0.123±0.191
+ snr     1h   [Fibo+Liq+SNR]
+    disc n=158   win= 42% RR=2.0 gross=+0.253 net=+0.014±0.231
+    HOLD n=164   win= 38% RR=2.0 gross=+0.134 net=-0.099±0.227
+ бәрі    бәрі [P/D+Fibo+Liq]
+    disc n=305   win= 39% RR=2.0 gross=+0.180 net=+0.012±0.164
+    HOLD n=325   win= 36% RR=2.0 gross=+0.085 net=-0.083±0.159
+
+-- Winrate жоғары (net>-0.1R) → holdout
+ бәрі    1h   [P/D+Fibo+Liq]
+    disc n=189   win= 43% RR=2.0 gross=+0.302 net=+0.098±0.212
+    HOLD n=225   win= 33% RR=2.0 gross=-0.005 net=-0.204±0.187
+ snr     1h   [Fibo+Liq]
+    disc n=190   win= 42% RR=2.0 gross=+0.263 net=+0.042±0.211
+    HOLD n=207   win= 34% RR=2.0 gross=+0.023 net=-0.196±0.196
+ snr     1h   [Fibo+Liq+SNR]
+    disc n=158   win= 42% RR=2.0 gross=+0.253 net=+0.014±0.231
+    HOLD n=164   win= 38% RR=2.0 gross=+0.134 net=-0.099±0.227
+ бәрі    1h   [Fibo+Liq+SNR]
+    disc n=198   win= 41% RR=2.0 gross=+0.242 net=+0.018±0.206
+    HOLD n=229   win= 37% RR=2.0 gross=+0.100 net=-0.123±0.191
+ бәрі    1h   [Fibo+Liq]
+    disc n=258   win= 40% RR=2.0 gross=+0.209 net=+0.005±0.180
+    HOLD n=296   win= 34% RR=2.0 gross=+0.020 net=-0.190±0.164
+
+################ TP: RR 2, стоп буфері +0.3 ATR, комиссия 6 bps/жақ ################
+Барлығы        n=12193 win= 35% RR=2.0 gross=+0.028 net=-0.103±0.025
+  discovery    n=6096  win= 34% RR=2.0 gross=+0.021 net=-0.106±0.036
+  holdout      n=6097  win= 35% RR=2.0 gross=+0.034 net=-0.099±0.036
+
+Тексерілген комбинация (n≥150 discovery): 558
+Discovery-де net>0: 62; олардың holdout-та (n≥100) net>0: 32/62, holdout орташа net -0.003R
+
+-- Discovery бойынша ТОП-10 (net R) → holdout
+ snr     4h   [Bias+Liq+Vol]
+    disc n=204   win= 41% RR=2.0 gross=+0.228 net=+0.160±0.202
+    HOLD n=189   win= 40% RR=2.0 gross=+0.187 net=+0.120±0.208
+ snr     бәрі [P/D+Fibo+Liq]
+    disc n=159   win= 43% RR=2.0 gross=+0.276 net=+0.152±0.230
+    HOLD n=170   win= 37% RR=2.0 gross=+0.104 net=-0.006±0.218
+ snr     4h   [Bias+Liq]
+    disc n=293   win= 40% RR=2.0 gross=+0.189 net=+0.116±0.167
+    HOLD n=291   win= 41% RR=2.0 gross=+0.214 net=+0.143±0.169
+ бәрі    4h   [Bias+Liq+Vol]
+    disc n=254   win= 39% RR=2.0 gross=+0.176 net=+0.107±0.179
+    HOLD n=251   win= 37% RR=2.0 gross=+0.097 net=+0.028±0.178
+ snr     4h   [Liq+Vol]
+    disc n=402   win= 39% RR=2.0 gross=+0.167 net=+0.102±0.142
+    HOLD n=388   win= 39% RR=2.0 gross=+0.142 net=+0.075±0.144
+ бәрі    4h   [Bias+Кластер]
+    disc n=182   win= 39% RR=2.0 gross=+0.164 net=+0.083±0.212
+    HOLD n=188   win= 38% RR=2.0 gross=+0.133 net=+0.053±0.209
+ бәрі    4h   [Bias+Vol]
+    disc n=355   win= 38% RR=2.0 gross=+0.145 net=+0.076±0.151
+    HOLD n=384   win= 39% RR=2.0 gross=+0.141 net=+0.072±0.145
+ snr     4h   [Bias+Vol]
+    disc n=291   win= 38% RR=2.0 gross=+0.140 net=+0.071±0.167
+    HOLD n=304   win= 40% RR=2.0 gross=+0.185 net=+0.118±0.164
+ бәрі    1h   [Fibo+Liq+SNR]
+    disc n=160   win= 41% RR=2.0 gross=+0.226 net=+0.069±0.229
+    HOLD n=153   win= 33% RR=2.0 gross=-0.007 net=-0.157±0.224
+ бәрі    4h   [KZ+Vol]
+    disc n=232   win= 38% RR=2.0 gross=+0.132 net=+0.068±0.186
+    HOLD n=228   win= 34% RR=2.0 gross=-0.015 net=-0.077±0.181
+
+-- Winrate жоғары (net>-0.1R) → holdout
+ snr     бәрі [P/D+Fibo+Liq]
+    disc n=159   win= 43% RR=2.0 gross=+0.276 net=+0.152±0.230
+    HOLD n=170   win= 37% RR=2.0 gross=+0.104 net=-0.006±0.218
+ бәрі    1h   [Fibo+Liq+SNR]
+    disc n=160   win= 41% RR=2.0 gross=+0.226 net=+0.069±0.229
+    HOLD n=153   win= 33% RR=2.0 gross=-0.007 net=-0.157±0.224
+ snr     4h   [Bias+Liq+Vol]
+    disc n=204   win= 41% RR=2.0 gross=+0.228 net=+0.160±0.202
+    HOLD n=189   win= 40% RR=2.0 gross=+0.187 net=+0.120±0.208
+ turtle  1h   [Liq+SNR]
+    disc n=187   win= 40% RR=2.0 gross=+0.179 net=+0.046±0.208
+    HOLD n=181   win= 39% RR=2.0 gross=+0.167 net=+0.032±0.213
+ бәрі    1h   [Fibo+Vol+SNR]
+    disc n=240   win= 40% RR=2.0 gross=+0.179 net=+0.039±0.185
+    HOLD n=260   win= 34% RR=2.0 gross=+0.010 net=-0.143±0.172
+
+######## ҮМІТКЕРЛЕРДІҢ БЕРІКТІГІ ########
+Бөліну уақыты (holdout басы): 2024-11-13, комиссия 6 bps/жақ, таймфрейм 4h, активтер BNBUSDT,BTCUSDT,ETHUSDT,SOLUSDT
+
+=== MSNR 4h Bias+Liq ===
+Параметр торы (RR / стоп буфері ATR): discovery | HOLDOUT
+  RR 1.5  +0     n=529  win= 44% net=-0.017±0.106 | n=580  win= 43% net=-0.030±0.101
+  RR 1.5  +0.15  n=421  win= 46% net=+0.064±0.119 | n=478  win= 41% net=-0.070±0.110
+  RR 1.5  +0.3   n=366  win= 46% net=+0.064±0.127 | n=372  win= 43% net=+0.005±0.126
+  RR 1.5  +0.5   n=292  win= 47% net=+0.111±0.143 | n=317  win= 42% net=-0.009±0.136
+  RR 2    +0     n=436  win= 38% net=+0.031±0.136 | n=447  win= 35% net=-0.062±0.132
+  RR 2    +0.15  n=358  win= 37% net=+0.023±0.150 | n=370  win= 37% net=+0.011±0.147
+  RR 2    +0.3   n=293  win= 40% net=+0.116±0.167 | n=291  win= 41% net=+0.143±0.169
+  RR 2    +0.5   n=229  win= 42% net=+0.178±0.189 | n=237  win= 40% net=+0.136±0.187
+  RR 3    +0     n=317  win= 29% net=+0.033±0.197 | n=356  win= 27% net=-0.048±0.182
+  RR 3    +0.15  n=254  win= 34% net=+0.205±0.227 | n=271  win= 28% net=+0.009±0.210
+  RR 3    +0.3   n=203  win= 35% net=+0.279±0.255 | n=214  win= 29% net=+0.041±0.238
+  RR 3    +0.5   n=175  win= 36% net=+0.283±0.272 | n=175  win= 31% net=+0.120±0.267
+  RR auto +0     n=307  win= 32% net=+0.011±0.193 | n=313  win= 30% net=-0.082±0.182
+  RR auto +0.15  n=241  win= 35% net=+0.062±0.208 | n=263  win= 30% net=-0.125±0.187
+  RR auto +0.3   n=201  win= 38% net=+0.158±0.229 | n=207  win= 34% net=+0.023±0.215
+  RR auto +0.5   n=167  win= 38% net=+0.091±0.232 | n=164  win= 33% net=-0.047±0.226
+RR2 +0.3 бөлінісі (holdout):
+  BNBUSDT   n=70   win= 50% net=+0.362±0.348
+  BTCUSDT   n=72   win= 35% net=-0.049±0.332
+  ETHUSDT   n=71   win= 41% net=+0.165±0.345
+  SOLUSDT   n=78   win= 38% net=+0.102±0.325
+  long      n=154  win= 44% net=+0.236±0.234
+  short     n=137  win= 37% net=+0.038±0.242
+RR2 +0.3, жыл бойынша (барлығы):
+  2022      n=18   win= 44% net=+0.153±0.666
+  2023      n=140  win= 35% net=-0.041±0.236
+  2024      n=147  win= 43% net=+0.229±0.241
+  2025      n=143  win= 42% net=+0.181±0.241
+  2026      n=136  win= 41% net=+0.141±0.248
+
+=== Бәрі 4h Bias+Liq+Vol ===
+Параметр торы (RR / стоп буфері ATR): discovery | HOLDOUT
+  RR 1.5  +0     n=371  win= 43% net=-0.018±0.127 | n=406  win= 41% net=-0.069±0.120
+  RR 1.5  +0.15  n=328  win= 45% net=+0.045±0.135 | n=344  win= 42% net=-0.040±0.130
+  RR 1.5  +0.3   n=310  win= 46% net=+0.080±0.138 | n=287  win= 45% net=+0.052±0.143
+  RR 1.5  +0.5   n=250  win= 46% net=+0.083±0.154 | n=264  win= 41% net=-0.024±0.149
+  RR 2    +0     n=318  win= 39% net=+0.078±0.161 | n=325  win= 34% net=-0.087±0.154
+  RR 2    +0.15  n=300  win= 38% net=+0.066±0.165 | n=295  win= 35% net=-0.055±0.162
+  RR 2    +0.3   n=254  win= 39% net=+0.107±0.179 | n=251  win= 37% net=+0.028±0.178
+  RR 2    +0.5   n=221  win= 39% net=+0.080±0.190 | n=235  win= 37% net=+0.055±0.185
+  RR 3    +0     n=250  win= 30% net=+0.096±0.225 | n=273  win= 27% net=-0.059±0.207
+  RR 3    +0.15  n=238  win= 33% net=+0.169±0.232 | n=235  win= 28% net=-0.012±0.224
+  RR 3    +0.3   n=202  win= 36% net=+0.294±0.257 | n=193  win= 30% net=+0.069±0.250
+  RR 3    +0.5   n=172  win= 33% net=+0.163±0.267 | n=175  win= 29% net=+0.044±0.261
+  RR auto +0     n=243  win= 33% net=+0.108±0.227 | n=236  win= 30% net=-0.062±0.216
+  RR auto +0.15  n=213  win= 35% net=+0.077±0.223 | n=213  win= 27% net=-0.162±0.215
+  RR auto +0.3   n=190  win= 41% net=+0.266±0.244 | n=170  win= 32% net=-0.017±0.242
+  RR auto +0.5   n=161  win= 37% net=+0.065±0.234 | n=143  win= 34% net=+0.018±0.257
+RR2 +0.3 бөлінісі (holdout):
+  BNBUSDT   n=59   win= 46% net=+0.230±0.375
+  BTCUSDT   n=66   win= 26% net=-0.315±0.320
+  ETHUSDT   n=56   win= 34% net=-0.039±0.375
+  SOLUSDT   n=70   win= 43% net=+0.236±0.350
+  long      n=131  win= 37% net=+0.012±0.247
+  short     n=120  win= 38% net=+0.045±0.260
+RR2 +0.3, жыл бойынша (барлығы):
+  2022      n=19   win= 26% net=-0.318±0.579
+  2023      n=119  win= 36% net=-0.005±0.258
+  2024      n=126  win= 43% net=+0.233±0.260
+  2025      n=114  win= 36% net=-0.002±0.263
+  2026      n=127  win= 39% net=+0.092±0.255
+
+=== MSNR 4h Liq+Vol ===
+Параметр торы (RR / стоп буфері ATR): discovery | HOLDOUT
+  RR 1.5  +0     n=634  win= 44% net=+0.002±0.097 | n=693  win= 42% net=-0.044±0.092
+  RR 1.5  +0.15  n=548  win= 45% net=+0.039±0.104 | n=587  win= 42% net=-0.043±0.099
+  RR 1.5  +0.3   n=501  win= 43% net=+0.017±0.108 | n=484  win= 44% net=+0.018±0.110
+  RR 1.5  +0.5   n=417  win= 45% net=+0.078±0.119 | n=412  win= 42% net=-0.003±0.119
+  RR 2    +0     n=529  win= 38% net=+0.042±0.123 | n=537  win= 36% net=-0.013±0.122
+  RR 2    +0.15  n=485  win= 37% net=+0.027±0.128 | n=480  win= 36% net=-0.002±0.128
+  RR 2    +0.3   n=402  win= 39% net=+0.102±0.142 | n=388  win= 39% net=+0.075±0.144
+  RR 2    +0.5   n=323  win= 40% net=+0.115±0.158 | n=323  win= 41% net=+0.146±0.159
+  RR 3    +0     n=411  win= 31% net=+0.132±0.176 | n=434  win= 28% net=-0.008±0.166
+  RR 3    +0.15  n=346  win= 34% net=+0.205±0.194 | n=346  win= 30% net=+0.072±0.188
+  RR 3    +0.3   n=292  win= 36% net=+0.321±0.214 | n=288  win= 31% net=+0.109±0.207
+  RR 3    +0.5   n=246  win= 31% net=+0.103±0.220 | n=224  win= 33% net=+0.167±0.236
+  RR auto +0     n=403  win= 33% net=+0.058±0.170 | n=406  win= 30% net=-0.081±0.156
+  RR auto +0.15  n=363  win= 33% net=+0.025±0.168 | n=376  win= 30% net=-0.112±0.160
+  RR auto +0.3   n=329  win= 38% net=+0.184±0.181 | n=302  win= 33% net=-0.040±0.174
+  RR auto +0.5   n=273  win= 39% net=+0.156±0.188 | n=244  win= 34% net=-0.023±0.186
+RR2 +0.3 бөлінісі (holdout):
+  BNBUSDT   n=103  win= 40% net=+0.070±0.277
+  BTCUSDT   n=98   win= 38% net=+0.033±0.286
+  ETHUSDT   n=85   win= 40% net=+0.129±0.312
+  SOLUSDT   n=102  win= 37% net=+0.076±0.281
+  long      n=204  win= 40% net=+0.100±0.198
+  short     n=184  win= 38% net=+0.048±0.209
+RR2 +0.3, жыл бойынша (барлығы):
+  2022      n=21   win= 29% net=-0.241±0.574
+  2023      n=192  win= 38% net=+0.026±0.202
+  2024      n=208  win= 42% net=+0.205±0.199
+  2025      n=199  win= 39% net=+0.086±0.202
+  2026      n=170  win= 38% net=+0.062±0.217
+
+=== Бәрі 4h Bias+Liq ===
+Параметр торы (RR / стоп буфері ATR): discovery | HOLDOUT
+  RR 1.5  +0     n=610  win= 42% net=-0.058±0.098 | n=668  win= 42% net=-0.061±0.094
+  RR 1.5  +0.15  n=502  win= 44% net=+0.012±0.108 | n=564  win= 41% net=-0.057±0.101
+  RR 1.5  +0.3   n=450  win= 44% net=+0.018±0.114 | n=449  win= 45% net=+0.051±0.115
+  RR 1.5  +0.5   n=356  win= 44% net=+0.050±0.129 | n=400  win= 43% net=+0.010±0.121
+  RR 2    +0     n=510  win= 37% net=-0.005±0.125 | n=535  win= 34% net=-0.082±0.120
+  RR 2    +0.15  n=437  win= 36% net=-0.013±0.135 | n=465  win= 36% net=-0.008±0.131
+  RR 2    +0.3   n=365  win= 38% net=+0.046±0.148 | n=376  win= 39% net=+0.090±0.147
+  RR 2    +0.5   n=295  win= 40% net=+0.116±0.165 | n=326  win= 39% net=+0.092±0.158
+  RR 3    +0     n=385  win= 28% net=-0.002±0.177 | n=450  win= 28% net=-0.024±0.164
+  RR 3    +0.15  n=330  win= 32% net=+0.149±0.197 | n=355  win= 27% net=-0.031±0.182
+  RR 3    +0.3   n=277  win= 34% net=+0.220±0.217 | n=288  win= 28% net=+0.036±0.204
+  RR 3    +0.5   n=237  win= 35% net=+0.238±0.233 | n=243  win= 29% net=+0.047±0.223
+  RR auto +0     n=381  win= 32% net=+0.035±0.179 | n=398  win= 30% net=-0.072±0.165
+  RR auto +0.15  n=318  win= 35% net=+0.075±0.184 | n=341  win= 30% net=-0.094±0.168
+  RR auto +0.3   n=268  win= 36% net=+0.121±0.200 | n=278  win= 35% net=+0.065±0.190
+  RR auto +0.5   n=222  win= 37% net=+0.103±0.208 | n=221  win= 35% net=+0.047±0.204
+RR2 +0.3 бөлінісі (holdout):
+  BNBUSDT   n=88   win= 49% net=+0.338±0.310
+  BTCUSDT   n=96   win= 31% net=-0.157±0.280
+  ETHUSDT   n=90   win= 38% net=+0.073±0.302
+  SOLUSDT   n=102  win= 39% net=+0.124±0.285
+  long      n=200  win= 41% net=+0.143±0.204
+  short     n=176  win= 37% net=+0.030±0.213
+RR2 +0.3, жыл бойынша (барлығы):
+  2022      n=30   win= 33% net=-0.128±0.486
+  2023      n=176  win= 34% net=-0.084±0.208
+  2024      n=173  win= 42% net=+0.190±0.221
+  2025      n=186  win= 41% net=+0.147±0.211
+  2026      n=176  win= 38% net=+0.052±0.215
+
+=== Бәрі 4h Bias+Vol ===
+Параметр торы (RR / стоп буфері ATR): discovery | HOLDOUT
+  RR 1.5  +0     n=539  win= 42% net=-0.043±0.105 | n=600  win= 39% net=-0.124±0.098
+  RR 1.5  +0.15  n=472  win= 44% net=+0.008±0.112 | n=511  win= 42% net=-0.042±0.107
+  RR 1.5  +0.3   n=432  win= 45% net=+0.055±0.117 | n=431  win= 45% net=+0.048±0.117
+  RR 1.5  +0.5   n=359  win= 45% net=+0.075±0.129 | n=405  win= 41% net=-0.020±0.120
+  RR 2    +0     n=453  win= 37% net=+0.018±0.133 | n=496  win= 34% net=-0.096±0.124
+  RR 2    +0.15  n=422  win= 36% net=+0.010±0.138 | n=446  win= 35% net=-0.030±0.133
+  RR 2    +0.3   n=354  win= 38% net=+0.079±0.152 | n=385  win= 38% net=+0.070±0.145
+  RR 2    +0.5   n=309  win= 39% net=+0.094±0.162 | n=340  win= 36% net=+0.019±0.153
+  RR 3    +0     n=369  win= 30% net=+0.089±0.185 | n=426  win= 27% net=-0.040±0.167
+  RR 3    +0.15  n=336  win= 31% net=+0.112±0.194 | n=358  win= 28% net=+0.005±0.182
+  RR 3    +0.3   n=281  win= 34% net=+0.243±0.217 | n=294  win= 28% net=+0.030±0.201
+  RR 3    +0.5   n=236  win= 33% net=+0.197±0.231 | n=259  win= 26% net=-0.053±0.208
+  RR auto +0     n=331  win= 34% net=+0.174±0.200 | n=354  win= 30% net=-0.042±0.177
+  RR auto +0.15  n=310  win= 36% net=+0.178±0.196 | n=330  win= 30% net=-0.054±0.181
+  RR auto +0.3   n=272  win= 40% net=+0.279±0.208 | n=271  win= 33% net=-0.002±0.191
+  RR auto +0.5   n=238  win= 38% net=+0.120±0.198 | n=233  win= 34% net=+0.017±0.197
+RR2 +0.3 бөлінісі (holdout):
+  BNBUSDT   n=89   win= 42% net=+0.125±0.303
+  BTCUSDT   n=98   win= 26% net=-0.322±0.261
+  ETHUSDT   n=101  win= 42% net=+0.183±0.289
+  SOLUSDT   n=97   win= 45% net=+0.296±0.297
+  long      n=189  win= 37% net=+0.007±0.205
+  short     n=196  win= 40% net=+0.130±0.206
+RR2 +0.3, жыл бойынша (барлығы):
+  2022      n=22   win= 32% net=-0.148±0.574
+  2023      n=170  win= 35% net=-0.047±0.214
+  2024      n=176  win= 42% net=+0.208±0.219
+  2025      n=188  win= 38% net=+0.061±0.207
+  2026      n=183  win= 39% net=+0.098±0.213
+
+=== Бәрі 4h (сүзгісіз) ===
+Параметр торы (RR / стоп буфері ATR): discovery | HOLDOUT
+  RR 1.5  +0     n=2049 win= 41% net=-0.091±0.053 | n=2217 win= 40% net=-0.099±0.051
+  RR 1.5  +0.15  n=1748 win= 42% net=-0.026±0.058 | n=1851 win= 42% net=-0.046±0.056
+  RR 1.5  +0.3   n=1523 win= 40% net=-0.060±0.061 | n=1542 win= 43% net=-0.002±0.062
+  RR 1.5  +0.5   n=1243 win= 41% net=-0.039±0.068 | n=1308 win= 42% net=-0.004±0.067
+  RR 2    +0     n=1747 win= 34% net=-0.095±0.066 | n=1763 win= 35% net=-0.067±0.067
+  RR 2    +0.15  n=1441 win= 33% net=-0.085±0.073 | n=1543 win= 35% net=-0.030±0.071
+  RR 2    +0.3   n=1264 win= 35% net=-0.032±0.078 | n=1264 win= 37% net=+0.036±0.079
+  RR 2    +0.5   n=1016 win= 37% net=+0.036±0.088 | n=1037 win= 37% net=+0.043±0.087
+  RR 3    +0     n=1352 win= 27% net=-0.049±0.093 | n=1461 win= 28% net=-0.003±0.091
+  RR 3    +0.15  n=1122 win= 29% net=+0.050±0.104 | n=1139 win= 28% net=-0.016±0.102
+  RR 3    +0.3   n=960  win= 28% net=+0.045±0.112 | n=975  win= 27% net=-0.005±0.110
+  RR 3    +0.5   n=802  win= 28% net=+0.016±0.120 | n=769  win= 27% net=-0.017±0.122
+  RR auto +0     n=1307 win= 30% net=+0.002±0.096 | n=1375 win= 28% net=-0.085±0.090
+  RR auto +0.15  n=1183 win= 31% net=+0.003±0.096 | n=1226 win= 30% net=-0.045±0.094
+  RR auto +0.3   n=1070 win= 32% net=+0.027±0.099 | n=1041 win= 31% net=-0.007±0.102
+  RR auto +0.5   n=903  win= 34% net=+0.035±0.104 | n=866  win= 32% net=-0.007±0.106
+RR2 +0.3 бөлінісі (holdout):
+  BNBUSDT   n=324  win= 42% net=+0.152±0.160
+  BTCUSDT   n=314  win= 33% net=-0.118±0.155
+  ETHUSDT   n=295  win= 40% net=+0.112±0.166
+  SOLUSDT   n=331  win= 35% net=-0.001±0.154
+  long      n=651  win= 36% net=+0.001±0.110
+  short     n=613  win= 38% net=+0.072±0.115
+RR2 +0.3, жыл бойынша (барлығы):
+  2022      n=96   win= 38% net=+0.050±0.286
+  2023      n=646  win= 33% net=-0.097±0.108
+  2024      n=587  win= 36% net=+0.020±0.115
+  2025      n=644  win= 37% net=+0.037±0.111
+  2026      n=555  win= 38% net=+0.049±0.121
