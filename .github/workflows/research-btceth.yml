@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["js/confluence.js", "js/models.js", "js/engine.js", "tests/research_btceth.js", ".github/workflows/research-btceth.yml"]
+    paths: ["js/confluence.js", "js/models.js", "js/engine.js", "tests/research_btceth.js", "tests/export_trades.js", "ml/meta.py", ".github/workflows/research-btceth.yml"]
 
 permissions:
   contents: write
@@ -37,6 +37,16 @@ jobs:
             echo "Жасалды: $(date -u '+%Y-%m-%d %H:%M UTC'), commit ${GITHUB_SHA::7}"
             node tests/research_btceth.js data 6 1h,4h
           } > /tmp/out/report.txt 2>&1 || true
+          pip install -q numpy pandas scikit-learn
+          for CFG in "2 0.3" "auto 0.3"; do
+            set -- $CFG
+            node tests/export_trades.js data /tmp/trades.csv $1 $2 1h,4h
+            {
+              echo
+              echo "######## ML МЕТА-МОДЕЛЬ (тарихтан үйрену): TP $1, стоп +$2 ATR ########"
+              python ml/meta.py /tmp/trades.csv
+            } >> /tmp/out/report.txt 2>&1 || true
+          done
           tail -n 4 /tmp/out/report.txt
       - name: Есепті research-btceth тармағына жариялау
         run: |
