@@ -1,0 +1,809 @@
+Жасалды: 2026-12-03 07:50 UTC, commit 855b9b6
+
+######## КОМИССИЯ 6 bps/жақ ########
+
+########## BTCUSDT: бағалау 2019-05-05 → 2026-12-02; funding бар, OI бар ##########
+-- Buy&Hold (spot)
+   толық       CAGR  +35.7% | vol   61% | Sharpe +0.81 | maxDD  -76.6% | Calmar +0.47 | ұстау 100%
+   DISC ≤2022  CAGR  +32.9% | vol   74% | Sharpe +0.76 | maxDD  -76.6% | Calmar +0.43 | ұстау 100%
+   HOLD ≥2023  CAGR  +38.2% | vol   46% | Sharpe +0.93 | maxDD  -53.0% | Calmar +0.72 | ұстау 100%
+-- Buy&Hold (perp, funding төлейді)
+   толық       CAGR  +22.1% | vol   61% | Sharpe +0.64 | maxDD  -78.9% | Calmar +0.28 | ұстау 100%
+   DISC ≤2022  CAGR  +15.3% | vol   74% | Sharpe +0.57 | maxDD  -78.9% | Calmar +0.19 | ұстау 100%
+   HOLD ≥2023  CAGR  +28.7% | vol   46% | Sharpe +0.78 | maxDD  -54.6% | Calmar +0.53 | ұстау 100%
+-- Donchian 20/10
+   толық       CAGR  +26.7% | vol   41% | Sharpe +0.78 | maxDD  -57.2% | Calmar +0.47 | ұстау  49%
+   DISC ≤2022  CAGR  +35.7% | vol   50% | Sharpe +0.86 | maxDD  -57.2% | Calmar +0.62 | ұстау  49%
+   HOLD ≥2023  CAGR  +18.9% | vol   30% | Sharpe +0.72 | maxDD  -38.6% | Calmar +0.49 | ұстау  48%
+-- TSMOM ансамбль
+   толық       CAGR  +24.8% | vol   41% | Sharpe +0.75 | maxDD  -57.2% | Calmar +0.43 | ұстау  59%
+   DISC ≤2022  CAGR  +26.6% | vol   48% | Sharpe +0.73 | maxDD  -57.2% | Calmar +0.46 | ұстау  55%
+   HOLD ≥2023  CAGR  +23.2% | vol   32% | Sharpe +0.82 | maxDD  -30.8% | Calmar +0.75 | ұстау  62%
+-- EMA ансамбль
+   толық       CAGR  +30.9% | vol   42% | Sharpe +0.85 | maxDD  -50.0% | Calmar +0.62 | ұстау  58%
+   DISC ≤2022  CAGR  +37.4% | vol   50% | Sharpe +0.88 | maxDD  -50.0% | Calmar +0.75 | ұстау  52%
+   HOLD ≥2023  CAGR  +25.1% | vol   33% | Sharpe +0.84 | maxDD  -33.8% | Calmar +0.74 | ұстау  62%
+-- Тренд ансамблі (3)
+   толық       CAGR  +28.4% | vol   40% | Sharpe +0.83 | maxDD  -54.2% | Calmar +0.52 | ұстау  55%
+   DISC ≤2022  CAGR  +34.4% | vol   48% | Sharpe +0.86 | maxDD  -54.2% | Calmar +0.64 | ұстау  52%
+   HOLD ≥2023  CAGR  +23.0% | vol   30% | Sharpe +0.83 | maxDD  -30.6% | Calmar +0.75 | ұстау  58%
+-- Ансамбль ×0.5 (қысқа)
+   толық       CAGR  +23.2% | vol   38% | Sharpe +0.74 | maxDD  -58.0% | Calmar +0.40 | ұстау  52%
+   DISC ≤2022  CAGR  +24.5% | vol   46% | Sharpe +0.70 | maxDD  -58.0% | Calmar +0.42 | ұстау  51%
+   HOLD ≥2023  CAGR  +22.1% | vol   29% | Sharpe +0.83 | maxDD  -33.2% | Calmar +0.66 | ұстау  53%
+-- Ансамбль ×2 (ұзын)
+   толық       CAGR  +24.8% | vol   41% | Sharpe +0.75 | maxDD  -50.5% | Calmar +0.49 | ұстау  57%
+   DISC ≤2022  CAGR  +36.7% | vol   49% | Sharpe +0.88 | maxDD  -50.5% | Calmar +0.73 | ұстау  54%
+   HOLD ≥2023  CAGR  +14.6% | vol   31% | Sharpe +0.59 | maxDD  -33.1% | Calmar +0.44 | ұстау  60%
+-- Ансамбль + vol-target 40%
+   толық       CAGR  +20.9% | vol   28% | Sharpe +0.82 | maxDD  -45.2% | Calmar +0.46 | ұстау  42%
+   DISC ≤2022  CAGR  +22.1% | vol   29% | Sharpe +0.83 | maxDD  -45.2% | Calmar +0.49 | ұстау  34%
+   HOLD ≥2023  CAGR  +19.7% | vol   26% | Sharpe +0.82 | maxDD  -29.2% | Calmar +0.68 | ұстау  50%
+-- Ансамбль + режим (ER>0.2)
+   толық       CAGR  +17.9% | vol   31% | Sharpe +0.68 | maxDD  -32.6% | Calmar +0.55 | ұстау  29%
+   DISC ≤2022  CAGR  +41.5% | vol   38% | Sharpe +1.09 | maxDD  -32.6% | Calmar +1.27 | ұстау  29%
+   HOLD ≥2023  CAGR   -0.6% | vol   23% | Sharpe +0.09 | maxDD  -32.5% | Calmar -0.02 | ұстау  29%
+-- Ансамбль + funding сүзгісі
+   толық       CAGR  +27.1% | vol   36% | Sharpe +0.85 | maxDD  -51.4% | Calmar +0.53 | ұстау  51%
+   DISC ≤2022  CAGR  +32.3% | vol   43% | Sharpe +0.86 | maxDD  -51.4% | Calmar +0.63 | ұстау  48%
+   HOLD ≥2023  CAGR  +22.4% | vol   28% | Sharpe +0.87 | maxDD  -30.2% | Calmar +0.74 | ұстау  55%
+-- Ансамбль + OI сүзгісі
+   толық       CAGR  +26.4% | vol   39% | Sharpe +0.80 | maxDD  -50.2% | Calmar +0.53 | ұстау  54%
+   DISC ≤2022  CAGR  +37.9% | vol   47% | Sharpe +0.92 | maxDD  -50.2% | Calmar +0.75 | ұстау  52%
+   HOLD ≥2023  CAGR  +16.6% | vol   29% | Sharpe +0.67 | maxDD  -31.5% | Calmar +0.53 | ұстау  55%
+-- Ансамбль + vol-target + funding + OI
+   толық       CAGR  +17.8% | vol   25% | Sharpe +0.78 | maxDD  -40.3% | Calmar +0.44 | ұстау  39%
+   DISC ≤2022  CAGR  +22.6% | vol   27% | Sharpe +0.89 | maxDD  -40.3% | Calmar +0.56 | ұстау  31%
+   HOLD ≥2023  CAGR  +13.6% | vol   23% | Sharpe +0.67 | maxDD  -26.3% | Calmar +0.52 | ұстау  46%
+-- Carry (spot long + perp short), әрқашан   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR  +12.2% | vol    1% | Sharpe +10.45 | maxDD   -1.5% | Calmar +8.22 | ұстау 100%
+   DISC ≤2022  CAGR  +18.8% | vol    2% | Sharpe +11.13 | maxDD   -1.5% | Calmar +12.65 | ұстау 100%
+   HOLD ≥2023  CAGR   +7.4% | vol    0% | Sharpe +16.44 | maxDD   -0.4% | Calmar +18.30 | ұстау 100%
+-- Carry, тек 7к funding>0 кезінде   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR  +10.9% | vol    1% | Sharpe +8.49 | maxDD   -1.5% | Calmar +7.19 | ұстау  90%
+   DISC ≤2022  CAGR  +17.2% | vol    2% | Sharpe +9.48 | maxDD   -1.4% | Calmar +12.58 | ұстау  89%
+   HOLD ≥2023  CAGR   +6.4% | vol    1% | Sharpe +9.97 | maxDD   -1.5% | Calmar +4.20 | ұстау  91%
+
+########## ETHUSDT: бағалау 2019-05-05 → 2026-12-02; funding бар, OI бар ##########
+-- Buy&Hold (spot)
+   толық       CAGR  +35.6% | vol   80% | Sharpe +0.79 | maxDD  -79.3% | Calmar +0.45 | ұстау 100%
+   DISC ≤2022  CAGR  +72.1% | vol   96% | Sharpe +1.06 | maxDD  -79.3% | Calmar +0.91 | ұстау 100%
+   HOLD ≥2023  CAGR   +8.5% | vol   63% | Sharpe +0.44 | maxDD  -67.6% | Calmar +0.13 | ұстау 100%
+-- Buy&Hold (perp, funding төлейді)
+   толық       CAGR  +19.9% | vol   80% | Sharpe +0.63 | maxDD  -79.9% | Calmar +0.25 | ұстау 100%
+   DISC ≤2022  CAGR  +44.0% | vol   95% | Sharpe +0.87 | maxDD  -79.9% | Calmar +0.55 | ұстау 100%
+   HOLD ≥2023  CAGR   +1.0% | vol   63% | Sharpe +0.33 | maxDD  -68.1% | Calmar +0.01 | ұстау 100%
+-- Donchian 20/10
+   толық       CAGR  +24.6% | vol   52% | Sharpe +0.68 | maxDD  -65.3% | Calmar +0.38 | ұстау  41%
+   DISC ≤2022  CAGR  +78.7% | vol   64% | Sharpe +1.23 | maxDD  -45.3% | Calmar +1.74 | ұстау  44%
+   HOLD ≥2023  CAGR  -11.0% | vol   36% | Sharpe -0.14 | maxDD  -64.6% | Calmar -0.17 | ұстау  38%
+-- TSMOM ансамбль
+   толық       CAGR  +24.9% | vol   55% | Sharpe +0.68 | maxDD  -61.5% | Calmar +0.40 | ұстау  57%
+   DISC ≤2022  CAGR  +52.2% | vol   69% | Sharpe +0.96 | maxDD  -61.5% | Calmar +0.85 | ұстау  60%
+   HOLD ≥2023  CAGR   +3.7% | vol   38% | Sharpe +0.29 | maxDD  -49.8% | Calmar +0.08 | ұстау  54%
+-- EMA ансамбль
+   толық       CAGR  +31.5% | vol   57% | Sharpe +0.77 | maxDD  -59.4% | Calmar +0.53 | ұстау  55%
+   DISC ≤2022  CAGR  +53.8% | vol   71% | Sharpe +0.97 | maxDD  -59.4% | Calmar +0.91 | ұстау  56%
+   HOLD ≥2023  CAGR  +13.7% | vol   39% | Sharpe +0.52 | maxDD  -45.3% | Calmar +0.30 | ұстау  54%
+-- Тренд ансамблі (3)
+   толық       CAGR  +29.1% | vol   52% | Sharpe +0.75 | maxDD  -47.2% | Calmar +0.62 | ұстау  51%
+   DISC ≤2022  CAGR  +65.4% | vol   64% | Sharpe +1.11 | maxDD  -46.3% | Calmar +1.41 | ұстау  53%
+   HOLD ≥2023  CAGR   +2.4% | vol   36% | Sharpe +0.24 | maxDD  -47.2% | Calmar +0.05 | ұстау  49%
+-- Ансамбль ×0.5 (қысқа)
+   толық       CAGR  +38.2% | vol   50% | Sharpe +0.90 | maxDD  -49.2% | Calmar +0.78 | ұстау  51%
+   DISC ≤2022  CAGR  +69.8% | vol   61% | Sharpe +1.17 | maxDD  -48.5% | Calmar +1.44 | ұстау  52%
+   HOLD ≥2023  CAGR  +14.0% | vol   36% | Sharpe +0.54 | maxDD  -40.9% | Calmar +0.34 | ұстау  49%
+-- Ансамбль ×2 (ұзын)
+   толық       CAGR  +27.5% | vol   53% | Sharpe +0.73 | maxDD  -58.5% | Calmar +0.47 | ұстау  54%
+   DISC ≤2022  CAGR  +48.5% | vol   67% | Sharpe +0.93 | maxDD  -58.5% | Calmar +0.83 | ұстау  56%
+   HOLD ≥2023  CAGR  +10.7% | vol   36% | Sharpe +0.46 | maxDD  -38.2% | Calmar +0.28 | ұстау  52%
+-- Ансамбль + vol-target 40%
+   толық       CAGR  +19.6% | vol   29% | Sharpe +0.77 | maxDD  -43.9% | Calmar +0.45 | ұстау  31%
+   DISC ≤2022  CAGR  +39.4% | vol   31% | Sharpe +1.22 | maxDD  -32.8% | Calmar +1.20 | ұстау  27%
+   HOLD ≥2023  CAGR   +3.7% | vol   26% | Sharpe +0.27 | maxDD  -43.9% | Calmar +0.08 | ұстау  36%
+-- Ансамбль + режим (ER>0.2)
+   толық       CAGR  +16.1% | vol   41% | Sharpe +0.57 | maxDD  -44.0% | Calmar +0.36 | ұстау  27%
+   DISC ≤2022  CAGR  +35.0% | vol   53% | Sharpe +0.83 | maxDD  -40.4% | Calmar +0.87 | ұстау  31%
+   HOLD ≥2023  CAGR   +0.8% | vol   26% | Sharpe +0.16 | maxDD  -34.3% | Calmar +0.02 | ұстау  23%
+-- Ансамбль + funding сүзгісі
+   толық       CAGR  +27.6% | vol   47% | Sharpe +0.75 | maxDD  -50.3% | Calmar +0.55 | ұстау  47%
+   DISC ≤2022  CAGR  +63.1% | vol   58% | Sharpe +1.13 | maxDD  -50.3% | Calmar +1.25 | ұстау  49%
+   HOLD ≥2023  CAGR   +1.4% | vol   34% | Sharpe +0.21 | maxDD  -44.9% | Calmar +0.03 | ұстау  46%
+-- Ансамбль + OI сүзгісі
+   толық       CAGR  +29.9% | vol   51% | Sharpe +0.77 | maxDD  -48.0% | Calmar +0.62 | ұстау  50%
+   DISC ≤2022  CAGR  +65.9% | vol   64% | Sharpe +1.11 | maxDD  -45.7% | Calmar +1.44 | ұстау  53%
+   HOLD ≥2023  CAGR   +3.3% | vol   35% | Sharpe +0.27 | maxDD  -48.0% | Calmar +0.07 | ұстау  47%
+-- Ансамбль + vol-target + funding + OI
+   толық       CAGR  +17.2% | vol   26% | Sharpe +0.75 | maxDD  -39.2% | Calmar +0.44 | ұстау  29%
+   DISC ≤2022  CAGR  +35.4% | vol   28% | Sharpe +1.21 | maxDD  -32.7% | Calmar +1.08 | ұстау  25%
+   HOLD ≥2023  CAGR   +2.5% | vol   23% | Sharpe +0.22 | maxDD  -39.2% | Calmar +0.06 | ұстау  32%
+-- Carry (spot long + perp short), әрқашан   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR  +14.5% | vol    1% | Sharpe +9.55 | maxDD   -1.8% | Calmar +8.17 | ұстау 100%
+   DISC ≤2022  CAGR  +24.3% | vol    2% | Sharpe +10.89 | maxDD   -1.8% | Calmar +13.74 | ұстау 100%
+   HOLD ≥2023  CAGR   +7.4% | vol    0% | Sharpe +15.54 | maxDD   -0.6% | Calmar +12.52 | ұстау 100%
+-- Carry, тек 7к funding>0 кезінде   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR  +13.4% | vol    1% | Sharpe +8.58 | maxDD   -1.4% | Calmar +9.40 | ұстау  90%
+   DISC ≤2022  CAGR  +23.2% | vol    2% | Sharpe +10.25 | maxDD   -1.4% | Calmar +16.22 | ұстау  88%
+   HOLD ≥2023  CAGR   +6.5% | vol    1% | Sharpe +10.04 | maxDD   -1.3% | Calmar +4.95 | ұстау  92%
+
+########## SOLUSDT: бағалау 2021-03-29 → 2026-12-02; funding бар, OI бар ##########
+-- Buy&Hold (spot)
+   толық       CAGR  +27.1% | vol  102% | Sharpe +0.75 | maxDD  -96.3% | Calmar +0.28 | ұстау 100%
+   DISC ≤2022  CAGR  -28.6% | vol  134% | Sharpe +0.43 | maxDD  -96.3% | Calmar -0.30 | ұстау 100%
+   HOLD ≥2023  CAGR  +64.7% | vol   84% | Sharpe +1.01 | maxDD  -76.3% | Calmar +0.85 | ұстау 100%
+-- Buy&Hold (perp, funding төлейді)
+   толық       CAGR  +28.1% | vol  103% | Sharpe +0.75 | maxDD  -94.7% | Calmar +0.30 | ұстау 100%
+   DISC ≤2022  CAGR  -20.2% | vol  135% | Sharpe +0.51 | maxDD  -94.7% | Calmar -0.21 | ұстау 100%
+   HOLD ≥2023  CAGR  +58.4% | vol   84% | Sharpe +0.96 | maxDD  -75.9% | Calmar +0.77 | ұстау 100%
+-- Donchian 20/10
+   толық       CAGR  +50.8% | vol   64% | Sharpe +0.96 | maxDD  -73.6% | Calmar +0.69 | ұстау  37%
+   DISC ≤2022  CAGR  +98.2% | vol   76% | Sharpe +1.28 | maxDD  -63.1% | Calmar +1.56 | ұстау  26%
+   HOLD ≥2023  CAGR  +33.5% | vol   57% | Sharpe +0.78 | maxDD  -60.2% | Calmar +0.56 | ұстау  42%
+-- TSMOM ансамбль
+   толық       CAGR  +49.6% | vol   68% | Sharpe +0.93 | maxDD  -68.0% | Calmar +0.73 | ұстау  51%
+   DISC ≤2022  CAGR  +77.6% | vol   90% | Sharpe +1.09 | maxDD  -66.3% | Calmar +1.17 | ұстау  45%
+   HOLD ≥2023  CAGR  +38.6% | vol   55% | Sharpe +0.86 | maxDD  -58.8% | Calmar +0.66 | ұстау  53%
+-- EMA ансамбль
+   толық       CAGR  +50.5% | vol   69% | Sharpe +0.93 | maxDD  -66.7% | Calmar +0.76 | ұстау  47%
+   DISC ≤2022  CAGR +122.6% | vol   91% | Sharpe +1.33 | maxDD  -59.6% | Calmar +2.06 | ұстау  41%
+   HOLD ≥2023  CAGR  +26.2% | vol   56% | Sharpe +0.69 | maxDD  -63.2% | Calmar +0.42 | ұстау  50%
+-- Тренд ансамблі (3)
+   толық       CAGR  +53.7% | vol   63% | Sharpe +0.99 | maxDD  -66.7% | Calmar +0.81 | ұстау  45%
+   DISC ≤2022  CAGR +106.8% | vol   81% | Sharpe +1.30 | maxDD  -61.3% | Calmar +1.74 | ұстау  37%
+   HOLD ≥2023  CAGR  +34.5% | vol   54% | Sharpe +0.81 | maxDD  -52.8% | Calmar +0.65 | ұстау  49%
+-- Ансамбль ×0.5 (қысқа)
+   толық       CAGR  +61.1% | vol   63% | Sharpe +1.07 | maxDD  -65.3% | Calmar +0.94 | ұстау  46%
+   DISC ≤2022  CAGR  +71.0% | vol   80% | Sharpe +1.07 | maxDD  -65.3% | Calmar +1.09 | ұстау  40%
+   HOLD ≥2023  CAGR  +56.9% | vol   54% | Sharpe +1.10 | maxDD  -47.0% | Calmar +1.21 | ұстау  48%
+-- Ансамбль ×2 (ұзын)
+   толық       CAGR  +45.9% | vol   63% | Sharpe +0.91 | maxDD  -67.9% | Calmar +0.68 | ұстау  46%
+   DISC ≤2022  CAGR +102.9% | vol   82% | Sharpe +1.27 | maxDD  -64.0% | Calmar +1.61 | ұстау  44%
+   HOLD ≥2023  CAGR  +25.8% | vol   53% | Sharpe +0.69 | maxDD  -60.6% | Calmar +0.43 | ұстау  47%
+-- Ансамбль + vol-target 40%
+   толық       CAGR  +18.3% | vol   26% | Sharpe +0.77 | maxDD  -41.2% | Calmar +0.45 | ұстау  22%
+   DISC ≤2022  CAGR  +30.9% | vol   26% | Sharpe +1.17 | maxDD  -32.6% | Calmar +0.95 | ұстау  13%
+   HOLD ≥2023  CAGR  +13.1% | vol   26% | Sharpe +0.60 | maxDD  -35.6% | Calmar +0.37 | ұстау  26%
+-- Ансамбль + режим (ER>0.2)
+   толық       CAGR  +52.9% | vol   54% | Sharpe +1.05 | maxDD  -58.1% | Calmar +0.91 | ұстау  25%
+   DISC ≤2022  CAGR  +95.2% | vol   71% | Sharpe +1.29 | maxDD  -58.1% | Calmar +1.64 | ұстау  23%
+   HOLD ≥2023  CAGR  +36.9% | vol   44% | Sharpe +0.92 | maxDD  -36.3% | Calmar +1.02 | ұстау  26%
+-- Ансамбль + funding сүзгісі
+   толық       CAGR  +49.7% | vol   62% | Sharpe +0.95 | maxDD  -66.7% | Calmar +0.75 | ұстау  44%
+   DISC ≤2022  CAGR +106.8% | vol   81% | Sharpe +1.30 | maxDD  -61.3% | Calmar +1.74 | ұстау  37%
+   HOLD ≥2023  CAGR  +29.5% | vol   52% | Sharpe +0.75 | maxDD  -50.6% | Calmar +0.58 | ұстау  47%
+-- Ансамбль + OI сүзгісі
+   толық       CAGR  +55.9% | vol   62% | Sharpe +1.02 | maxDD  -67.3% | Calmar +0.83 | ұстау  43%
+   DISC ≤2022  CAGR +109.0% | vol   81% | Sharpe +1.32 | maxDD  -60.6% | Calmar +1.80 | ұстау  37%
+   HOLD ≥2023  CAGR  +36.7% | vol   51% | Sharpe +0.86 | maxDD  -53.7% | Calmar +0.68 | ұстау  46%
+-- Ансамбль + vol-target + funding + OI
+   толық       CAGR  +16.7% | vol   24% | Sharpe +0.75 | maxDD  -42.0% | Calmar +0.40 | ұстау  20%
+   DISC ≤2022  CAGR  +31.7% | vol   26% | Sharpe +1.19 | maxDD  -31.9% | Calmar +0.99 | ұстау  13%
+   HOLD ≥2023  CAGR  +10.6% | vol   24% | Sharpe +0.54 | maxDD  -33.6% | Calmar +0.31 | ұстау  24%
+-- Carry (spot long + perp short), әрқашан   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR   -1.2% | vol    8% | Sharpe -0.11 | maxDD  -36.4% | Calmar -0.03 | ұстау 100%
+   DISC ≤2022  CAGR  -11.6% | vol   14% | Sharpe -0.80 | maxDD  -33.8% | Calmar -0.34 | ұстау 100%
+   HOLD ≥2023  CAGR   +3.9% | vol    1% | Sharpe +2.98 | maxDD   -3.8% | Calmar +1.02 | ұстау 100%
+-- Carry, тек 7к funding>0 кезінде   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR   +5.1% | vol    1% | Sharpe +4.24 | maxDD   -6.7% | Calmar +0.77 | ұстау  72%
+   DISC ≤2022  CAGR  +10.5% | vol    1% | Sharpe +7.28 | maxDD   -1.0% | Calmar +10.78 | ұстау  72%
+   HOLD ≥2023  CAGR   +2.8% | vol    1% | Sharpe +2.59 | maxDD   -6.7% | Calmar +0.41 | ұстау  72%
+
+########## BNBUSDT: бағалау 2019-05-05 → 2026-12-02; funding бар, OI бар ##########
+-- Buy&Hold (spot)
+   толық       CAGR  +52.4% | vol   82% | Sharpe +0.92 | maxDD  -76.1% | Calmar +0.69 | ұстау 100%
+   DISC ≤2022  CAGR  +91.3% | vol  106% | Sharpe +1.13 | maxDD  -76.1% | Calmar +1.20 | ұстау 100%
+   HOLD ≥2023  CAGR  +23.2% | vol   50% | Sharpe +0.67 | maxDD  -58.6% | Calmar +0.40 | ұстау 100%
+-- Buy&Hold (perp, funding төлейді)
+   толық       CAGR  +52.4% | vol   82% | Sharpe +0.92 | maxDD  -77.1% | Calmar +0.68 | ұстау 100%
+   DISC ≤2022  CAGR  +85.6% | vol  106% | Sharpe +1.10 | maxDD  -77.1% | Calmar +1.11 | ұстау 100%
+   HOLD ≥2023  CAGR  +26.8% | vol   50% | Sharpe +0.72 | maxDD  -59.6% | Calmar +0.45 | ұстау 100%
+-- Donchian 20/10
+   толық       CAGR  +55.2% | vol   59% | Sharpe +1.02 | maxDD  -38.2% | Calmar +1.44 | ұстау  46%
+   DISC ≤2022  CAGR +100.9% | vol   76% | Sharpe +1.27 | maxDD  -37.9% | Calmar +2.66 | ұстау  41%
+   HOLD ≥2023  CAGR  +21.9% | vol   38% | Sharpe +0.71 | maxDD  -38.2% | Calmar +0.57 | ұстау  50%
+-- TSMOM ансамбль
+   толық       CAGR  +44.9% | vol   62% | Sharpe +0.89 | maxDD  -60.9% | Calmar +0.74 | ұстау  58%
+   DISC ≤2022  CAGR  +87.7% | vol   81% | Sharpe +1.15 | maxDD  -56.1% | Calmar +1.56 | ұстау  57%
+   HOLD ≥2023  CAGR  +13.8% | vol   38% | Sharpe +0.53 | maxDD  -43.4% | Calmar +0.32 | ұстау  58%
+-- EMA ансамбль
+   толық       CAGR  +59.6% | vol   64% | Sharpe +1.03 | maxDD  -58.3% | Calmar +1.02 | ұстау  56%
+   DISC ≤2022  CAGR  +91.7% | vol   84% | Sharpe +1.17 | maxDD  -58.3% | Calmar +1.57 | ұстау  54%
+   HOLD ≥2023  CAGR  +34.4% | vol   38% | Sharpe +0.96 | maxDD  -37.4% | Calmar +0.92 | ұстау  58%
+-- Тренд ансамблі (3)
+   толық       CAGR  +55.0% | vol   60% | Sharpe +1.01 | maxDD  -43.7% | Calmar +1.26 | ұстау  53%
+   DISC ≤2022  CAGR  +97.7% | vol   77% | Sharpe +1.24 | maxDD  -43.5% | Calmar +2.25 | ұстау  51%
+   HOLD ≥2023  CAGR  +23.6% | vol   37% | Sharpe +0.75 | maxDD  -37.0% | Calmar +0.64 | ұстау  55%
+-- Ансамбль ×0.5 (қысқа)
+   толық       CAGR  +43.1% | vol   58% | Sharpe +0.89 | maxDD  -50.8% | Calmar +0.85 | ұстау  51%
+   DISC ≤2022  CAGR  +78.9% | vol   75% | Sharpe +1.11 | maxDD  -49.1% | Calmar +1.61 | ұстау  51%
+   HOLD ≥2023  CAGR  +16.2% | vol   34% | Sharpe +0.61 | maxDD  -39.6% | Calmar +0.41 | ұстау  50%
+-- Ансамбль ×2 (ұзын)
+   толық       CAGR  +44.2% | vol   62% | Sharpe +0.88 | maxDD  -60.6% | Calmar +0.73 | ұстау  55%
+   DISC ≤2022  CAGR  +71.0% | vol   80% | Sharpe +1.04 | maxDD  -55.0% | Calmar +1.29 | ұстау  55%
+   HOLD ≥2023  CAGR  +23.0% | vol   38% | Sharpe +0.74 | maxDD  -43.7% | Calmar +0.53 | ұстау  56%
+-- Ансамбль + vol-target 40%
+   толық       CAGR  +27.5% | vol   29% | Sharpe +0.98 | maxDD  -29.7% | Calmar +0.93 | ұстау  37%
+   DISC ≤2022  CAGR  +30.8% | vol   30% | Sharpe +1.04 | maxDD  -25.1% | Calmar +1.22 | ұстау  27%
+   HOLD ≥2023  CAGR  +24.6% | vol   29% | Sharpe +0.91 | maxDD  -26.9% | Calmar +0.91 | ұстау  46%
+-- Ансамбль + режим (ER>0.2)
+   толық       CAGR  +41.6% | vol   52% | Sharpe +0.90 | maxDD  -39.7% | Calmar +1.05 | ұстау  24%
+   DISC ≤2022  CAGR  +80.7% | vol   68% | Sharpe +1.17 | maxDD  -37.9% | Calmar +2.13 | ұстау  26%
+   HOLD ≥2023  CAGR  +12.7% | vol   30% | Sharpe +0.54 | maxDD  -30.1% | Calmar +0.42 | ұстау  22%
+-- Ансамбль + funding сүзгісі
+   толық       CAGR  +57.0% | vol   52% | Sharpe +1.12 | maxDD  -44.3% | Calmar +1.28 | ұстау  51%
+   DISC ≤2022  CAGR +106.6% | vol   64% | Sharpe +1.44 | maxDD  -43.5% | Calmar +2.45 | ұстау  48%
+   HOLD ≥2023  CAGR  +21.4% | vol   36% | Sharpe +0.72 | maxDD  -37.8% | Calmar +0.57 | ұстау  54%
+-- Ансамбль + OI сүзгісі
+   толық       CAGR  +56.2% | vol   59% | Sharpe +1.03 | maxDD  -45.8% | Calmar +1.23 | ұстау  51%
+   DISC ≤2022  CAGR  +94.8% | vol   77% | Sharpe +1.22 | maxDD  -43.5% | Calmar +2.18 | ұстау  50%
+   HOLD ≥2023  CAGR  +27.0% | vol   33% | Sharpe +0.88 | maxDD  -35.9% | Calmar +0.75 | ұстау  52%
+-- Ансамбль + vol-target + funding + OI
+   толық       CAGR  +27.8% | vol   26% | Sharpe +1.06 | maxDD  -32.6% | Calmar +0.85 | ұстау  35%
+   DISC ≤2022  CAGR  +31.6% | vol   27% | Sharpe +1.15 | maxDD  -28.8% | Calmar +1.10 | ұстау  25%
+   HOLD ≥2023  CAGR  +24.3% | vol   26% | Sharpe +0.97 | maxDD  -23.4% | Calmar +1.04 | ұстау  43%
+-- Carry (spot long + perp short), әрқашан   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR   -0.0% | vol    2% | Sharpe -0.01 | maxDD  -26.6% | Calmar -0.00 | ұстау 100%
+   DISC ≤2022  CAGR   +3.9% | vol    3% | Sharpe +1.34 | maxDD  -15.2% | Calmar +0.25 | ұстау 100%
+   HOLD ≥2023  CAGR   -2.8% | vol    1% | Sharpe -2.63 | maxDD  -13.4% | Calmar -0.21 | ұстау 100%
+-- Carry, тек 7к funding>0 кезінде   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR   +5.3% | vol    2% | Sharpe +3.16 | maxDD   -4.5% | Calmar +1.17 | ұстау  47%
+   DISC ≤2022  CAGR  +11.8% | vol    2% | Sharpe +4.78 | maxDD   -2.7% | Calmar +4.40 | ұстау  40%
+   HOLD ≥2023  CAGR   +0.8% | vol    1% | Sharpe +1.04 | maxDD   -1.9% | Calmar +0.40 | ұстау  53%
+
+########## BTC+ETH портфелі (тең салмақ) ##########
+-- Buy&Hold (spot)
+   толық       CAGR  +39.1% | vol   68% | Sharpe +0.83 | maxDD  -76.3% | Calmar +0.51 | ұстау 100%
+   DISC ≤2022  CAGR  +56.8% | vol   81% | Sharpe +0.97 | maxDD  -76.3% | Calmar +0.75 | ұстау 100%
+   HOLD ≥2023  CAGR  +24.4% | vol   52% | Sharpe +0.68 | maxDD  -59.9% | Calmar +0.41 | ұстау 100%
+-- Buy&Hold (perp, funding төлейді)
+   толық       CAGR  +24.1% | vol   68% | Sharpe +0.66 | maxDD  -77.2% | Calmar +0.31 | ұстау 100%
+   DISC ≤2022  CAGR  +33.6% | vol   81% | Sharpe +0.78 | maxDD  -77.2% | Calmar +0.44 | ұстау 100%
+   HOLD ≥2023  CAGR  +15.8% | vol   52% | Sharpe +0.54 | maxDD  -60.7% | Calmar +0.26 | ұстау 100%
+-- Donchian 20/10
+   толық       CAGR  +28.4% | vol   42% | Sharpe +0.81 | maxDD  -46.2% | Calmar +0.61 | ұстау 100%
+   DISC ≤2022  CAGR  +60.6% | vol   51% | Sharpe +1.18 | maxDD  -45.7% | Calmar +1.33 | ұстау 100%
+   HOLD ≥2023  CAGR   +4.2% | vol   30% | Sharpe +0.29 | maxDD  -46.2% | Calmar +0.09 | ұстау 100%
+-- TSMOM ансамбль
+   толық       CAGR  +27.4% | vol   44% | Sharpe +0.77 | maxDD  -52.3% | Calmar +0.52 | ұстау 100%
+   DISC ≤2022  CAGR  +43.4% | vol   54% | Sharpe +0.94 | maxDD  -52.3% | Calmar +0.83 | ұстау 100%
+   HOLD ≥2023  CAGR  +14.1% | vol   32% | Sharpe +0.57 | maxDD  -37.5% | Calmar +0.38 | ұстау 100%
+-- EMA ансамбль
+   толық       CAGR  +34.0% | vol   46% | Sharpe +0.87 | maxDD  -53.2% | Calmar +0.64 | ұстау 100%
+   DISC ≤2022  CAGR  +50.1% | vol   56% | Sharpe +1.01 | maxDD  -53.2% | Calmar +0.94 | ұстау 100%/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+
+   HOLD ≥2023  CAGR  +20.4% | vol   34% | Sharpe +0.72 | maxDD  -37.0% | Calmar +0.55 | ұстау 100%
+-- Тренд ансамблі (3)
+   толық       CAGR  +31.0% | vol   42% | Sharpe +0.85 | maxDD  -46.6% | Calmar +0.67 | ұстау 100%
+   DISC ≤2022  CAGR  +53.1% | vol   51% | Sharpe +1.09 | maxDD  -46.5% | Calmar +1.14 | ұстау 100%
+   HOLD ≥2023  CAGR  +13.2% | vol   31% | Sharpe +0.56 | maxDD  -37.0% | Calmar +0.36 | ұстау 100%
+-- Ансамбль ×0.5 (қысқа)
+   толық       CAGR  +32.7% | vol   40% | Sharpe +0.90 | maxDD  -49.8% | Calmar +0.66 | ұстау 100%
+   DISC ≤2022  CAGR  +49.1% | vol   49% | Sharpe +1.06 | maxDD  -49.7% | Calmar +0.99 | ұстау 100%
+   HOLD ≥2023  CAGR  +19.0% | vol   30% | Sharpe +0.73 | maxDD  -35.5% | Calmar +0.53 | ұстау 100%
+-- Ансамбль ×2 (ұзын)
+   толық       CAGR  +28.4% | vol   44% | Sharpe +0.79 | maxDD  -51.0% | Calmar +0.56 | ұстау 100%
+   DISC ≤2022  CAGR  +46.4% | vol   54% | Sharpe +0.98 | maxDD  -51.0% | Calmar +0.91 | ұстау 100%
+   HOLD ≥2023  CAGR  +13.6% | vol   31% | Sharpe +0.57 | maxDD  -31.6% | Calmar +0.43 | ұстау 100%
+-- Ансамбль + vol-target 40%
+   толық       CAGR  +21.0% | vol   26% | Sharpe +0.86 | maxDD  -37.0% | Calmar +0.57 | ұстау 100%
+   DISC ≤2022  CAGR  +31.4% | vol   28% | Sharpe +1.12 | maxDD  -37.0% | Calmar +0.85 | ұстау 100%
+   HOLD ≥2023  CAGR  +12.0% | vol   24% | Sharpe +0.59 | maxDD  -30.9% | Calmar +0.39 | ұстау 100%
+-- Ансамбль + режим (ER>0.2)
+   толық       CAGR  +18.9% | vol   32% | Sharpe +0.70 | maxDD  -31.6% | Calmar +0.60 | ұстау 100%
+   DISC ≤2022  CAGR  +42.0% | vol   40% | Sharpe +1.08 | maxDD  -27.0% | Calmar +1.56 | ұстау 100%
+   HOLD ≥2023  CAGR   +0.8% | vol   22% | Sharpe +0.14 | maxDD  -31.6% | Calmar +0.02 | ұстау 100%
+-- Ансамбль + funding сүзгісі
+   толық       CAGR  +29.2% | vol   38% | Sharpe +0.86 | maxDD  -47.0% | Calmar +0.62 | ұстау 100%
+   DISC ≤2022  CAGR  +50.2% | vol   47% | Sharpe +1.11 | maxDD  -47.0% | Calmar +1.07 | ұстау 100%
+   HOLD ≥2023  CAGR  +12.3% | vol   28% | Sharpe +0.55 | maxDD  -36.7% | Calmar +0.34 | ұстау 100%
+-- Ансамбль + OI сүзгісі
+   толық       CAGR  +30.3% | vol   41% | Sharpe +0.85 | maxDD  -45.7% | Calmar +0.66 | ұстау 100%
+   DISC ≤2022  CAGR  +55.3% | vol   51% | Sharpe +1.12 | maxDD  -45.7% | Calmar +1.21 | ұстау 100%
+   HOLD ≥2023  CAGR  +10.6% | vol   29% | Sharpe +0.49 | maxDD  -38.2% | Calmar +0.28 | ұстау 100%
+-- Ансамбль + vol-target + funding + OI
+   толық       CAGR  +18.1% | vol   23% | Sharpe +0.83 | maxDD  -36.5% | Calmar +0.50 | ұстау 100%
+   DISC ≤2022  CAGR  +29.6% | vol   25% | Sharpe +1.14 | maxDD  -36.5% | Calmar +0.81 | ұстау 100%
+   HOLD ≥2023  CAGR   +8.4% | vol   21% | Sharpe +0.49 | maxDD  -28.6% | Calmar +0.29 | ұстау 100%
+-- Carry (spot long + perp short), әрқашан
+   толық       CAGR  +13.3% | vol    1% | Sharpe +10.28 | maxDD   -0.8% | Calmar +16.74 | ұстау 100%
+   DISC ≤2022  CAGR  +21.5% | vol    2% | Sharpe +11.38 | maxDD   -0.8% | Calmar +27.04 | ұстау 100%
+   HOLD ≥2023  CAGR   +7.4% | vol    0% | Sharpe +16.43 | maxDD   -0.5% | Calmar +15.16 | ұстау 100%
+-- Carry, тек 7к funding>0 кезінде
+   толық       CAGR  +12.2% | vol    1% | Sharpe +9.04 | maxDD   -1.3% | Calmar +9.09 | ұстау 100%
+   DISC ≤2022  CAGR  +20.1% | vol    2% | Sharpe +10.41 | maxDD   -0.9% | Calmar +22.73 | ұстау 100%
+   HOLD ≥2023  CAGR   +6.4% | vol    1% | Sharpe +11.46 | maxDD   -1.3% | Calmar +4.81 | ұстау 100%
+
+########## SOL+BNB портфелі (cross-asset) ##########
+-- Buy&Hold (spot)
+   толық       CAGR  +30.0% | vol   76% | Sharpe +0.73 | maxDD  -87.0% | Calmar +0.34 | ұстау 100%
+   DISC ≤2022  CAGR   -5.9% | vol  103% | Sharpe +0.47 | maxDD  -87.0% | Calmar -0.07 | ұстау 100%
+   HOLD ≥2023  CAGR  +50.3% | vol   61% | Sharpe +0.97 | maxDD  -65.0% | Calmar +0.77 | ұстау 100%
+-- Buy&Hold (perp, funding төлейді)
+   толық       CAGR  +32.6% | vol   77% | Sharpe +0.76 | maxDD  -83.4% | Calmar +0.39 | ұстау 100%
+   DISC ≤2022  CAGR   +1.4% | vol  104% | Sharpe +0.54 | maxDD  -83.4% | Calmar +0.02 | ұстау 100%
+   HOLD ≥2023  CAGR  +49.5% | vol   61% | Sharpe +0.97 | maxDD  -64.7% | Calmar +0.77 | ұстау 100%
+-- Donchian 20/10
+   толық       CAGR  +46.1% | vol   42% | Sharpe +1.11 | maxDD  -49.7% | Calmar +0.93 | ұстау 100%
+   DISC ≤2022  CAGR  +81.3% | vol   47% | Sharpe +1.50 | maxDD  -42.1% | Calmar +1.93 | ұстау 100%
+   HOLD ≥2023  CAGR  +32.6% | vol   39% | Sharpe +0.91 | maxDD  -42.0% | Calmar +0.78 | ұстау 100%
+-- TSMOM ансамбль
+   толық       CAGR  +34.3% | vol   48% | Sharpe +0.85 | maxDD  -56.6% | Calmar +0.61 | ұстау 100%
+   DISC ≤2022  CAGR  +45.5% | vol   63% | Sharpe +0.92 | maxDD  -55.3% | Calmar +0.82 | ұстау 100%
+   HOLD ≥2023  CAGR  +29.5% | vol   40% | Sharpe +0.85 | maxDD  -41.6% | Calmar +0.71 | ұстау 100%
+-- EMA ансамбль
+   толық       CAGR  +44.2% | vol   50% | Sharpe +0.99 | maxDD  -54.9% | Calmar +0.81 | ұстау 100%
+   DISC ≤2022  CAGR  +68.8% | vol   66% | Sharpe +1.14 | maxDD  -52.3% | Calmar +1.32 | ұстау 100%
+   HOLD ≥2023  CAGR  +34.3% | vol   41% | Sharpe +0.92 | maxDD  -37.0% | Calmar +0.93 | ұстау 100%
+-- Тренд ансамблі (3)
+   толық       CAGR  +43.0% | vol   45% | Sharpe +1.03 | maxDD  -52.4% | Calmar +0.82 | ұстау 100%
+   DISC ≤2022  CAGR  +68.7% | vol   55% | Sharpe +1.23 | maxDD  -49.0% | Calmar +1.40 | ұстау 100%
+   HOLD ≥2023  CAGR  +32.8% | vol   39% | Sharpe +0.92 | maxDD  -33.9% | Calmar +0.97 | ұстау 100%
+-- Ансамбль ×0.5 (қысқа)
+   толық       CAGR  +40.6% | vol   43% | Sharpe +1.01 | maxDD  -56.2% | Calmar +0.72 | ұстау 100%
+   DISC ≤2022  CAGR  +43.9% | vol   53% | Sharpe +0.96 | maxDD  -56.2% | Calmar +0.78 | ұстау 100%
+   HOLD ≥2023  CAGR  +39.2% | vol   37% | Sharpe +1.07 | maxDD  -35.3% | Calmar +1.11 | ұстау 100%
+-- Ансамбль ×2 (ұзын)
+   толық       CAGR  +36.0% | vol   47% | Sharpe +0.90 | maxDD  -60.0% | Calmar +0.60 | ұстау 100%
+   DISC ≤2022  CAGR  +56.1% | vol   60% | Sharpe +1.05 | maxDD  -55.7% | Calmar +1.01 | ұстау 100%
+   HOLD ≥2023  CAGR  +27.9% | vol   39% | Sharpe +0.83 | maxDD  -36.7% | Calmar +0.76 | ұстау 100%
+-- Ансамбль + vol-target 40%
+   толық       CAGR  +19.9% | vol   23% | Sharpe +0.91 | maxDD  -32.8% | Calmar +0.61 | ұстау 100%
+   DISC ≤2022  CAGR  +20.0% | vol   21% | Sharpe +0.97 | maxDD  -28.1% | Calmar +0.71 | ұстау 100%
+   HOLD ≥2023  CAGR  +19.9% | vol   24% | Sharpe +0.89 | maxDD  -23.3% | Calmar +0.85 | ұстау 100%
+-- Ансамбль + режим (ER>0.2)
+   толық       CAGR  +42.1% | vol   34% | Sharpe +1.19 | maxDD  -38.8% | Calmar +1.08 | ұстау 100%
+   DISC ≤2022  CAGR  +81.2% | vol   43% | Sharpe +1.61 | maxDD  -38.8% | Calmar +2.10 | ұстау 100%
+   HOLD ≥2023  CAGR  +27.4% | vol   30% | Sharpe +0.95 | maxDD  -25.2% | Calmar +1.09 | ұстау 100%
+-- Ансамбль + funding сүзгісі
+   толық       CAGR  +40.4% | vol   44% | Sharpe +1.00 | maxDD  -52.4% | Calmar +0.77 | ұстау 100%
+   DISC ≤2022  CAGR  +69.4% | vol   55% | Sharpe +1.24 | maxDD  -49.0% | Calmar +1.42 | ұстау 100%
+   HOLD ≥2023  CAGR  +29.0% | vol   37% | Sharpe +0.87 | maxDD  -34.3% | Calmar +0.85 | ұстау 100%
+-- Ансамбль + OI сүзгісі
+   толық       CAGR  +44.3% | vol   43% | Sharpe +1.07 | maxDD  -54.6% | Calmar +0.81 | ұстау 100%
+   DISC ≤2022  CAGR  +67.0% | vol   55% | Sharpe +1.21 | maxDD  -49.9% | Calmar +1.34 | ұстау 100%
+   HOLD ≥2023  CAGR  +35.1% | vol   36% | Sharpe +1.01 | maxDD  -32.5% | Calmar +1.08 | ұстау 100%
+-- Ансамбль + vol-target + funding + OI
+   толық       CAGR  +18.3% | vol   21% | Sharpe +0.90 | maxDD  -35.5% | Calmar +0.52 | ұстау 100%/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+
+   DISC ≤2022  CAGR  +18.7% | vol   21% | Sharpe +0.93 | maxDD  -29.6% | Calmar +0.63 | ұстау 100%
+   HOLD ≥2023  CAGR  +18.1% | vol   21% | Sharpe +0.89 | maxDD  -21.9% | Calmar +0.83 | ұстау 100%
+-- Carry (spot long + perp short), әрқашан
+   толық       CAGR   -2.1% | vol    4% | Sharpe -0.49 | maxDD  -26.9% | Calmar -0.08 | ұстау 100%
+   DISC ≤2022  CAGR   -7.6% | vol    7% | Sharpe -1.05 | maxDD  -22.8% | Calmar -0.33 | ұстау 100%
+   HOLD ≥2023  CAGR   +0.5% | vol    1% | Sharpe +0.56 | maxDD   -5.2% | Calmar +0.09 | ұстау 100%
+-- Carry, тек 7к funding>0 кезінде
+   толық       CAGR   +3.6% | vol    1% | Sharpe +3.74 | maxDD   -3.3% | Calmar +1.09 | ұстау 100%
+   DISC ≤2022  CAGR   +7.8% | vol    1% | Sharpe +5.65 | maxDD   -0.8% | Calmar +9.73 | ұстау 100%
+   HOLD ≥2023  CAGR   +1.8% | vol    1% | Sharpe +2.54 | maxDD   -3.3% | Calmar +0.53 | ұстау 100%
+
+######## КОМИССИЯ 15 bps/жақ (стресс) ########
+
+########## BTCUSDT: бағалау 2019-05-05 → 2026-12-02; funding бар, OI бар ##########
+-- Buy&Hold (spot)
+   толық       CAGR  +35.7% | vol   61% | Sharpe +0.81 | maxDD  -76.6% | Calmar +0.47 | ұстау 100%
+   DISC ≤2022  CAGR  +32.9% | vol   74% | Sharpe +0.76 | maxDD  -76.6% | Calmar +0.43 | ұстау 100%
+   HOLD ≥2023  CAGR  +38.2% | vol   46% | Sharpe +0.93 | maxDD  -53.0% | Calmar +0.72 | ұстау 100%
+-- Buy&Hold (perp, funding төлейді)
+   толық       CAGR  +22.1% | vol   61% | Sharpe +0.64 | maxDD  -78.9% | Calmar +0.28 | ұстау 100%
+   DISC ≤2022  CAGR  +15.3% | vol   74% | Sharpe +0.57 | maxDD  -78.9% | Calmar +0.19 | ұстау 100%
+   HOLD ≥2023  CAGR  +28.7% | vol   46% | Sharpe +0.78 | maxDD  -54.6% | Calmar +0.53 | ұстау 100%
+-- Donchian 20/10
+   толық       CAGR  +25.6% | vol   41% | Sharpe +0.76 | maxDD  -57.9% | Calmar +0.44 | ұстау  49%
+   DISC ≤2022  CAGR  +34.6% | vol   50% | Sharpe +0.84 | maxDD  -57.9% | Calmar +0.60 | ұстау  49%
+   HOLD ≥2023  CAGR  +17.7% | vol   30% | Sharpe +0.69 | maxDD  -39.2% | Calmar +0.45 | ұстау  48%
+-- TSMOM ансамбль
+   толық       CAGR  +22.7% | vol   41% | Sharpe +0.70 | maxDD  -58.8% | Calmar +0.39 | ұстау  59%
+   DISC ≤2022  CAGR  +24.4% | vol   48% | Sharpe +0.69 | maxDD  -58.8% | Calmar +0.41 | ұстау  55%
+   HOLD ≥2023  CAGR  +21.1% | vol   32% | Sharpe +0.76 | maxDD  -31.9% | Calmar +0.66 | ұстау  62%
+-- EMA ансамбль
+   толық       CAGR  +30.2% | vol   42% | Sharpe +0.83 | maxDD  -50.4% | Calmar +0.60 | ұстау  58%
+   DISC ≤2022  CAGR  +36.7% | vol   50% | Sharpe +0.87 | maxDD  -50.4% | Calmar +0.73 | ұстау  52%
+   HOLD ≥2023  CAGR  +24.3% | vol   33% | Sharpe +0.82 | maxDD  -34.1% | Calmar +0.71 | ұстау  62%
+-- Тренд ансамблі (3)
+   толық       CAGR  +27.0% | vol   40% | Sharpe +0.80 | maxDD  -55.1% | Calmar +0.49 | ұстау  55%
+   DISC ≤2022  CAGR  +33.1% | vol   48% | Sharpe +0.84 | maxDD  -55.1% | Calmar +0.60 | ұстау  52%
+   HOLD ≥2023  CAGR  +21.6% | vol   30% | Sharpe +0.80 | maxDD  -31.2% | Calmar +0.69 | ұстау  58%
+-- Ансамбль ×0.5 (қысқа)
+   толық       CAGR  +21.1% | vol   38% | Sharpe +0.69 | maxDD  -59.4% | Calmar +0.36 | ұстау  52%
+   DISC ≤2022  CAGR  +22.4% | vol   46% | Sharpe +0.67 | maxDD  -59.4% | Calmar +0.38 | ұстау  51%
+   HOLD ≥2023  CAGR  +19.9% | vol   29% | Sharpe +0.77 | maxDD  -35.4% | Calmar +0.56 | ұстау  53%
+-- Ансамбль ×2 (ұзын)
+   толық       CAGR  +24.0% | vol   41% | Sharpe +0.73 | maxDD  -51.0% | Calmar +0.47 | ұстау  57%
+   DISC ≤2022  CAGR  +35.9% | vol   49% | Sharpe +0.87 | maxDD  -51.0% | Calmar +0.70 | ұстау  54%
+   HOLD ≥2023  CAGR  +13.9% | vol   31% | Sharpe +0.57 | maxDD  -33.7% | Calmar +0.41 | ұстау  60%
+-- Ансамбль + vol-target 40%
+   толық       CAGR  +19.6% | vol   28% | Sharpe +0.78 | maxDD  -46.2% | Calmar +0.42 | ұстау  42%
+   DISC ≤2022  CAGR  +20.9% | vol   29% | Sharpe +0.79 | maxDD  -46.2% | Calmar +0.45 | ұстау  34%
+   HOLD ≥2023  CAGR  +18.3% | vol   26% | Sharpe +0.78 | maxDD  -30.0% | Calmar +0.61 | ұстау  50%
+-- Ансамбль + режим (ER>0.2)
+   толық       CAGR  +15.1% | vol   31% | Sharpe +0.60 | maxDD  -37.6% | Calmar +0.40 | ұстау  29%
+   DISC ≤2022  CAGR  +38.7% | vol   38% | Sharpe +1.04 | maxDD  -32.9% | Calmar +1.17 | ұстау  29%
+   HOLD ≥2023  CAGR   -3.3% | vol   23% | Sharpe -0.03 | maxDD  -33.9% | Calmar -0.10 | ұстау  29%
+-- Ансамбль + funding сүзгісі
+   толық       CAGR  +25.5% | vol   36% | Sharpe +0.81 | maxDD  -52.5% | Calmar +0.49 | ұстау  51%
+   DISC ≤2022  CAGR  +30.7% | vol   43% | Sharpe +0.83 | maxDD  -52.5% | Calmar +0.59 | ұстау  48%
+   HOLD ≥2023  CAGR  +20.9% | vol   28% | Sharpe +0.82 | maxDD  -31.0% | Calmar +0.67 | ұстау  55%
+-- Ансамбль + OI сүзгісі
+   толық       CAGR  +24.8% | vol   39% | Sharpe +0.76 | maxDD  -51.4% | Calmar +0.48 | ұстау  54%
+   DISC ≤2022  CAGR  +36.4% | vol   47% | Sharpe +0.89 | maxDD  -51.3% | Calmar +0.71 | ұстау  52%
+   HOLD ≥2023  CAGR  +14.8% | vol   29% | Sharpe +0.62 | maxDD  -32.4% | Calmar +0.46 | ұстау  55%
+-- Ансамбль + vol-target + funding + OI
+   толық       CAGR  +16.3% | vol   25% | Sharpe +0.73 | maxDD  -41.5% | Calmar +0.39 | ұстау  39%
+   DISC ≤2022  CAGR  +21.3% | vol   27% | Sharpe +0.85 | maxDD  -41.1% | Calmar +0.52 | ұстау  31%
+   HOLD ≥2023  CAGR  +11.8% | vol   23% | Sharpe +0.60 | maxDD  -27.4% | Calmar +0.43 | ұстау  46%
+-- Carry (spot long + perp short), әрқашан   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR  +12.2% | vol    1% | Sharpe +10.45 | maxDD   -1.5% | Calmar +8.22 | ұстау 100%
+   DISC ≤2022  CAGR  +18.8% | vol    2% | Sharpe +11.13 | maxDD   -1.5% | Calmar +12.65 | ұстау 100%
+   HOLD ≥2023  CAGR   +7.4% | vol    0% | Sharpe +16.44 | maxDD   -0.4% | Calmar +18.30 | ұстау 100%
+-- Carry, тек 7к funding>0 кезінде   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR  +10.9% | vol    1% | Sharpe +8.49 | maxDD   -1.5% | Calmar +7.19 | ұстау  90%
+   DISC ≤2022  CAGR  +17.2% | vol    2% | Sharpe +9.48 | maxDD   -1.4% | Calmar +12.58 | ұстау  89%
+   HOLD ≥2023  CAGR   +6.4% | vol    1% | Sharpe +9.97 | maxDD   -1.5% | Calmar +4.20 | ұстау  91%
+
+########## ETHUSDT: бағалау 2019-05-05 → 2026-12-02; funding бар, OI бар ##########
+-- Buy&Hold (spot)
+   толық       CAGR  +35.6% | vol   80% | Sharpe +0.79 | maxDD  -79.3% | Calmar +0.45 | ұстау 100%
+   DISC ≤2022  CAGR  +72.1% | vol   96% | Sharpe +1.06 | maxDD  -79.3% | Calmar +0.91 | ұстау 100%
+   HOLD ≥2023  CAGR   +8.5% | vol   63% | Sharpe +0.44 | maxDD  -67.6% | Calmar +0.13 | ұстау 100%
+-- Buy&Hold (perp, funding төлейді)
+   толық       CAGR  +19.9% | vol   80% | Sharpe +0.63 | maxDD  -79.9% | Calmar +0.25 | ұстау 100%
+   DISC ≤2022  CAGR  +44.0% | vol   95% | Sharpe +0.87 | maxDD  -79.9% | Calmar +0.55 | ұстау 100%
+   HOLD ≥2023  CAGR   +1.0% | vol   63% | Sharpe +0.33 | maxDD  -68.1% | Calmar +0.01 | ұстау 100%
+-- Donchian 20/10
+   толық       CAGR  +23.4% | vol   52% | Sharpe +0.66 | maxDD  -67.0% | Calmar +0.35 | ұстау  41%
+   DISC ≤2022  CAGR  +77.3% | vol   64% | Sharpe +1.21 | maxDD  -45.6% | Calmar +1.69 | ұстау  44%
+   HOLD ≥2023  CAGR  -12.0% | vol   36% | Sharpe -0.17 | maxDD  -65.7% | Calmar -0.18 | ұстау  38%
+-- TSMOM ансамбль
+   толық       CAGR  +22.7% | vol   55% | Sharpe +0.65 | maxDD  -61.9% | Calmar +0.37 | ұстау  57%
+   DISC ≤2022  CAGR  +49.9% | vol   69% | Sharpe +0.94 | maxDD  -61.9% | Calmar +0.81 | ұстау  60%
+   HOLD ≥2023  CAGR   +1.8% | vol   38% | Sharpe +0.24 | maxDD  -51.0% | Calmar +0.04 | ұстау  54%
+-- EMA ансамбль
+   толық       CAGR  +30.8% | vol   57% | Sharpe +0.76 | maxDD  -59.5% | Calmar +0.52 | ұстау  55%
+   DISC ≤2022  CAGR  +53.0% | vol   71% | Sharpe +0.96 | maxDD  -59.5% | Calmar +0.89 | ұстау  56%
+   HOLD ≥2023  CAGR  +13.0% | vol   39% | Sharpe +0.51 | maxDD  -45.7% | Calmar +0.29 | ұстау  54%
+-- Тренд ансамблі (3)
+   толық       CAGR  +27.8% | vol   52% | Sharpe +0.73 | maxDD  -48.6% | Calmar +0.57 | ұстау  51%
+   DISC ≤2022  CAGR  +63.9% | vol   64% | Sharpe +1.09 | maxDD  -47.0% | Calmar +1.36 | ұстау  53%
+   HOLD ≥2023  CAGR   +1.2% | vol   36% | Sharpe +0.21 | maxDD  -48.6% | Calmar +0.03 | ұстау  49%
+-- Ансамбль ×0.5 (қысқа)
+   толық       CAGR  +35.9% | vol   50% | Sharpe +0.86 | maxDD  -51.0% | Calmar +0.70 | ұстау  51%
+   DISC ≤2022  CAGR  +67.2% | vol   61% | Sharpe +1.14 | maxDD  -49.6% | Calmar +1.36 | ұстау  52%
+   HOLD ≥2023  CAGR  +12.0% | vol   36% | Sharpe +0.49 | maxDD  -41.9% | Calmar +0.29 | ұстау  49%
+-- Ансамбль ×2 (ұзын)
+   толық       CAGR  +26.8% | vol   53% | Sharpe +0.72 | maxDD  -58.7% | Calmar +0.46 | ұстау  54%
+   DISC ≤2022  CAGR  +47.7% | vol   67% | Sharpe +0.92 | maxDD  -58.7% | Calmar +0.81 | ұстау  56%
+   HOLD ≥2023  CAGR   +9.9% | vol   36% | Sharpe +0.44 | maxDD  -38.8% | Calmar +0.26 | ұстау  52%
+-- Ансамбль + vol-target 40%
+   толық       CAGR  +18.5% | vol   29% | Sharpe +0.73 | maxDD  -45.4% | Calmar +0.41 | ұстау  31%
+   DISC ≤2022  CAGR  +38.3% | vol   31% | Sharpe +1.20 | maxDD  -33.4% | Calmar +1.15 | ұстау  27%
+   HOLD ≥2023  CAGR   +2.5% | vol   26% | Sharpe +0.23 | maxDD  -45.4% | Calmar +0.06 | ұстау  36%
+-- Ансамбль + режим (ER>0.2)
+   толық       CAGR  +13.6% | vol   41% | Sharpe +0.51 | maxDD  -47.8% | Calmar +0.28 | ұстау  27%
+   DISC ≤2022  CAGR  +32.0% | vol   53% | Sharpe +0.79 | maxDD  -41.9% | Calmar +0.76 | ұстау  31%
+   HOLD ≥2023  CAGR   -1.3% | vol   26% | Sharpe +0.08 | maxDD  -36.1% | Calmar -0.04 | ұстау  23%
+-- Ансамбль + funding сүзгісі
+   толық       CAGR  +26.1% | vol   47% | Sharpe +0.73 | maxDD  -50.6% | Calmar +0.52 | ұстау  47%
+   DISC ≤2022  CAGR  +61.4% | vol   58% | Sharpe +1.12 | maxDD  -50.6% | Calmar +1.21 | ұстау  49%
+   HOLD ≥2023  CAGR   +0.1% | vol   34% | Sharpe +0.17 | maxDD  -45.4% | Calmar +0.00 | ұстау  46%
+-- Ансамбль + OI сүзгісі
+   толық       CAGR  +28.2% | vol   51% | Sharpe +0.74 | maxDD  -49.9% | Calmar +0.56 | ұстау  50%
+   DISC ≤2022  CAGR  +64.3% | vol   64% | Sharpe +1.10 | maxDD  -46.5% | Calmar +1.38 | ұстау  53%
+   HOLD ≥2023  CAGR   +1.7% | vol   35% | Sharpe +0.22 | maxDD  -49.9% | Calmar +0.03 | ұстау  47%
+-- Ансамбль + vol-target + funding + OI
+   толық       CAGR  +15.9% | vol   26% | Sharpe +0.70 | maxDD  -41.1% | Calmar +0.39 | ұстау  29%
+   DISC ≤2022  CAGR  +34.2% | vol   28% | Sharpe +1.18 | maxDD  -33.4% | Calmar +1.03 | ұстау  25%
+   HOLD ≥2023  CAGR   +1.0% | vol   23% | Sharpe +0.16 | maxDD  -41.1% | Calmar +0.02 | ұстау  32%
+-- Carry (spot long + perp short), әрқашан   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR  +14.5% | vol    1% | Sharpe +9.55 | maxDD   -1.8% | Calmar +8.17 | ұстау 100%
+   DISC ≤2022  CAGR  +24.3% | vol    2% | Sharpe +10.89 | maxDD   -1.8% | Calmar +13.74 | ұстау 100%
+   HOLD ≥2023  CAGR   +7.4% | vol    0% | Sharpe +15.54 | maxDD   -0.6% | Calmar +12.52 | ұстау 100%
+-- Carry, тек 7к funding>0 кезінде   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR  +13.4% | vol    1% | Sharpe +8.58 | maxDD   -1.4% | Calmar +9.40 | ұстау  90%
+   DISC ≤2022  CAGR  +23.2% | vol    2% | Sharpe +10.25 | maxDD   -1.4% | Calmar +16.22 | ұстау  88%
+   HOLD ≥2023  CAGR   +6.5% | vol    1% | Sharpe +10.04 | maxDD   -1.3% | Calmar +4.95 | ұстау  92%
+
+########## SOLUSDT: бағалау 2021-03-29 → 2026-12-02; funding бар, OI бар ##########
+-- Buy&Hold (spot)
+   толық       CAGR  +27.1% | vol  102% | Sharpe +0.75 | maxDD  -96.3% | Calmar +0.28 | ұстау 100%
+   DISC ≤2022  CAGR  -28.6% | vol  134% | Sharpe +0.43 | maxDD  -96.3% | Calmar -0.30 | ұстау 100%
+   HOLD ≥2023  CAGR  +64.7% | vol   84% | Sharpe +1.01 | maxDD  -76.3% | Calmar +0.85 | ұстау 100%
+-- Buy&Hold (perp, funding төлейді)
+   толық       CAGR  +28.1% | vol  103% | Sharpe +0.75 | maxDD  -94.7% | Calmar +0.30 | ұстау 100%
+   DISC ≤2022  CAGR  -20.2% | vol  135% | Sharpe +0.51 | maxDD  -94.7% | Calmar -0.21 | ұстау 100%
+   HOLD ≥2023  CAGR  +58.4% | vol   84% | Sharpe +0.96 | maxDD  -75.9% | Calmar +0.77 | ұстау 100%
+-- Donchian 20/10
+   толық       CAGR  +49.4% | vol   64% | Sharpe +0.94 | maxDD  -74.1% | Calmar +0.67 | ұстау  37%
+   DISC ≤2022  CAGR  +96.7% | vol   76% | Sharpe +1.27 | maxDD  -63.4% | Calmar +1.53 | ұстау  26%
+   HOLD ≥2023  CAGR  +32.1% | vol   57% | Sharpe +0.76 | maxDD  -60.5% | Calmar +0.53 | ұстау  42%
+-- TSMOM ансамбль
+   толық       CAGR  +47.0% | vol   68% | Sharpe +0.90 | maxDD  -68.9% | Calmar +0.68 | ұстау  51%
+   DISC ≤2022  CAGR  +75.0% | vol   90% | Sharpe +1.07 | maxDD  -66.9% | Calmar +1.12 | ұстау  45%
+   HOLD ≥2023  CAGR  +36.0% | vol   55% | Sharpe +0.82 | maxDD  -60.6% | Calmar +0.59 | ұстау  53%
+-- EMA ансамбль
+   толық       CAGR  +49.6% | vol   69% | Sharpe +0.93 | maxDD  -67.1% | Calmar +0.74 | ұстау  47%
+   DISC ≤2022  CAGR +121.9% | vol   91% | Sharpe +1.33 | maxDD  -59.7% | Calmar +2.04 | ұстау  41%
+   HOLD ≥2023  CAGR  +25.3% | vol   56% | Sharpe +0.68 | maxDD  -63.9% | Calmar +0.40 | ұстау  50%
+-- Тренд ансамблі (3)
+   толық       CAGR  +52.0% | vol   63% | Sharpe +0.97 | maxDD  -67.2% | Calmar +0.77 | ұстау  45%
+   DISC ≤2022  CAGR +105.1% | vol   81% | Sharpe +1.29 | maxDD  -61.7% | Calmar +1.70 | ұстау  37%
+   HOLD ≥2023  CAGR  +32.9% | vol   54% | Sharpe +0.79 | maxDD  -54.2% | Calmar +0.61 | ұстау  49%
+-- Ансамбль ×0.5 (қысқа)
+   толық       CAGR  +58.4% | vol   63% | Sharpe +1.04 | maxDD  -66.0% | Calmar +0.88 | ұстау  46%
+   DISC ≤2022  CAGR  +68.3% | vol   80% | Sharpe +1.05 | maxDD  -66.0% | Calmar +1.04 | ұстау  40%
+   HOLD ≥2023  CAGR  +54.1% | vol   54% | Sharpe +1.07 | maxDD  -49.2% | Calmar +1.10 | ұстау  48%
+-- Ансамбль ×2 (ұзын)
+   толық       CAGR  +44.9% | vol   63% | Sharpe +0.90 | maxDD  -68.3% | Calmar +0.66 | ұстау  46%
+   DISC ≤2022  CAGR +101.9% | vol   82% | Sharpe +1.26 | maxDD  -64.2% | Calmar +1.59 | ұстау  44%
+   HOLD ≥2023  CAGR  +24.9% | vol   53% | Sharpe +0.68 | maxDD  -61.3% | Calmar +0.41 | ұстау  47%
+-- Ансамбль + vol-target 40%
+   толық       CAGR  +17.4% | vol   26% | Sharpe +0.74 | maxDD  -41.8% | Calmar +0.42 | ұстау  22%
+   DISC ≤2022  CAGR  +30.3% | vol   26% | Sharpe +1.15 | maxDD  -32.9% | Calmar +0.92 | ұстау  13%
+   HOLD ≥2023  CAGR  +12.1% | vol   26% | Sharpe +0.56 | maxDD  -37.0% | Calmar +0.33 | ұстау  26%
+-- Ансамбль + режим (ER>0.2)
+   толық       CAGR  +49.8% | vol   54% | Sharpe +1.01 | maxDD  -58.6% | Calmar +0.85 | ұстау  25%
+   DISC ≤2022  CAGR  +93.0% | vol   71% | Sharpe +1.28 | maxDD  -58.6% | Calmar +1.59 | ұстау  23%
+   HOLD ≥2023  CAGR  +33.7% | vol   44% | Sharpe +0.87 | maxDD  -38.1% | Calmar +0.88 | ұстау  26%
+-- Ансамбль + funding сүзгісі
+   толық       CAGR  +48.0% | vol   62% | Sharpe +0.94 | maxDD  -67.2% | Calmar +0.71 | ұстау  44%
+   DISC ≤2022  CAGR +105.1% | vol   81% | Sharpe +1.29 | maxDD  -61.7% | Calmar +1.70 | ұстау  37%
+   HOLD ≥2023  CAGR  +27.9% | vol   52% | Sharpe +0.73 | maxDD  -51.6% | Calmar +0.54 | ұстау  47%
+-- Ансамбль + OI сүзгісі
+   толық       CAGR  +53.8% | vol   62% | Sharpe +1.00 | maxDD  -68.0% | Calmar +0.79 | ұстау  43%
+   DISC ≤2022  CAGR +107.3% | vol   81% | Sharpe +1.30 | maxDD  -61.0% | Calmar +1.76 | ұстау  37%
+   HOLD ≥2023  CAGR  +34.5% | vol   51% | Sharpe +0.83 | maxDD  -55.4% | Calmar +0.62 | ұстау  46%
+-- Ансамбль + vol-target + funding + OI
+   толық       CAGR  +15.6% | vol   24% | Sharpe +0.71 | maxDD  -42.7% | Calmar +0.37 | ұстау  20%
+   DISC ≤2022  CAGR  +31.1% | vol   26% | Sharpe +1.17 | maxDD  -32.2% | Calmar +0.96 | ұстау  13%
+   HOLD ≥2023  CAGR   +9.3% | vol   24% | Sharpe +0.49 | maxDD  -35.3% | Calmar +0.26 | ұстау  24%
+-- Carry (spot long + perp short), әрқашан   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR   -1.2% | vol    8% | Sharpe -0.11 | maxDD  -36.4% | Calmar -0.03 | ұстау 100%
+   DISC ≤2022  CAGR  -11.6% | vol   14% | Sharpe -0.80 | maxDD  -33.8% | Calmar -0.34 | ұстау 100%
+   HOLD ≥2023  CAGR   +3.9% | vol    1% | Sharpe +2.98 | maxDD   -3.8% | Calmar +1.02 | ұстау 100%
+-- Carry, тек 7к funding>0 кезінде   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR   +5.1% | vol    1% | Sharpe +4.24 | maxDD   -6.7% | Calmar +0.77 | ұстау  72%
+   DISC ≤2022  CAGR  +10.5% | vol    1% | Sharpe +7.28 | maxDD   -1.0% | Calmar +10.78 | ұстау  72%
+   HOLD ≥2023  CAGR   +2.8% | vol    1% | Sharpe +2.59 | maxDD   -6.7% | Calmar +0.41 | ұстау  72%
+
+########## BNBUSDT: бағалау 2019-05-05 → 2026-12-02; funding бар, OI бар ##########
+-- Buy&Hold (spot)
+   толық       CAGR  +52.4% | vol   82% | Sharpe +0.92 | maxDD  -76.1% | Calmar +0.69 | ұстау 100%
+   DISC ≤2022  CAGR  +91.3% | vol  106% | Sharpe +1.13 | maxDD  -76.1% | Calmar +1.20 | ұстау 100%
+   HOLD ≥2023  CAGR  +23.2% | vol   50% | Sharpe +0.67 | maxDD  -58.6% | Calmar +0.40 | ұстау 100%
+-- Buy&Hold (perp, funding төлейді)
+   толық       CAGR  +52.4% | vol   82% | Sharpe +0.92 | maxDD  -77.1% | Calmar +0.68 | ұстау 100%
+   DISC ≤2022  CAGR  +85.6% | vol  106% | Sharpe +1.10 | maxDD  -77.1% | Calmar +1.11 | ұстау 100%
+   HOLD ≥2023  CAGR  +26.8% | vol   50% | Sharpe +0.72 | maxDD  -59.6% | Calmar +0.45 | ұстау 100%
+-- Donchian 20/10
+   толық       CAGR  +53.8% | vol   59% | Sharpe +1.00 | maxDD  -38.7% | Calmar +1.39 | ұстау  46%
+   DISC ≤2022  CAGR  +99.1% | vol   76% | Sharpe +1.26 | maxDD  -37.9% | Calmar +2.61 | ұстау  41%
+   HOLD ≥2023  CAGR  +20.8% | vol   38% | Sharpe +0.69 | maxDD  -38.7% | Calmar +0.54 | ұстау  50%
+-- TSMOM ансамбль
+   толық       CAGR  +42.1% | vol   62% | Sharpe +0.86 | maxDD  -63.0% | Calmar +0.67 | ұстау  58%
+   DISC ≤2022  CAGR  +84.3% | vol   81% | Sharpe +1.13 | maxDD  -57.5% | Calmar +1.47 | ұстау  57%
+   HOLD ≥2023  CAGR  +11.5% | vol   38% | Sharpe +0.47 | maxDD  -44.6% | Calmar +0.26 | ұстау  58%
+-- EMA ансамбль
+   толық       CAGR  +58.7% | vol   64% | Sharpe +1.02 | maxDD  -58.3% | Calmar +1.01 | ұстау  56%
+   DISC ≤2022  CAGR  +90.5% | vol   84% | Sharpe +1.16 | maxDD  -58.3% | Calmar +1.55 | ұстау  54%
+   HOLD ≥2023  CAGR  +33.7% | vol   38% | Sharpe +0.95 | maxDD  -37.7% | Calmar +0.89 | ұстау  58%
+-- Тренд ансамблі (3)
+   толық       CAGR  +53.3% | vol   60% | Sharpe +0.99 | maxDD  -45.5% | Calmar +1.17 | ұстау  53%
+   DISC ≤2022  CAGR  +95.6% | vol   77% | Sharpe +1.22 | maxDD  -43.5% | Calmar +2.20 | ұстау  51%
+   HOLD ≥2023  CAGR  +22.1% | vol   37% | Sharpe +0.72 | maxDD  -37.6% | Calmar +0.59 | ұстау  55%
+-- Ансамбль ×0.5 (қысқа)
+   толық       CAGR  +40.5% | vol   58% | Sharpe +0.85 | maxDD  -53.2% | Calmar +0.76 | ұстау  51%
+   DISC ≤2022  CAGR  +75.7% | vol   75% | Sharpe +1.09 | maxDD  -50.7% | Calmar +1.49 | ұстау  51%
+   HOLD ≥2023  CAGR  +14.1% | vol   34% | Sharpe +0.55 | maxDD  -40.6% | Calmar +0.35 | ұстау  50%
+-- Ансамбль ×2 (ұзын)
+   толық       CAGR  +43.1% | vol   62% | Sharpe +0.87 | maxDD  -61.4% | Calmar +0.70 | ұстау  55%
+   DISC ≤2022  CAGR  +69.7% | vol   80% | Sharpe +1.03 | maxDD  -55.6% | Calmar +1.25 | ұстау  55%
+   HOLD ≥2023  CAGR  +22.0% | vol   38% | Sharpe +0.72 | maxDD  -44.1% | Calmar +0.50 | ұстау  56%
+-- Ансамбль + vol-target 40%
+   толық       CAGR  +26.2% | vol   29% | Sharpe +0.94 | maxDD  -31.4% | Calmar +0.83 | ұстау  37%
+   DISC ≤2022  CAGR  +29.6% | vol   30% | Sharpe +1.01 | maxDD  -25.9% | Calmar +1.14 | ұстау  27%
+   HOLD ≥2023  CAGR  +23.1% | vol   29% | Sharpe +0.87 | maxDD  -27.5% | Calmar +0.84 | ұстау  46%
+-- Ансамбль + режим (ER>0.2)
+   толық       CAGR  +38.7% | vol   52% | Sharpe +0.86 | maxDD  -41.6% | Calmar +0.93 | ұстау  24%
+   DISC ≤2022  CAGR  +76.7% | vol   68% | Sharpe +1.14 | maxDD  -37.9% | Calmar +2.02 | ұстау  26%
+   HOLD ≥2023  CAGR  +10.6% | vol   30% | Sharpe +0.48 | maxDD  -31.2% | Calmar +0.34 | ұстау  22%
+-- Ансамбль + funding сүзгісі
+   толық       CAGR  +54.9% | vol   52% | Sharpe +1.10 | maxDD  -46.1% | Calmar +1.19 | ұстау  51%
+   DISC ≤2022  CAGR +103.9% | vol   64% | Sharpe +1.42 | maxDD  -43.5% | Calmar +2.39 | ұстау  48%
+   HOLD ≥2023  CAGR  +19.8% | vol   36% | Sharpe +0.68 | maxDD  -38.4% | Calmar +0.52 | ұстау  54%
+-- Ансамбль + OI сүзгісі
+   толық       CAGR  +53.9% | vol   59% | Sharpe +1.01 | maxDD  -47.7% | Calmar +1.13 | ұстау  51%
+   DISC ≤2022  CAGR  +92.6% | vol   77% | Sharpe +1.20 | maxDD  -43.5% | Calmar +2.13 | ұстау  50%
+   HOLD ≥2023  CAGR  +24.8% | vol   33% | Sharpe +0.83 | maxDD  -36.5% | Calmar +0.68 | ұстау  52%
+-- Ансамбль + vol-target + funding + OI
+   толық       CAGR  +26.0% | vol   26% | Sharpe +1.00 | maxDD  -34.4% | Calmar +0.75 | ұстау  35%
+   DISC ≤2022  CAGR  +30.3% | vol   27% | Sharpe +1.11 | maxDD  -29.7% | Calmar +1.02 | ұстау  25%
+   HOLD ≥2023  CAGR  +22.1% | vol   26% | Sharpe +0.90 | maxDD  -24.3% | Calmar +0.91 | ұстау  43%
+-- Carry (spot long + perp short), әрқашан   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR   -0.0% | vol    2% | Sharpe -0.01 | maxDD  -26.6% | Calmar -0.00 | ұстау 100%
+   DISC ≤2022  CAGR   +3.9% | vol    3% | Sharpe +1.34 | maxDD  -15.2% | Calmar +0.25 | ұстау 100%
+   HOLD ≥2023  CAGR   -2.8% | vol    1% | Sharpe -2.63 | maxDD  -13.4% | Calmar -0.21 | ұстау 100%
+-- Carry, тек 7к funding>0 кезінде   [ЕСКЕРТУ: базис, маржа, ликвидация, биржа тәуекелі есепте жоқ, Sharpe/DD нақты емес]
+   толық       CAGR   +5.3% | vol    2% | Sharpe +3.16 | maxDD   -4.5% | Calmar +1.17 | ұстау  47%
+   DISC ≤2022  CAGR  +11.8% | vol    2% | Sharpe +4.78 | maxDD   -2.7% | Calmar +4.40 | ұстау  40%
+   HOLD ≥2023  CAGR   +0.8% | vol    1% | Sharpe +1.04 | maxDD   -1.9% | Calmar +0.40 | ұстау  53%
+
+########## BTC+ETH портфелі (тең салмақ) ##########
+-- Buy&Hold (spot)
+   толық       CAGR  +39.1% | vol   68% | Sharpe +0.83 | maxDD  -76.3% | Calmar +0.51 | ұстау 100%
+   DISC ≤2022  CAGR  +56.8% | vol   81% | Sharpe +0.97 | maxDD  -76.3% | Calmar +0.75 | ұстау 100%
+   HOLD ≥2023  CAGR  +24.4% | vol   52% | Sharpe +0.68 | maxDD  -59.9% | Calmar +0.41 | ұстау 100%
+-- Buy&Hold (perp, funding төлейді)
+   толық       CAGR  +24.1% | vol   68% | Sharpe +0.66 | maxDD  -77.2% | Calmar +0.31 | ұстау 100%
+   DISC ≤2022  CAGR  +33.6% | vol   81% | Sharpe +0.78 | maxDD  -77.2% | Calmar +0.44 | ұстау 100%
+   HOLD ≥2023  CAGR  +15.8% | vol   52% | Sharpe +0.54 | maxDD  -60.7% | Calmar +0.26 | ұстау 100%
+-- Donchian 20/10
+   толық       CAGR  +27.2% | vol   42% | Sharpe +0.79 | maxDD  -47.6% | Calmar +0.57 | ұстау 100%
+   DISC ≤2022  CAGR  +59.4% | vol   51% | Sharpe +1.17 | maxDD  -46.3% | Calmar +1.28 | ұстау 100%
+   HOLD ≥2023  CAGR   +3.1% | vol   30% | Sharpe +0.25 | maxDD  -47.6% | Calmar +0.07 | ұстау 100%
+-- TSMOM ансамбль
+   толық       CAGR  +25.2% | vol   44% | Sharpe +0.73 | maxDD  -52.9% | Calmar +0.48 | ұстау 100%
+   DISC ≤2022  CAGR  +41.1% | vol   54% | Sharpe +0.91 | maxDD  -52.9% | Calmar +0.78 | ұстау 100%
+   HOLD ≥2023  CAGR  +12.0% | vol   32% | Sharpe +0.51 | maxDD  -38.3% | Calmar +0.31 | ұстау 100%
+-- EMA ансамбль
+   толық       CAGR  +33.2% | vol   46% | Sharpe +0.86 | maxDD  -53.3% | Calmar +0.62 | ұстау 100%
+   DISC ≤2022  CAGR  +49.4% | vol   56% | Sharpe +1.00 | maxDD  -53.3% | Calmar +0.93 | ұстау 100%/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+
+   HOLD ≥2023  CAGR  +19.8% | vol   34% | Sharpe +0.70 | maxDD  -37.3% | Calmar +0.53 | ұстау 100%
+-- Тренд ансамблі (3)
+   толық       CAGR  +29.6% | vol   42% | Sharpe +0.83 | maxDD  -47.2% | Calmar +0.63 | ұстау 100%
+   DISC ≤2022  CAGR  +51.6% | vol   51% | Sharpe +1.07 | maxDD  -47.2% | Calmar +1.09 | ұстау 100%
+   HOLD ≥2023  CAGR  +11.9% | vol   31% | Sharpe +0.52 | maxDD  -37.5% | Calmar +0.32 | ұстау 100%
+-- Ансамбль ×0.5 (қысқа)
+   толық       CAGR  +30.5% | vol   40% | Sharpe +0.86 | maxDD  -50.9% | Calmar +0.60 | ұстау 100%
+   DISC ≤2022  CAGR  +46.7% | vol   49% | Sharpe +1.03 | maxDD  -50.8% | Calmar +0.92 | ұстау 100%
+   HOLD ≥2023  CAGR  +16.9% | vol   30% | Sharpe +0.67 | maxDD  -36.6% | Calmar +0.46 | ұстау 100%
+-- Ансамбль ×2 (ұзын)
+   толық       CAGR  +27.6% | vol   44% | Sharpe +0.78 | maxDD  -51.2% | Calmar +0.54 | ұстау 100%
+   DISC ≤2022  CAGR  +45.6% | vol   54% | Sharpe +0.97 | maxDD  -51.2% | Calmar +0.89 | ұстау 100%
+   HOLD ≥2023  CAGR  +12.8% | vol   31% | Sharpe +0.54 | maxDD  -31.9% | Calmar +0.40 | ұстау 100%
+-- Ансамбль + vol-target 40%
+   толық       CAGR  +19.7% | vol   26% | Sharpe +0.82 | maxDD  -37.6% | Calmar +0.52 | ұстау 100%
+   DISC ≤2022  CAGR  +30.2% | vol   28% | Sharpe +1.09 | maxDD  -37.6% | Calmar +0.80 | ұстау 100%
+   HOLD ≥2023  CAGR  +10.7% | vol   24% | Sharpe +0.54 | maxDD  -32.1% | Calmar +0.33 | ұстау 100%
+-- Ансамбль + режим (ER>0.2)
+   толық       CAGR  +16.2% | vol   32% | Sharpe +0.63 | maxDD  -35.8% | Calmar +0.45 | ұстау 100%
+   DISC ≤2022  CAGR  +39.0% | vol   40% | Sharpe +1.03 | maxDD  -28.1% | Calmar +1.39 | ұстау 100%
+   HOLD ≥2023  CAGR   -1.6% | vol   22% | Sharpe +0.03 | maxDD  -32.6% | Calmar -0.05 | ұстау 100%
+-- Ансамбль + funding сүзгісі
+   толық       CAGR  +27.7% | vol   38% | Sharpe +0.83 | maxDD  -47.4% | Calmar +0.58 | ұстау 100%
+   DISC ≤2022  CAGR  +48.5% | vol   47% | Sharpe +1.08 | maxDD  -47.4% | Calmar +1.02 | ұстау 100%
+   HOLD ≥2023  CAGR  +10.9% | vol   28% | Sharpe +0.51 | maxDD  -37.4% | Calmar +0.29 | ұстау 100%
+-- Ансамбль + OI сүзгісі
+   толық       CAGR  +28.6% | vol   41% | Sharpe +0.82 | maxDD  -46.5% | Calmar +0.62 | ұстау 100%
+   DISC ≤2022  CAGR  +53.7% | vol   51% | Sharpe +1.10 | maxDD  -46.5% | Calmar +1.16 | ұстау 100%
+   HOLD ≥2023  CAGR   +8.9% | vol   29% | Sharpe +0.44 | maxDD  -38.9% | Calmar +0.23 | ұстау 100%
+-- Ансамбль + vol-target + funding + OI
+   толық       CAGR  +16.6% | vol   23% | Sharpe +0.78 | maxDD  -37.2% | Calmar +0.45 | ұстау 100%
+   DISC ≤2022  CAGR  +28.3% | vol   25% | Sharpe +1.11 | maxDD  -37.2% | Calmar +0.76 | ұстау 100%
+   HOLD ≥2023  CAGR   +6.7% | vol   21% | Sharpe +0.41 | maxDD  -29.5% | Calmar +0.23 | ұстау 100%
+-- Carry (spot long + perp short), әрқашан
+   толық       CAGR  +13.3% | vol    1% | Sharpe +10.28 | maxDD   -0.8% | Calmar +16.74 | ұстау 100%
+   DISC ≤2022  CAGR  +21.5% | vol    2% | Sharpe +11.38 | maxDD   -0.8% | Calmar +27.04 | ұстау 100%
+   HOLD ≥2023  CAGR   +7.4% | vol    0% | Sharpe +16.43 | maxDD   -0.5% | Calmar +15.16 | ұстау 100%
+-- Carry, тек 7к funding>0 кезінде
+   толық       CAGR  +12.2% | vol    1% | Sharpe +9.04 | maxDD   -1.3% | Calmar +9.09 | ұстау 100%
+   DISC ≤2022  CAGR  +20.1% | vol    2% | Sharpe +10.41 | maxDD   -0.9% | Calmar +22.73 | ұстау 100%
+   HOLD ≥2023  CAGR   +6.4% | vol    1% | Sharpe +11.46 | maxDD   -1.3% | Calmar +4.81 | ұстау 100%
+
+########## SOL+BNB портфелі (cross-asset) ##########
+-- Buy&Hold (spot)
+   толық       CAGR  +30.0% | vol   76% | Sharpe +0.73 | maxDD  -87.0% | Calmar +0.34 | ұстау 100%
+   DISC ≤2022  CAGR   -5.9% | vol  103% | Sharpe +0.47 | maxDD  -87.0% | Calmar -0.07 | ұстау 100%
+   HOLD ≥2023  CAGR  +50.3% | vol   61% | Sharpe +0.97 | maxDD  -65.0% | Calmar +0.77 | ұстау 100%
+-- Buy&Hold (perp, funding төлейді)
+   толық       CAGR  +32.6% | vol   77% | Sharpe +0.76 | maxDD  -83.4% | Calmar +0.39 | ұстау 100%
+   DISC ≤2022  CAGR   +1.4% | vol  104% | Sharpe +0.54 | maxDD  -83.4% | Calmar +0.02 | ұстау 100%
+   HOLD ≥2023  CAGR  +49.5% | vol   61% | Sharpe +0.97 | maxDD  -64.7% | Calmar +0.77 | ұстау 100%
+-- Donchian 20/10
+   толық       CAGR  +44.8% | vol   42% | Sharpe +1.09 | maxDD  -50.4% | Calmar +0.89 | ұстау 100%
+   DISC ≤2022  CAGR  +79.9% | vol   47% | Sharpe +1.48 | maxDD  -42.5% | Calmar +1.88 | ұстау 100%
+   HOLD ≥2023  CAGR  +31.3% | vol   39% | Sharpe +0.89 | maxDD  -42.4% | Calmar +0.74 | ұстау 100%
+-- TSMOM ансамбль
+   толық       CAGR  +31.8% | vol   48% | Sharpe +0.81 | maxDD  -58.2% | Calmar +0.55 | ұстау 100%
+   DISC ≤2022  CAGR  +43.1% | vol   63% | Sharpe +0.89 | maxDD  -56.2% | Calmar +0.77 | ұстау 100%
+   HOLD ≥2023  CAGR  +27.0% | vol   40% | Sharpe +0.80 | maxDD  -44.4% | Calmar +0.61 | ұстау 100%
+-- EMA ансамбль
+   толық       CAGR  +43.3% | vol   50% | Sharpe +0.98 | maxDD  -55.4% | Calmar +0.78 | ұстау 100%
+   DISC ≤2022  CAGR  +68.0% | vol   66% | Sharpe +1.13 | maxDD  -52.3% | Calmar +1.30 | ұстау 100%
+   HOLD ≥2023  CAGR  +33.5% | vol   41% | Sharpe +0.91 | maxDD  -37.3% | Calmar +0.90 | ұстау 100%
+-- Тренд ансамблі (3)
+   толық       CAGR  +41.5% | vol   45% | Sharpe +1.00 | maxDD  -53.3% | Calmar +0.78 | ұстау 100%
+   DISC ≤2022  CAGR  +67.1% | vol   55% | Sharpe +1.21 | maxDD  -49.6% | Calmar +1.35 | ұстау 100%
+   HOLD ≥2023  CAGR  +31.2% | vol   39% | Sharpe +0.89 | maxDD  -34.8% | Calmar +0.90 | ұстау 100%
+-- Ансамбль ×0.5 (қысқа)
+   толық       CAGR  +38.1% | vol   43% | Sharpe +0.97 | maxDD  -57.1% | Calmar +0.67 | ұстау 100%
+   DISC ≤2022  CAGR  +41.5% | vol   53% | Sharpe +0.93 | maxDD  -57.1% | Calmar +0.73 | ұстау 100%
+   HOLD ≥2023  CAGR  +36.6% | vol   37% | Sharpe +1.02 | maxDD  -37.5% | Calmar +0.98 | ұстау 100%
+-- Ансамбль ×2 (ұзын)
+   толық       CAGR  +35.1% | vol   47% | Sharpe +0.88 | maxDD  -60.6% | Calmar +0.58 | ұстау 100%
+   DISC ≤2022  CAGR  +55.1% | vol   60% | Sharpe +1.04 | maxDD  -56.0% | Calmar +0.98 | ұстау 100%
+   HOLD ≥2023  CAGR  +27.0% | vol   39% | Sharpe +0.81 | maxDD  -37.0% | Calmar +0.73 | ұстау 100%
+-- Ансамбль + vol-target 40%
+   толық       CAGR  +18.8% | vol   23% | Sharpe +0.87 | maxDD  -34.0% | Calmar +0.55 | ұстау 100%
+   DISC ≤2022  CAGR  +19.2% | vol   21% | Sharpe +0.94 | maxDD  -28.7% | Calmar +0.67 | ұстау 100%
+   HOLD ≥2023  CAGR  +18.6% | vol   24% | Sharpe +0.84 | maxDD  -23.8% | Calmar +0.78 | ұстау 100%
+-- Ансамбль + режим (ER>0.2)
+   толық       CAGR  +39.3% | vol   34% | Sharpe +1.13 | maxDD  -40.3% | Calmar +0.98 | ұстау 100%
+   DISC ≤2022  CAGR  +78.4% | vol   43% | Sharpe +1.57 | maxDD  -39.7% | Calmar +1.98 | ұстау 100%
+   HOLD ≥2023  CAGR  +24.7% | vol   30% | Sharpe +0.88 | maxDD  -29.0% | Calmar +0.85 | ұстау 100%
+-- Ансамбль + funding сүзгісі
+   толық       CAGR  +38.7% | vol   44% | Sharpe +0.97 | maxDD  -53.3% | Calmar +0.73 | ұстау 100%
+   DISC ≤2022  CAGR  +67.7% | vol   55% | Sharpe +1.22 | maxDD  -49.6% | Calmar +1.37 | ұстау 100%
+   HOLD ≥2023  CAGR  +27.4% | vol   37% | Sharpe +0.84 | maxDD  -34.9% | Calmar +0.78 | ұстау 100%
+-- Ансамбль + OI сүзгісі
+   толық       CAGR  +42.1% | vol   43% | Sharpe +1.03 | maxDD  -55.7% | Calmar +0.76 | ұстау 100%
+   DISC ≤2022  CAGR  +65.3% | vol   55% | Sharpe +1.20 | maxDD  -50.6% | Calmar +1.29 | ұстау 100%
+   HOLD ≥2023  CAGR  +32.8% | vol   36% | Sharpe +0.96 | maxDD  -33.9% | Calmar +0.97 | ұстау 100%
+-- Ансамбль + vol-target + funding + OI
+   толық       CAGR  +16.9% | vol   21% | Sharpe +0.84 | maxDD  -36.7% | Calmar +0.46 | ұстау 100%/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+/home/runner/work/lab-stem/lab-stem/ml/regime.py:177: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  rr = pd.concat(rs, axis=1).dropna().mean(axis=1)
+
+   DISC ≤2022  CAGR  +17.9% | vol   21% | Sharpe +0.89 | maxDD  -30.2% | Calmar +0.59 | ұстау 100%
+   HOLD ≥2023  CAGR  +16.4% | vol   21% | Sharpe +0.82 | maxDD  -22.5% | Calmar +0.73 | ұстау 100%
+-- Carry (spot long + perp short), әрқашан
+   толық       CAGR   -2.1% | vol    4% | Sharpe -0.49 | maxDD  -26.9% | Calmar -0.08 | ұстау 100%
+   DISC ≤2022  CAGR   -7.6% | vol    7% | Sharpe -1.05 | maxDD  -22.8% | Calmar -0.33 | ұстау 100%
+   HOLD ≥2023  CAGR   +0.5% | vol    1% | Sharpe +0.56 | maxDD   -5.2% | Calmar +0.09 | ұстау 100%
+-- Carry, тек 7к funding>0 кезінде
+   толық       CAGR   +3.6% | vol    1% | Sharpe +3.74 | maxDD   -3.3% | Calmar +1.09 | ұстау 100%
+   DISC ≤2022  CAGR   +7.8% | vol    1% | Sharpe +5.65 | maxDD   -0.8% | Calmar +9.73 | ұстау 100%
+   HOLD ≥2023  CAGR   +1.8% | vol    1% | Sharpe +2.54 | maxDD   -3.3% | Calmar +0.53 | ұстау 100%
