@@ -1,0 +1,1365 @@
+Жасалды: 2026-12-03 21:47 UTC, commit fe98407
+
+################ TP: RR 2, стоп +0.3 ATR, комиссия 6 bps/жақ, ТФ 1h,4h ################
+Бөліну: 2024-11-21. Discovery=BTCUSDT+ETHUSDT (1-жарты), HOLD-A=BTCUSDT+ETHUSDT (2-жарты), HOLD-B=SOLUSDT+BNBUSDT (бүкіл кезең)
+Барлығы:  disc n=8144  win= 33% gross=-0.019 net=-0.162±0.030
+          holdA n=8145  win= 34% gross=+0.008 net=-0.124±0.031
+          holdB n=16518 win= 34% gross=+0.004 net=-0.108±0.021
+
+-- Модель бойынша (сүзгісіз)
+  ict    disc n=212   win= 26% gross=-0.243 net=-0.341±0.175
+         holdA n=204   win= 38% gross=+0.080 net=-0.004±0.192
+         holdB n=357   win= 39% gross=+0.124 net=+0.057±0.147
+  ifvg   disc n=732   win= 35% gross=+0.042 net=-0.161±0.104
+         holdA n=779   win= 32% gross=-0.033 net=-0.223±0.099
+         holdB n=1627  win= 31% gross=-0.065 net=-0.229±0.068
+  ob     disc n=154   win= 40% gross=+0.188 net=-0.009±0.234
+         holdA n=170   win= 36% gross=+0.090 net=-0.089±0.218
+         holdB n=290   win= 29% gross=-0.141 net=-0.286±0.157
+  turtle disc n=823   win= 33% gross=-0.020 net=-0.168±0.095
+         holdA n=761   win= 34% gross=-0.011 net=-0.144±0.100
+         holdB n=1616  win= 35% gross=+0.031 net=-0.092±0.069
+  bpr    disc n=546   win= 35% gross=+0.039 net=-0.162±0.121
+         holdA n=569   win= 31% gross=-0.076 net=-0.246±0.114
+         holdB n=1070  win= 34% gross=+0.016 net=-0.127±0.085
+  sb     disc n=165   win= 31% gross=-0.155 net=-0.247±0.196
+         holdA n=162   win= 32% gross=-0.064 net=-0.149±0.206
+         holdB n=330   win= 37% gross=+0.056 net=-0.010±0.147
+  snr    disc n=3025  win= 34% gross=-0.002 net=-0.150±0.050
+         holdA n=3003  win= 34% gross=+0.012 net=-0.126±0.051
+         holdB n=6283  win= 35% gross=+0.027 net=-0.091±0.035
+  choch  disc n=705   win= 33% gross=-0.030 net=-0.166±0.104
+         holdA n=699   win= 34% gross=+0.016 net=-0.112±0.105
+         holdB n=1359  win= 32% gross=-0.064 net=-0.165±0.074
+  bos    disc n=767   win= 34% gross=-0.008 net=-0.114±0.097
+         holdA n=772   win= 36% gross=+0.041 net=-0.057±0.099
+         holdB n=1568  win= 35% gross=+0.002 net=-0.073±0.069
+  fz     disc n=163   win= 31% gross=-0.096 net=-0.210±0.211
+         holdA n=183   win= 36% gross=+0.032 net=-0.089±0.206
+         holdB n=345   win= 32% gross=-0.052 net=-0.145±0.146
+  disp   disc n=546   win= 32% gross=-0.084 net=-0.174±0.114
+         holdA n=503   win= 37% gross=+0.074 net=-0.009±0.123
+         holdB n=1006  win= 38% gross=+0.099 net=+0.028±0.088
+  engulf disc n=306   win= 31% gross=-0.147 net=-0.224±0.145
+         holdA n=340   win= 35% gross=+0.000 net=-0.076±0.146
+         holdB n=667   win= 31% gross=-0.134 net=-0.196±0.099
+
+-- Әр расталудың жеке үлесі (бар / жоқ), барлық модель, discovery | holdA | holdB
+  HTF      -0.17/-0.16 (n=1771)     -0.14/-0.12 (n=2392)     -0.12/-0.10 (n=4740)
+  Bias     -0.20/-0.13 (n=3612)     -0.13/-0.11 (n=3751)     -0.11/-0.11 (n=7372)
+  MTF      -0.18/-0.16 (n=545)      -0.17/-0.12 (n=588)      -0.16/-0.10 (n=1309)
+  P/D      -0.17/-0.15 (n=4354)     -0.12/-0.12 (n=4333)     -0.12/-0.09 (n=8855)
+  Fibo     -0.21/-0.16 (n=1027)     -0.11/-0.13 (n=1087)     -0.14/-0.10 (n=2104)
+  Liq      -0.12/-0.19 (n=3264)     -0.10/-0.14 (n=3232)     -0.07/-0.13 (n=6654)
+  KZ       -0.19/-0.15 (n=3001)     -0.13/-0.12 (n=3170)     -0.13/-0.10 (n=6117)
+  Vol      -0.16/-0.17 (n=5523)     -0.10/-0.17 (n=5382)     -0.09/-0.13 (n=10520)
+  SNR      -0.17/-0.15 (n=4753)     -0.12/-0.13 (n=4715)     -0.10/-0.11 (n=9487)
+  SMT      -0.24/-0.14 (n=1475)     -0.17/-0.11 (n=1360)     -0.08/-0.12 (n=3844)
+  AMD      -0.30/-0.15 (n=818)      -0.07/-0.13 (n=879)      -0.08/-0.11 (n=1671)
+  CHoCH    -0.18/-0.11 (n=5963)     -0.12/-0.13 (n=6066)     -0.10/-0.12 (n=11637)
+  BOS      -0.17/-0.15 (n=3985)     -0.15/-0.10 (n=4099)     -0.11/-0.10 (n=8244)
+  Кластер  -0.17/-0.14 (n=5753)     -0.12/-0.14 (n=5673)     -0.11/-0.10 (n=11437)
+  Disp     -0.16/-0.16 (n=2055)     -0.06/-0.15 (n=2017)     -0.04/-0.13 (n=3536)
+  Engulf   -0.18/-0.15 (n=1851)     -0.09/-0.13 (n=1855)     -0.12/-0.10 (n=3551)
+  Imb      -0.18/-0.16 (n=942)      -0.11/-0.13 (n=1042)     -0.09/-0.11 (n=1808)
+  TPO      -0.16/-0.16 (n=1753)     -0.10/-0.13 (n=1662)     -0.07/-0.12 (n=3320)
+  VP       -0.16/-0.16 (n=1782)     -0.08/-0.13 (n=1672)     -0.10/-0.11 (n=3393)
+
+Тексерілген комбинация (disc n≥80): 5696; discovery-де net>0: 193
+  олардың holdA-да (n≥50) net>0: 43/193, орташа net -0.084R
+  олардың holdB-да (n≥50) net>0: 81/193, орташа net -0.052R
+ snr    4h   [Bias+CHoCH+BOS]
+    disc  n=88    win= 44% gross=+0.316 net=+0.242±0.311
+    holdA n=100   win= 30% gross=-0.100 net=-0.175±0.271
+    holdB n=192   win= 39% gross=+0.151 net=+0.088±0.204
+ snr    4h   [Liq+CHoCH+BOS]
+    disc  n=110   win= 44% gross=+0.295 net=+0.219±0.277
+    holdA n=104   win= 33% gross=-0.019 net=-0.094±0.272
+    holdB n=249   win= 39% gross=+0.135 net=+0.071±0.179
+ snr    4h   [Bias+Liq+BOS]
+    disc  n=88    win= 43% gross=+0.282 net=+0.210±0.310
+    holdA n=100   win= 31% gross=-0.070 net=-0.147±0.273
+    holdB n=213   win= 39% gross=+0.141 net=+0.078±0.194
+ disp   1h   [Liq+CHoCH+Кластер]
+    disc  n=80    win= 45% gross=+0.308 net=+0.209±0.322
+    holdA n=58    win= 48% gross=+0.382 net=+0.288±0.373
+    holdB n=142   win= 37% gross=+0.051 net=-0.020±0.229
+ бәрі   4h   [KZ+Кластер+Engulf]
+    disc  n=91    win= 43% gross=+0.262 net=+0.203±0.302
+    holdA n=83    win= 42% gross=+0.228 net=+0.160±0.317
+    holdB n=174   win= 33% gross=-0.017 net=-0.072±0.208
+ disp   1h   [Liq+Кластер]
+    disc  n=84    win= 45% gross=+0.299 net=+0.201±0.312
+    holdA n=61    win= 49% gross=+0.413 net=+0.317±0.364
+    holdB n=146   win= 38% gross=+0.073 net=+0.002±0.226
+ disp   1h   [Liq+Кластер+Disp]
+    disc  n=84    win= 45% gross=+0.299 net=+0.201±0.312
+    holdA n=61    win= 49% gross=+0.413 net=+0.317±0.364
+    holdB n=146   win= 38% gross=+0.073 net=+0.002±0.226
+ snr    1h   [BOS+Disp+Engulf]
+    disc  n=80    win= 48% gross=+0.296 net=+0.196±0.311
+    holdA n=59    win= 25% gross=-0.356 net=-0.472±0.301
+    holdB n=134   win= 42% gross=+0.196 net=+0.094±0.244
+ бәрі   4h   [KZ+CHoCH+Engulf]
+    disc  n=88    win= 42% gross=+0.248 net=+0.187±0.308
+    holdA n=92    win= 38% gross=+0.108 net=+0.040±0.295
+    holdB n=134   win= 40% gross=+0.175 net=+0.118±0.248
+ бәрі   бәрі [Fibo+Engulf+VP]
+    disc  n=90    win= 47% gross=+0.312 net=+0.178±0.304
+    holdA n=75    win= 36% gross=+0.055 net=-0.052±0.324
+    holdB n=131   win= 33% gross=-0.022 net=-0.108±0.241
+ snr    1h   [KZ+SMT+Кластер]
+    disc  n=83    win= 45% gross=+0.337 net=+0.176±0.325
+    holdA n=74    win= 39% gross=+0.156 net=-0.000±0.333
+    holdB n=215   win= 36% gross=+0.069 net=-0.065±0.191
+ snr    бәрі [BOS+Disp+Engulf]
+    disc  n=91    win= 46% gross=+0.258 net=+0.165±0.290
+    holdA n=80    win= 25% gross=-0.338 net=-0.437±0.264
+    holdB n=163   win= 40% gross=+0.156 net=+0.063±0.220
+
+-- Discovery ТОП-ында да, holdA мен holdB-да да net>0 (n≥50) комбинациялар
+ disp   1h   [Liq+Кластер]
+    disc  n=84    win= 45% gross=+0.299 net=+0.201±0.312
+    holdA n=61    win= 49% gross=+0.413 net=+0.317±0.364
+    holdB n=146   win= 38% gross=+0.073 net=+0.002±0.226
+ disp   1h   [Liq+Кластер+Disp]
+    disc  n=84    win= 45% gross=+0.299 net=+0.201±0.312
+    holdA n=61    win= 49% gross=+0.413 net=+0.317±0.364
+    holdB n=146   win= 38% gross=+0.073 net=+0.002±0.226
+ бәрі   4h   [KZ+CHoCH+Engulf]
+    disc  n=88    win= 42% gross=+0.248 net=+0.187±0.308
+    holdA n=92    win= 38% gross=+0.108 net=+0.040±0.295
+    holdB n=134   win= 40% gross=+0.175 net=+0.118±0.248
+ disp   бәрі [Liq+Vol+Кластер]
+    disc  n=131   win= 43% gross=+0.231 net=+0.157±0.249
+    holdA n=113   win= 41% gross=+0.183 net=+0.116±0.262
+    holdB n=242   win= 39% gross=+0.118 net=+0.060±0.177
+ disp   бәрі [Liq+Кластер]
+    disc  n=148   win= 43% gross=+0.232 net=+0.155±0.234
+    holdA n=126   win= 40% gross=+0.156 net=+0.087±0.248
+    holdB n=254   win= 39% gross=+0.123 net=+0.065±0.173
+ disp   бәрі [Liq+Кластер+Disp]
+    disc  n=148   win= 43% gross=+0.232 net=+0.155±0.234
+    holdA n=126   win= 40% gross=+0.156 net=+0.087±0.248
+    holdB n=254   win= 39% gross=+0.123 net=+0.065±0.173
+ disp   бәрі [Liq+CHoCH+Кластер]
+    disc  n=132   win= 42% gross=+0.233 net=+0.154±0.249
+    holdA n=119   win= 39% gross=+0.149 net=+0.079±0.255
+    holdB n=231   win= 39% gross=+0.132 net=+0.073±0.182
+ бәрі   4h   [SNR+SMT+BOS]
+    disc  n=89    win= 40% gross=+0.222 net=+0.149±0.306
+    holdA n=72    win= 39% gross=+0.150 net=+0.068±0.339
+    holdB n=243   win= 37% gross=+0.080 net=+0.017±0.180
+ disp   бәрі [Liq+SNR+Кластер]
+    disc  n=100   win= 42% gross=+0.227 net=+0.147±0.286
+    holdA n=93    win= 41% gross=+0.184 net=+0.112±0.288
+    holdB n=176   win= 40% gross=+0.131 net=+0.070±0.209
+ бәрі   4h   [KZ+Vol+Engulf]
+    disc  n=100   win= 40% gross=+0.191 net=+0.134±0.287
+    holdA n=88    win= 38% gross=+0.104 net=+0.037±0.304
+    holdB n=154   win= 36% gross=+0.082 net=+0.034±0.225
+
+################ TP: авто RR, стоп +0.3 ATR, комиссия 6 bps/жақ, ТФ 1h,4h ################
+Бөліну: 2024-11-27. Discovery=BTCUSDT+ETHUSDT (1-жарты), HOLD-A=BTCUSDT+ETHUSDT (2-жарты), HOLD-B=SOLUSDT+BNBUSDT (бүкіл кезең)
+Барлығы:  disc n=7252  win= 29% gross=-0.020 net=-0.168±0.037
+          holdA n=7252  win= 29% gross=-0.034 net=-0.173±0.037
+          holdB n=14690 win= 30% gross=-0.004 net=-0.119±0.026
+
+-- Модель бойынша (сүзгісіз)
+  ict    disc n=176   win= 22% gross=-0.374 net=-0.477±0.182
+         holdA n=170   win= 38% gross=+0.148 net=+0.062±0.230
+         holdB n=292   win= 35% gross=+0.027 net=-0.043±0.165
+  ifvg   disc n=738   win= 28% gross=+0.073 net=-0.130±0.131
+         holdA n=793   win= 26% gross=-0.043 net=-0.235±0.119
+         holdB n=1646  win= 27% gross=-0.013 net=-0.174±0.083
+  ob     disc n=253   win= 21% gross=+0.007 net=-0.205±0.248
+         holdA n=253   win= 25% gross=-0.019 net=-0.210±0.225
+         holdB n=501   win= 22% gross=-0.039 net=-0.193±0.167
+  turtle disc n=778   win= 32% gross=+0.027 net=-0.125±0.110
+         holdA n=715   win= 28% gross=-0.102 net=-0.238±0.111
+         holdB n=1525  win= 31% gross=-0.005 net=-0.128±0.078
+  bpr    disc n=547   win= 30% gross=+0.064 net=-0.136±0.146
+         holdA n=594   win= 24% gross=-0.132 net=-0.307±0.131
+         holdB n=1101  win= 28% gross=+0.032 net=-0.115±0.102
+  sb     disc n=127   win= 28% gross=-0.222 net=-0.321±0.222
+         holdA n=131   win= 33% gross=+0.003 net=-0.090±0.257
+         holdB n=260   win= 36% gross=+0.015 net=-0.056±0.167
+  snr    disc n=2513  win= 30% gross=+0.002 net=-0.144±0.062
+         holdA n=2490  win= 29% gross=-0.008 net=-0.147±0.064
+         holdB n=5259  win= 30% gross=+0.007 net=-0.108±0.043
+  choch  disc n=679   win= 28% gross=-0.064 net=-0.200±0.121
+         holdA n=676   win= 25% gross=-0.124 net=-0.252±0.119
+         holdB n=1306  win= 27% gross=-0.060 net=-0.164±0.087
+  bos    disc n=614   win= 31% gross=-0.030 net=-0.151±0.117
+         holdA n=605   win= 32% gross=-0.002 net=-0.110±0.121
+         holdB n=1182  win= 34% gross=+0.060 net=-0.023±0.087
+  fz     disc n=162   win= 28% gross=-0.116 net=-0.231±0.226
+         holdA n=179   win= 31% gross=-0.011 net=-0.133±0.222
+         holdB n=333   win= 28% gross=-0.072 net=-0.166±0.165
+  disp   disc n=384   win= 28% gross=-0.114 net=-0.214±0.148
+         holdA n=332   win= 36% gross=+0.099 net=+0.004±0.167
+         holdB n=653   win= 35% gross=+0.046 net=-0.034±0.114
+  engulf disc n=281   win= 30% gross=-0.148 net=-0.227±0.160
+         holdA n=314   win= 32% gross=-0.031 net=-0.110±0.159
+         holdB n=632   win= 31% gross=-0.138 net=-0.201±0.102
+
+-- Әр расталудың жеке үлесі (бар / жоқ), барлық модель, discovery | holdA | holdB
+  HTF      -0.22/-0.16 (n=1402)     -0.18/-0.17 (n=2001)     -0.15/-0.11 (n=3898)
+  Bias     -0.20/-0.14 (n=2955)     -0.17/-0.17 (n=3122)     -0.11/-0.13 (n=5941)
+  MTF      -0.12/-0.17 (n=423)      -0.13/-0.18 (n=476)      -0.07/-0.12 (n=992)
+  P/D      -0.17/-0.17 (n=4456)     -0.17/-0.18 (n=4374)     -0.14/-0.08 (n=9048)
+  Fibo     -0.17/-0.17 (n=986)      -0.16/-0.17 (n=1016)     -0.17/-0.11 (n=2005)
+  Liq      -0.08/-0.23 (n=3030)     -0.17/-0.17 (n=3028)     -0.10/-0.13 (n=6270)
+  KZ       -0.18/-0.16 (n=2695)     -0.17/-0.18 (n=2800)     -0.15/-0.10 (n=5485)
+  Vol      -0.17/-0.16 (n=4833)     -0.13/-0.25 (n=4717)     -0.10/-0.14 (n=9162)
+  SNR      -0.17/-0.16 (n=4392)     -0.15/-0.21 (n=4410)     -0.13/-0.11 (n=8717)
+  SMT      -0.30/-0.14 (n=1337)     -0.24/-0.16 (n=1204)     -0.08/-0.13 (n=3447)
+  AMD      -0.30/-0.15 (n=757)      -0.10/-0.18 (n=788)      -0.12/-0.12 (n=1589)
+  CHoCH    -0.20/-0.09 (n=5335)     -0.17/-0.18 (n=5389)     -0.11/-0.14 (n=10365)
+  BOS      -0.16/-0.17 (n=3265)     -0.21/-0.14 (n=3404)     -0.12/-0.12 (n=6772)
+  Кластер  -0.18/-0.14 (n=5316)     -0.16/-0.20 (n=5318)     -0.11/-0.14 (n=10567)
+  Disp     -0.18/-0.16 (n=1702)     -0.13/-0.19 (n=1675)     -0.07/-0.13 (n=2894)
+  Engulf   -0.22/-0.15 (n=1652)     -0.13/-0.18 (n=1648)     -0.16/-0.11 (n=3119)
+  Imb      -0.25/-0.16 (n=794)      -0.25/-0.16 (n=936)      -0.13/-0.12 (n=1605)
+  TPO      -0.16/-0.17 (n=1703)     -0.13/-0.18 (n=1592)     -0.06/-0.14 (n=3226)
+  VP       -0.14/-0.18 (n=1705)     -0.15/-0.18 (n=1605)     -0.07/-0.13 (n=3284)
+
+Тексерілген комбинация (disc n≥80): 5371; discovery-де net>0: 331
+  олардың holdA-да (n≥50) net>0: 78/331, орташа net -0.098R
+  олардың holdB-да (n≥50) net>0: 91/331, орташа net -0.058R
+ snr    4h   [Bias+Vol+CHoCH]
+    disc  n=94    win= 44% gross=+0.456 net=+0.380±0.355
+    holdA n=92    win= 23% gross=-0.295 net=-0.368±0.271
+    holdB n=169   win= 41% gross=+0.276 net=+0.214±0.244
+ бәрі   4h   [KZ+Кластер+Engulf]
+    disc  n=83    win= 42% gross=+0.392 net=+0.332±0.371
+    holdA n=81    win= 37% gross=+0.234 net=+0.159±0.378
+    holdB n=176   win= 29% gross=-0.090 net=-0.148±0.214
+ snr    4h   [CHoCH+BOS]
+    disc  n=97    win= 42% gross=+0.410 net=+0.332±0.344
+    holdA n=112   win= 29% gross=+0.026 net=-0.048±0.320
+    holdB n=248   win= 31% gross=+0.069 net=+0.005±0.209
+ бәрі   4h   [KZ+Engulf]
+    disc  n=100   win= 40% gross=+0.376 net=+0.315±0.349
+    holdA n=100   win= 39% gross=+0.318 net=+0.245±0.348
+    holdB n=212   win= 31% gross=-0.016 net=-0.072±0.202
+ snr    4h   [KZ+CHoCH]
+    disc  n=82    win= 39% gross=+0.351 net=+0.272±0.395
+    holdA n=82    win= 26% gross=-0.132 net=-0.201±0.337
+    holdB n=165   win= 30% gross=-0.020 net=-0.080±0.242
+ snr    4h   [Liq+BOS]
+    disc  n=118   win= 40% gross=+0.346 net=+0.267±0.315
+    holdA n=112   win= 30% gross=-0.072 net=-0.147±0.273
+    holdB n=280   win= 33% gross=+0.081 net=+0.017±0.192
+ snr    4h   [Bias+Vol]
+    disc  n=122   win= 40% gross=+0.312 net=+0.237±0.299
+    holdA n=136   win= 27% gross=-0.170 net=-0.242±0.234
+    holdB n=244   win= 39% gross=+0.225 net=+0.161±0.203
+ snr    4h   [Liq+Vol+CHoCH]
+    disc  n=123   win= 38% gross=+0.298 net=+0.221±0.312
+    holdA n=110   win= 26% gross=-0.147 net=-0.219±0.275
+    holdB n=261   win= 37% gross=+0.175 net=+0.115±0.195
+ snr    бәрі [Fibo+Кластер+VP]
+    disc  n=86    win= 44% gross=+0.378 net=+0.221±0.342
+    holdA n=75    win= 24% gross=-0.187 net=-0.326±0.355
+    holdB n=153   win= 33% gross=+0.069 net=-0.035±0.248
+ бәрі   1h   [MTF+Liq+Кластер]
+    disc  n=101   win= 43% gross=+0.362 net=+0.202±0.328
+    holdA n=110   win= 36% gross=+0.224 net=+0.071±0.320
+    holdB n=233   win= 30% gross=+0.027 net=-0.101±0.210
+ ifvg   бәрі [Liq+Engulf]
+    disc  n=84    win= 33% gross=+0.397 net=+0.200±0.443
+    holdA n=71    win= 24% gross=-0.007 net=-0.182±0.433
+    holdB n=148   win= 28% gross=+0.029 net=-0.111±0.275
+ snr    4h   [Fibo]
+    disc  n=85    win= 38% gross=+0.270 net=+0.190±0.366
+    holdA n=79    win= 25% gross=-0.197 net=-0.269±0.321
+    holdB n=143   win= 38% gross=+0.259 net=+0.197±0.278
+
+-- Discovery ТОП-ында да, holdA мен holdB-да да net>0 (n≥50) комбинациялар
+ ifvg   4h   [Bias]
+    disc  n=82    win= 34% gross=+0.231 net=+0.129±0.388
+    holdA n=91    win= 33% gross=+0.289 net=+0.193±0.395
+    holdB n=176   win= 32% gross=+0.156 net=+0.075±0.260
+ бәрі   4h   [Bias+SNR+Engulf]
+    disc  n=80    win= 35% gross=+0.183 net=+0.120±0.364
+    holdA n=75    win= 35% gross=+0.168 net=+0.096±0.379
+    holdB n=128   win= 39% gross=+0.227 net=+0.169±0.276
+ bos    бәрі [Vol+SNR+CHoCH]
+    disc  n=110   win= 40% gross=+0.181 net=+0.095±0.286
+    holdA n=102   win= 37% gross=+0.165 net=+0.082±0.309
+    holdB n=187   win= 42% gross=+0.263 net=+0.191±0.223
+ disp   бәрі [Liq+Кластер]
+    disc  n=129   win= 38% gross=+0.168 net=+0.087±0.268
+    holdA n=110   win= 35% gross=+0.089 net=+0.009±0.284
+    holdB n=223   win= 36% gross=+0.076 net=+0.013±0.196
+ disp   бәрі [Liq+Кластер+Disp]
+    disc  n=129   win= 38% gross=+0.168 net=+0.087±0.268
+    holdA n=110   win= 35% gross=+0.089 net=+0.009±0.284
+    holdB n=223   win= 36% gross=+0.076 net=+0.013±0.196
+ бәрі   4h   [P/D+Fibo]
+    disc  n=118   win= 36% gross=+0.153 net=+0.081±0.299
+    holdA n=151   win= 30% gross=+0.096 net=+0.027±0.286
+    holdB n=261   win= 32% gross=+0.077 net=+0.020±0.201
+ бәрі   4h   [Bias+CHoCH+Engulf]
+    disc  n=116   win= 33% gross=+0.142 net=+0.078±0.307
+    holdA n=114   win= 35% gross=+0.138 net=+0.070±0.304
+    holdB n=198   win= 38% gross=+0.233 net=+0.178±0.226
+ bpr    4h   [Vol]
+    disc  n=83    win= 31% gross=+0.165 net=+0.069±0.389
+    holdA n=113   win= 33% gross=+0.211 net=+0.126±0.341
+    holdB n=140   win= 38% gross=+0.408 net=+0.331±0.315
+ bos    бәрі [Vol+SNR+Кластер]
+    disc  n=115   win= 37% gross=+0.148 net=+0.057±0.281
+    holdA n=104   win= 38% gross=+0.145 net=+0.061±0.298
+    holdB n=196   win= 42% gross=+0.270 net=+0.196±0.218
+ бәрі   4h   [Bias+Liq+Engulf]
+    disc  n=89    win= 33% gross=+0.116 net=+0.054±0.346
+    holdA n=95    win= 35% gross=+0.119 net=+0.054±0.328
+    holdB n=168   win= 38% gross=+0.175 net=+0.117±0.239
+
+################ TP: RR 2, стоп +0 ATR, комиссия 6 bps/жақ, ТФ 1h,4h ################
+Бөліну: 2024-11-29. Discovery=BTCUSDT+ETHUSDT (1-жарты), HOLD-A=BTCUSDT+ETHUSDT (2-жарты), HOLD-B=SOLUSDT+BNBUSDT (бүкіл кезең)
+Барлығы:  disc n=9121  win= 33% gross=-0.016 net=-0.221±0.029
+          holdA n=9123  win= 34% gross=+0.001 net=-0.193±0.029
+          holdB n=18527 win= 34% gross=+0.013 net=-0.148±0.020
+
+-- Модель бойынша (сүзгісіз)
+  ict    disc n=220   win= 29% gross=-0.153 net=-0.270±0.179
+         holdA n=205   win= 37% gross=+0.058 net=-0.043±0.193
+         holdB n=367   win= 38% gross=+0.124 net=+0.044±0.147
+  ifvg   disc n=558   win= 34% gross=+0.031 net=-0.309±0.122
+         holdA n=600   win= 30% gross=-0.118 net=-0.444±0.111
+         holdB n=1214  win= 31% gross=-0.064 net=-0.339±0.079
+  ob     disc n=98    win= 24% gross=-0.265 net=-0.568±0.256
+         holdA n=97    win= 25% gross=-0.258 net=-0.546±0.262
+         holdB n=143   win= 30% gross=-0.098 net=-0.324±0.231
+  turtle disc n=914   win= 35% gross=+0.030 net=-0.177±0.092
+         holdA n=812   win= 34% gross=+0.013 net=-0.174±0.098
+         holdB n=1743  win= 34% gross=+0.028 net=-0.148±0.067
+  bpr    disc n=440   win= 37% gross=+0.113 net=-0.205±0.138
+         holdA n=449   win= 28% gross=-0.158 net=-0.411±0.126
+         holdB n=835   win= 33% gross=-0.015 net=-0.229±0.096
+  sb     disc n=164   win= 32% gross=-0.099 net=-0.203±0.203
+         holdA n=160   win= 31% gross=-0.073 net=-0.173±0.211
+         holdB n=331   win= 38% gross=+0.116 net=+0.040±0.152
+  snr    disc n=4227  win= 33% gross=-0.016 net=-0.239±0.043
+         holdA n=4336  win= 34% gross=+0.022 net=-0.191±0.043
+         holdB n=8981  win= 34% gross=+0.029 net=-0.146±0.030
+  choch  disc n=664   win= 35% gross=+0.031 net=-0.149±0.109
+         holdA n=627   win= 34% gross=+0.002 net=-0.169±0.111
+         holdB n=1234  win= 34% gross=+0.004 net=-0.130±0.079
+  bos    disc n=819   win= 33% gross=-0.041 net=-0.174±0.094
+         holdA n=811   win= 35% gross=+0.039 net=-0.082±0.097
+         holdB n=1643  win= 32% gross=-0.063 net=-0.156±0.066
+  fz     disc n=165   win= 32% gross=-0.042 net=-0.188±0.215
+         holdA n=184   win= 35% gross=+0.050 net=-0.111±0.208
+         holdB n=347   win= 32% gross=-0.051 net=-0.172±0.147
+  disp   disc n=534   win= 31% gross=-0.100 net=-0.208±0.116
+         holdA n=488   win= 35% gross=+0.043 net=-0.058±0.125
+         holdB n=988   win= 37% gross=+0.089 net=+0.003±0.089
+  engulf disc n=318   win= 33% gross=-0.075 net=-0.165±0.148
+         holdA n=354   win= 35% gross=+0.019 net=-0.072±0.145
+         holdB n=701   win= 33% gross=-0.034 net=-0.109±0.102
+
+-- Әр расталудың жеке үлесі (бар / жоқ), барлық модель, discovery | holdA | holdB
+  HTF      -0.25/-0.21 (n=2036)     -0.16/-0.21 (n=2741)     -0.15/-0.15 (n=5316)
+  Bias     -0.25/-0.19 (n=4079)     -0.19/-0.19 (n=4268)     -0.15/-0.15 (n=8333)
+  MTF      -0.29/-0.22 (n=632)      -0.21/-0.19 (n=674)      -0.13/-0.15 (n=1456)
+  P/D      -0.22/-0.23 (n=4841)     -0.17/-0.21 (n=4742)     -0.16/-0.13 (n=9733)
+  Fibo     -0.26/-0.21 (n=1200)     -0.18/-0.20 (n=1228)     -0.12/-0.15 (n=2521)
+  Liq      -0.13/-0.28 (n=3553)     -0.18/-0.20 (n=3453)     -0.12/-0.17 (n=7202)
+  KZ       -0.25/-0.20 (n=3412)     -0.21/-0.18 (n=3586)     -0.17/-0.14 (n=6826)
+  Vol      -0.20/-0.26 (n=5932)     -0.17/-0.24 (n=5836)     -0.13/-0.18 (n=11314)
+  SNR      -0.23/-0.21 (n=5470)     -0.18/-0.21 (n=5464)     -0.15/-0.14 (n=10934)
+  SMT      -0.30/-0.20 (n=1668)     -0.19/-0.19 (n=1564)     -0.13/-0.15 (n=4337)
+  AMD      -0.38/-0.20 (n=966)      -0.12/-0.20 (n=977)      -0.10/-0.15 (n=1929)
+  CHoCH    -0.22/-0.21 (n=6491)     -0.20/-0.17 (n=6646)     -0.14/-0.17 (n=12705)
+  BOS      -0.25/-0.19 (n=4437)     -0.21/-0.17 (n=4585)     -0.15/-0.14 (n=9169)
+  Кластер  -0.22/-0.22 (n=6209)     -0.18/-0.22 (n=6078)     -0.14/-0.17 (n=12252)
+  Disp     -0.15/-0.24 (n=2016)     -0.14/-0.21 (n=2005)     -0.07/-0.17 (n=3535)
+  Engulf   -0.21/-0.22 (n=1868)     -0.13/-0.21 (n=1920)     -0.13/-0.15 (n=3696)
+  Imb      -0.24/-0.22 (n=1083)     -0.20/-0.19 (n=1191)     -0.15/-0.15 (n=2064)
+  TPO      -0.21/-0.22 (n=2030)     -0.13/-0.21 (n=1919)     -0.11/-0.16 (n=3825)
+  VP       -0.22/-0.22 (n=2047)     -0.12/-0.21 (n=1916)     -0.11/-0.16 (n=3932)
+
+Тексерілген комбинация (disc n≥80): 5920; discovery-де net>0: 243
+  олардың holdA-да (n≥50) net>0: 48/243, орташа net -0.099R
+  олардың holdB-да (n≥50) net>0: 54/243, орташа net -0.088R
+ бәрі   бәрі [KZ+Imb+TPO]
+    disc  n=81    win= 53% gross=+0.552 net=+0.256±0.331
+    holdA n=105   win= 34% gross=+0.029 net=-0.181±0.272
+    holdB n=193   win= 33% gross=-0.024 net=-0.184±0.203
+ snr    4h   [CHoCH+Disp]
+    disc  n=83    win= 43% gross=+0.288 net=+0.205±0.321
+    holdA n=99    win= 37% gross=+0.103 net=+0.004±0.284
+    holdB n=155   win= 43% gross=+0.254 net=+0.176±0.230
+ snr    4h   [P/D+Кластер+VP]
+    disc  n=85    win= 45% gross=+0.341 net=+0.200±0.317
+    holdA n=70    win= 37% gross=+0.099 net=-0.003±0.339
+    holdB n=145   win= 32% gross=-0.028 net=-0.123±0.230
+ snr    4h   [P/D+Кластер+TPO]
+    disc  n=81    win= 44% gross=+0.333 net=+0.192±0.325
+    holdA n=71    win= 35% gross=+0.041 net=-0.064±0.332
+    holdB n=145   win= 33% gross=-0.007 net=-0.103±0.231
+ бәрі   4h   [BOS+Кластер+Disp]
+    disc  n=115   win= 43% gross=+0.260 net=+0.183±0.267
+    holdA n=177   win= 27% gross=-0.177 net=-0.260±0.198
+    holdB n=255   win= 34% gross=+0.016 net=-0.043±0.172
+ snr    4h   [Liq+Disp]
+    disc  n=84    win= 43% gross=+0.256 net=+0.173±0.316
+    holdA n=102   win= 35% gross=+0.030 net=-0.066±0.273
+    holdB n=168   win= 40% gross=+0.157 net=+0.082±0.218
+ бәрі   4h   [Liq+SNR+Disp]
+    disc  n=139   win= 42% gross=+0.249 net=+0.160±0.244
+    holdA n=187   win= 30% gross=-0.098 net=-0.188±0.197
+    holdB n=290   win= 40% gross=+0.171 net=+0.107±0.167
+ snr    4h   [P/D+CHoCH+TPO]
+    disc  n=80    win= 44% gross=+0.302 net=+0.149±0.327
+    holdA n=65    win= 32% gross=-0.031 net=-0.149±0.345
+    holdB n=136   win= 37% gross=+0.081 net=-0.010±0.243
+ snr    1h   [Liq+SMT+Кластер]
+    disc  n=94    win= 47% gross=+0.367 net=+0.147±0.300
+    holdA n=98    win= 34% gross=-0.000 net=-0.222±0.277
+    holdB n=292   win= 39% gross=+0.162 net=-0.015±0.168
+ бәрі   4h   [Vol+SNR+Disp]
+    disc  n=181   win= 41% gross=+0.225 net=+0.141±0.213
+    holdA n=229   win= 32% gross=-0.041 net=-0.127±0.181
+    holdB n=327   win= 39% gross=+0.163 net=+0.097±0.157
+ disp   1h   [Liq+Кластер]
+    disc  n=83    win= 43% gross=+0.252 net=+0.140±0.313
+    holdA n=62    win= 44% gross=+0.297 net=+0.183±0.369
+    holdB n=137   win= 37% gross=+0.085 net=+0.001±0.238
+ disp   1h   [Liq+Кластер+Disp]
+    disc  n=83    win= 43% gross=+0.252 net=+0.140±0.313
+    holdA n=62    win= 44% gross=+0.297 net=+0.183±0.369
+    holdB n=137   win= 37% gross=+0.085 net=+0.001±0.238
+
+-- Discovery ТОП-ында да, holdA мен holdB-да да net>0 (n≥50) комбинациялар
+ snr    4h   [CHoCH+Disp]
+    disc  n=83    win= 43% gross=+0.288 net=+0.205±0.321
+    holdA n=99    win= 37% gross=+0.103 net=+0.004±0.284
+    holdB n=155   win= 43% gross=+0.254 net=+0.176±0.230
+ disp   1h   [Liq+Кластер]
+    disc  n=83    win= 43% gross=+0.252 net=+0.140±0.313
+    holdA n=62    win= 44% gross=+0.297 net=+0.183±0.369
+    holdB n=137   win= 37% gross=+0.085 net=+0.001±0.238
+ disp   1h   [Liq+Кластер+Disp]
+    disc  n=83    win= 43% gross=+0.252 net=+0.140±0.313
+    holdA n=62    win= 44% gross=+0.297 net=+0.183±0.369
+    holdB n=137   win= 37% gross=+0.085 net=+0.001±0.238
+ snr    4h   [Vol+Disp]
+    disc  n=104   win= 40% gross=+0.198 net=+0.117±0.283
+    holdA n=126   win= 38% gross=+0.119 net=+0.029±0.252
+    holdB n=191   win= 42% gross=+0.222 net=+0.146±0.207
+ snr    4h   [Disp]
+    disc  n=110   win= 39% gross=+0.150 net=+0.070±0.272
+    holdA n=135   win= 38% gross=+0.112 net=+0.020±0.243
+    holdB n=206   win= 41% gross=+0.191 net=+0.116±0.199
+ disp   1h   [Liq]
+    disc  n=95    win= 40% gross=+0.157 net=+0.045±0.289
+    holdA n=74    win= 43% gross=+0.290 net=+0.179±0.338
+    holdB n=164   win= 38% gross=+0.119 net=+0.035±0.218
+ disp   1h   [Liq+Disp]
+    disc  n=95    win= 40% gross=+0.157 net=+0.045±0.289
+    holdA n=74    win= 43% gross=+0.290 net=+0.179±0.338
+    holdB n=164   win= 38% gross=+0.119 net=+0.035±0.218
+ disp   1h   [Liq+CHoCH]
+    disc  n=91    win= 40% gross=+0.158 net=+0.044±0.297
+    holdA n=71    win= 42% gross=+0.260 net=+0.151±0.345
+    holdB n=160   win= 38% gross=+0.100 net=+0.017±0.221
+ disp   1h   [Liq+CHoCH+Disp]
+    disc  n=91    win= 40% gross=+0.158 net=+0.044±0.297
+    holdA n=71    win= 42% gross=+0.260 net=+0.151±0.345
+    holdB n=160   win= 38% gross=+0.100 net=+0.017±0.221
+ choch  бәрі [Vol+Кластер+Disp]
+    disc  n=91    win= 38% gross=+0.145 net=+0.032±0.303
+    holdA n=73    win= 40% gross=+0.150 net=+0.043±0.332
+    holdB n=137   win= 42% gross=+0.222 net=+0.129±0.245
+
+################ ТӨМЕН КОМИССИЯ (maker ~2 bps/жақ) ################
+
+################ TP: RR 2, стоп +0.3 ATR, комиссия 2 bps/жақ, ТФ 1h,4h ################
+Бөліну: 2024-11-21. Discovery=BTCUSDT+ETHUSDT (1-жарты), HOLD-A=BTCUSDT+ETHUSDT (2-жарты), HOLD-B=SOLUSDT+BNBUSDT (бүкіл кезең)
+Барлығы:  disc n=8144  win= 33% gross=-0.019 net=-0.066±0.030
+          holdA n=8145  win= 34% gross=+0.008 net=-0.036±0.030
+          holdB n=16518 win= 34% gross=+0.004 net=-0.033±0.021
+
+-- Модель бойынша (сүзгісіз)
+  ict    disc n=212   win= 26% gross=-0.243 net=-0.276±0.174
+         holdA n=204   win= 38% gross=+0.080 net=+0.052±0.192
+         holdB n=357   win= 39% gross=+0.124 net=+0.102±0.147
+  ifvg   disc n=732   win= 35% gross=+0.042 net=-0.025±0.104
+         holdA n=779   win= 32% gross=-0.033 net=-0.097±0.098
+         holdB n=1627  win= 31% gross=-0.065 net=-0.120±0.067
+  ob     disc n=154   win= 40% gross=+0.188 net=+0.123±0.233
+         holdA n=170   win= 36% gross=+0.090 net=+0.030±0.217
+         holdB n=290   win= 29% gross=-0.141 net=-0.190±0.156
+  turtle disc n=823   win= 33% gross=-0.020 net=-0.069±0.095
+         holdA n=761   win= 34% gross=-0.011 net=-0.055±0.099
+         holdB n=1616  win= 35% gross=+0.031 net=-0.010±0.069
+  bpr    disc n=546   win= 35% gross=+0.039 net=-0.028±0.120
+         holdA n=569   win= 31% gross=-0.076 net=-0.133±0.114
+         holdB n=1070  win= 34% gross=+0.016 net=-0.032±0.085
+  sb     disc n=165   win= 31% gross=-0.155 net=-0.186±0.196
+         holdA n=162   win= 32% gross=-0.064 net=-0.093±0.206
+         holdB n=330   win= 37% gross=+0.056 net=+0.034±0.148
+  snr    disc n=3025  win= 34% gross=-0.002 net=-0.052±0.050
+         holdA n=3003  win= 34% gross=+0.012 net=-0.034±0.050
+         holdB n=6283  win= 35% gross=+0.027 net=-0.012±0.035
+  choch  disc n=705   win= 33% gross=-0.030 net=-0.076±0.103
+         holdA n=699   win= 34% gross=+0.016 net=-0.027±0.105
+         holdB n=1359  win= 32% gross=-0.064 net=-0.098±0.074
+  bos    disc n=767   win= 34% gross=-0.008 net=-0.043±0.097
+         holdA n=772   win= 36% gross=+0.041 net=+0.008±0.099
+         holdB n=1568  win= 35% gross=+0.002 net=-0.023±0.069
+  fz     disc n=163   win= 31% gross=-0.096 net=-0.134±0.211
+         holdA n=183   win= 36% gross=+0.032 net=-0.008±0.205
+         holdB n=345   win= 32% gross=-0.052 net=-0.083±0.146
+  disp   disc n=546   win= 32% gross=-0.084 net=-0.114±0.114
+         holdA n=503   win= 37% gross=+0.074 net=+0.046±0.123
+         holdB n=1006  win= 38% gross=+0.099 net=+0.076±0.088
+  engulf disc n=306   win= 31% gross=-0.147 net=-0.173±0.145
+         holdA n=340   win= 35% gross=+0.000 net=-0.025±0.146
+         holdB n=667   win= 31% gross=-0.134 net=-0.154±0.099
+
+-- Әр расталудың жеке үлесі (бар / жоқ), барлық модель, discovery | holdA | holdB
+  HTF      -0.08/-0.06 (n=1771)     -0.05/-0.03 (n=2392)     -0.04/-0.03 (n=4740)
+  Bias     -0.10/-0.04 (n=3612)     -0.05/-0.03 (n=3751)     -0.03/-0.04 (n=7372)
+  MTF      -0.08/-0.07 (n=545)      -0.08/-0.03 (n=588)      -0.09/-0.03 (n=1309)
+  P/D      -0.08/-0.05 (n=4354)     -0.04/-0.04 (n=4333)     -0.05/-0.02 (n=8855)
+  Fibo     -0.10/-0.06 (n=1027)     -0.02/-0.04 (n=1087)     -0.06/-0.03 (n=2104)
+  Liq      -0.04/-0.09 (n=3264)     -0.03/-0.04 (n=3232)     -0.01/-0.05 (n=6654)
+  KZ       -0.09/-0.05 (n=3001)     -0.04/-0.03 (n=3170)     -0.06/-0.02 (n=6117)
+  Vol      -0.07/-0.06 (n=5523)     -0.02/-0.07 (n=5382)     -0.03/-0.05 (n=10520)
+  SNR      -0.07/-0.07 (n=4753)     -0.03/-0.05 (n=4715)     -0.02/-0.05 (n=9487)
+  SMT      -0.14/-0.05 (n=1475)     -0.08/-0.03 (n=1360)     -0.00/-0.04 (n=3844)
+  AMD      -0.20/-0.05 (n=818)      +0.02/-0.04 (n=879)      -0.01/-0.04 (n=1671)
+  CHoCH    -0.09/-0.01 (n=5963)     -0.03/-0.04 (n=6066)     -0.03/-0.05 (n=11637)
+  BOS      -0.08/-0.06 (n=3985)     -0.06/-0.01 (n=4099)     -0.04/-0.03 (n=8244)
+  Кластер  -0.07/-0.05 (n=5753)     -0.03/-0.06 (n=5673)     -0.04/-0.03 (n=11437)
+  Disp     -0.09/-0.06 (n=2055)     +0.01/-0.05 (n=2017)     +0.02/-0.05 (n=3536)
+  Engulf   -0.11/-0.06 (n=1851)     -0.01/-0.04 (n=1855)     -0.06/-0.03 (n=3551)
+  Imb      -0.08/-0.06 (n=942)      -0.01/-0.04 (n=1042)     -0.01/-0.04 (n=1808)
+  TPO      -0.05/-0.07 (n=1753)     -0.02/-0.04 (n=1662)     -0.00/-0.04 (n=3320)
+  VP       -0.06/-0.07 (n=1782)     +0.00/-0.05 (n=1672)     -0.03/-0.03 (n=3393)
+
+Тексерілген комбинация (disc n≥80): 5696; discovery-де net>0: 773
+  олардың holdA-да (n≥50) net>0: 283/773, орташа net -0.034R
+  олардың holdB-да (n≥50) net>0: 312/773, орташа net -0.026R
+ snr    4h   [Bias+CHoCH+BOS]
+    disc  n=88    win= 44% gross=+0.316 net=+0.291±0.311
+    holdA n=100   win= 30% gross=-0.100 net=-0.125±0.271
+    holdB n=192   win= 39% gross=+0.151 net=+0.130±0.205
+ snr    1h   [KZ+SMT+Кластер]
+    disc  n=83    win= 45% gross=+0.337 net=+0.283±0.323
+    holdA n=74    win= 39% gross=+0.156 net=+0.104±0.332
+    holdB n=215   win= 36% gross=+0.069 net=+0.025±0.190
+ disp   1h   [Liq+CHoCH+Кластер]
+    disc  n=80    win= 45% gross=+0.308 net=+0.275±0.322
+    holdA n=58    win= 48% gross=+0.382 net=+0.351±0.375
+    holdB n=142   win= 37% gross=+0.051 net=+0.028±0.229
+ snr    4h   [Liq+CHoCH+BOS]
+    disc  n=110   win= 44% gross=+0.295 net=+0.270±0.277
+    holdA n=104   win= 33% gross=-0.019 net=-0.044±0.272
+    holdB n=249   win= 39% gross=+0.135 net=+0.114±0.179
+ бәрі   бәрі [Fibo+Engulf+VP]
+    disc  n=90    win= 47% gross=+0.312 net=+0.268±0.302
+    holdA n=75    win= 36% gross=+0.055 net=+0.019±0.324
+    holdB n=131   win= 33% gross=-0.022 net=-0.051±0.241
+ disp   1h   [Liq+Кластер]
+    disc  n=84    win= 45% gross=+0.299 net=+0.266±0.313
+    holdA n=61    win= 49% gross=+0.413 net=+0.381±0.366
+    holdB n=146   win= 38% gross=+0.073 net=+0.049±0.226
+ disp   1h   [Liq+Кластер+Disp]
+    disc  n=84    win= 45% gross=+0.299 net=+0.266±0.313
+    holdA n=61    win= 49% gross=+0.413 net=+0.381±0.366
+    holdB n=146   win= 38% gross=+0.073 net=+0.049±0.226
+ snr    1h   [BOS+Disp+Engulf]
+    disc  n=80    win= 48% gross=+0.296 net=+0.263±0.310
+    holdA n=59    win= 25% gross=-0.356 net=-0.395±0.300
+    holdB n=134   win= 42% gross=+0.196 net=+0.162±0.243
+ snr    бәрі [KZ+SMT+Кластер]
+    disc  n=96    win= 44% gross=+0.313 net=+0.262±0.300
+    holdA n=87    win= 38% gross=+0.108 net=+0.060±0.302
+    holdB n=271   win= 36% gross=+0.070 net=+0.030±0.170
+ snr    4h   [Bias+Liq+BOS]
+    disc  n=88    win= 43% gross=+0.282 net=+0.258±0.310
+    holdA n=100   win= 31% gross=-0.070 net=-0.096±0.273
+    holdB n=213   win= 39% gross=+0.141 net=+0.120±0.194
+ бәрі   4h   [KZ+Кластер+Engulf]
+    disc  n=91    win= 43% gross=+0.262 net=+0.243±0.303
+    holdA n=83    win= 42% gross=+0.228 net=+0.205±0.316
+    holdB n=174   win= 33% gross=-0.017 net=-0.035±0.208
+ ob     бәрі [Vol+CHoCH]
+    disc  n=104   win= 43% gross=+0.298 net=+0.234±0.288
+    holdA n=111   win= 32% gross=-0.034 net=-0.092±0.262
+    holdB n=171   win= 27% gross=-0.193 net=-0.240±0.200
+
+-- Discovery ТОП-ында да, holdA мен holdB-да да net>0 (n≥50) комбинациялар
+ snr    1h   [KZ+SMT+Кластер]
+    disc  n=83    win= 45% gross=+0.337 net=+0.283±0.323
+    holdA n=74    win= 39% gross=+0.156 net=+0.104±0.332
+    holdB n=215   win= 36% gross=+0.069 net=+0.025±0.190
+ disp   1h   [Liq+CHoCH+Кластер]
+    disc  n=80    win= 45% gross=+0.308 net=+0.275±0.322
+    holdA n=58    win= 48% gross=+0.382 net=+0.351±0.375
+    holdB n=142   win= 37% gross=+0.051 net=+0.028±0.229
+ disp   1h   [Liq+Кластер]
+    disc  n=84    win= 45% gross=+0.299 net=+0.266±0.313
+    holdA n=61    win= 49% gross=+0.413 net=+0.381±0.366
+    holdB n=146   win= 38% gross=+0.073 net=+0.049±0.226
+ disp   1h   [Liq+Кластер+Disp]
+    disc  n=84    win= 45% gross=+0.299 net=+0.266±0.313
+    holdA n=61    win= 49% gross=+0.413 net=+0.381±0.366
+    holdB n=146   win= 38% gross=+0.073 net=+0.049±0.226
+ snr    бәрі [KZ+SMT+Кластер]
+    disc  n=96    win= 44% gross=+0.313 net=+0.262±0.300
+    holdA n=87    win= 38% gross=+0.108 net=+0.060±0.302
+    holdB n=271   win= 36% gross=+0.070 net=+0.030±0.170
+ бәрі   4h   [KZ+CHoCH+Engulf]
+    disc  n=88    win= 42% gross=+0.248 net=+0.228±0.309
+    holdA n=92    win= 38% gross=+0.108 net=+0.085±0.295
+    holdB n=134   win= 40% gross=+0.175 net=+0.156±0.248
+ disp   бәрі [Liq+CHoCH+Кластер]
+    disc  n=132   win= 42% gross=+0.233 net=+0.207±0.249
+    holdA n=119   win= 39% gross=+0.149 net=+0.126±0.256
+    holdB n=231   win= 39% gross=+0.132 net=+0.112±0.182
+ disp   бәрі [Liq+Vol+Кластер]
+    disc  n=131   win= 43% gross=+0.231 net=+0.206±0.249
+    holdA n=113   win= 41% gross=+0.183 net=+0.161±0.263
+    holdB n=242   win= 39% gross=+0.118 net=+0.099±0.177
+ disp   бәрі [Liq+Кластер]
+    disc  n=148   win= 43% gross=+0.232 net=+0.206±0.235
+    holdA n=126   win= 40% gross=+0.156 net=+0.133±0.249
+    holdB n=254   win= 39% gross=+0.123 net=+0.104±0.173
+ disp   бәрі [Liq+Кластер+Disp]
+    disc  n=148   win= 43% gross=+0.232 net=+0.206±0.235
+    holdA n=126   win= 40% gross=+0.156 net=+0.133±0.249
+    holdB n=254   win= 39% gross=+0.123 net=+0.104±0.173
+
+################ TP: авто RR, стоп +0.3 ATR, комиссия 2 bps/жақ, ТФ 1h,4h ################
+Бөліну: 2024-11-27. Discovery=BTCUSDT+ETHUSDT (1-жарты), HOLD-A=BTCUSDT+ETHUSDT (2-жарты), HOLD-B=SOLUSDT+BNBUSDT (бүкіл кезең)
+Барлығы:  disc n=7252  win= 29% gross=-0.020 net=-0.069±0.037
+          holdA n=7252  win= 29% gross=-0.034 net=-0.081±0.037
+          holdB n=14690 win= 30% gross=-0.004 net=-0.042±0.026
+
+-- Модель бойынша (сүзгісіз)
+  ict    disc n=176   win= 22% gross=-0.374 net=-0.408±0.182
+         holdA n=170   win= 38% gross=+0.148 net=+0.119±0.230
+         holdB n=292   win= 35% gross=+0.027 net=+0.003±0.165
+  ifvg   disc n=738   win= 28% gross=+0.073 net=+0.005±0.130
+         holdA n=793   win= 26% gross=-0.043 net=-0.107±0.119
+         holdB n=1646  win= 27% gross=-0.013 net=-0.067±0.083
+  ob     disc n=253   win= 21% gross=+0.007 net=-0.063±0.247
+         holdA n=253   win= 25% gross=-0.019 net=-0.083±0.224
+         holdB n=501   win= 22% gross=-0.039 net=-0.090±0.167
+  turtle disc n=778   win= 32% gross=+0.027 net=-0.024±0.109
+         holdA n=715   win= 28% gross=-0.102 net=-0.147±0.111
+         holdB n=1525  win= 31% gross=-0.005 net=-0.046±0.078
+  bpr    disc n=547   win= 30% gross=+0.064 net=-0.003±0.145
+         holdA n=594   win= 24% gross=-0.132 net=-0.190±0.130
+         holdB n=1101  win= 28% gross=+0.032 net=-0.017±0.102
+  sb     disc n=127   win= 28% gross=-0.222 net=-0.255±0.222
+         holdA n=131   win= 33% gross=+0.003 net=-0.028±0.258
+         holdB n=260   win= 36% gross=+0.015 net=-0.009±0.167
+  snr    disc n=2513  win= 30% gross=+0.002 net=-0.047±0.062
+         holdA n=2490  win= 29% gross=-0.008 net=-0.054±0.064
+         holdB n=5259  win= 30% gross=+0.007 net=-0.032±0.043
+  choch  disc n=679   win= 28% gross=-0.064 net=-0.109±0.121
+         holdA n=676   win= 25% gross=-0.124 net=-0.167±0.119
+         holdB n=1306  win= 27% gross=-0.060 net=-0.095±0.087
+  bos    disc n=614   win= 31% gross=-0.030 net=-0.071±0.117
+         holdA n=605   win= 32% gross=-0.002 net=-0.038±0.121
+         holdB n=1182  win= 34% gross=+0.060 net=+0.033±0.087
+  fz     disc n=162   win= 28% gross=-0.116 net=-0.154±0.226
+         holdA n=179   win= 31% gross=-0.011 net=-0.052±0.221
+         holdB n=333   win= 28% gross=-0.072 net=-0.104±0.165
+  disp   disc n=384   win= 28% gross=-0.114 net=-0.148±0.148
+         holdA n=332   win= 36% gross=+0.099 net=+0.068±0.167
+         holdB n=653   win= 35% gross=+0.046 net=+0.019±0.114
+  engulf disc n=281   win= 30% gross=-0.148 net=-0.174±0.160
+         holdA n=314   win= 32% gross=-0.031 net=-0.058±0.159
+         holdB n=632   win= 31% gross=-0.138 net=-0.159±0.102
+
+-- Әр расталудың жеке үлесі (бар / жоқ), барлық модель, discovery | holdA | holdB
+  HTF      -0.12/-0.06 (n=1402)     -0.09/-0.08 (n=2001)     -0.06/-0.03 (n=3898)
+  Bias     -0.10/-0.05 (n=2955)     -0.08/-0.08 (n=3122)     -0.03/-0.05 (n=5941)
+  MTF      -0.01/-0.07 (n=423)      -0.04/-0.08 (n=476)      +0.01/-0.05 (n=992)
+  P/D      -0.07/-0.06 (n=4456)     -0.08/-0.08 (n=4374)     -0.07/+0.00 (n=9048)
+  Fibo     -0.07/-0.07 (n=986)      -0.07/-0.08 (n=1016)     -0.09/-0.03 (n=2005)
+  Liq      +0.01/-0.13 (n=3030)     -0.09/-0.07 (n=3028)     -0.03/-0.05 (n=6270)
+  KZ       -0.08/-0.06 (n=2695)     -0.07/-0.08 (n=2800)     -0.08/-0.02 (n=5485)
+  Vol      -0.08/-0.04 (n=4833)     -0.05/-0.14 (n=4717)     -0.03/-0.06 (n=9162)
+  SNR      -0.07/-0.07 (n=4392)     -0.05/-0.12 (n=4410)     -0.05/-0.04 (n=8717)
+  SMT      -0.20/-0.04 (n=1337)     -0.14/-0.07 (n=1204)     +0.00/-0.06 (n=3447)
+  AMD      -0.20/-0.05 (n=757)      +0.00/-0.09 (n=788)      -0.04/-0.04 (n=1589)
+  CHoCH    -0.10/+0.01 (n=5335)     -0.08/-0.09 (n=5389)     -0.03/-0.07 (n=10365)
+  BOS      -0.06/-0.07 (n=3265)     -0.12/-0.04 (n=3404)     -0.04/-0.04 (n=6772)
+  Кластер  -0.08/-0.05 (n=5316)     -0.07/-0.11 (n=5318)     -0.03/-0.06 (n=10567)
+  Disp     -0.10/-0.06 (n=1702)     -0.04/-0.09 (n=1675)     -0.00/-0.05 (n=2894)
+  Engulf   -0.13/-0.05 (n=1652)     -0.05/-0.09 (n=1648)     -0.09/-0.03 (n=3119)
+  Imb      -0.14/-0.06 (n=794)      -0.15/-0.07 (n=936)      -0.05/-0.04 (n=1605)
+  TPO      -0.06/-0.07 (n=1703)     -0.04/-0.09 (n=1592)     +0.02/-0.06 (n=3226)
+  VP       -0.03/-0.08 (n=1705)     -0.06/-0.09 (n=1605)     +0.00/-0.05 (n=3284)
+
+Тексерілген комбинация (disc n≥80): 5371; discovery-де net>0: 1149
+  олардың holdA-да (n≥50) net>0: 345/1149, орташа net -0.065R
+  олардың holdB-да (n≥50) net>0: 459/1149, орташа net -0.021R
+ snr    4h   [Bias+Vol+CHoCH]
+    disc  n=94    win= 44% gross=+0.456 net=+0.431±0.355
+    holdA n=92    win= 23% gross=-0.295 net=-0.319±0.271
+    holdB n=169   win= 41% gross=+0.276 net=+0.255±0.244
+ snr    4h   [CHoCH+BOS]
+    disc  n=97    win= 42% gross=+0.410 net=+0.384±0.344
+    holdA n=112   win= 29% gross=+0.026 net=+0.001±0.320
+    holdB n=248   win= 31% gross=+0.069 net=+0.048±0.209
+ бәрі   4h   [KZ+Кластер+Engulf]
+    disc  n=83    win= 42% gross=+0.392 net=+0.372±0.371
+    holdA n=81    win= 37% gross=+0.234 net=+0.209±0.377
+    holdB n=176   win= 29% gross=-0.090 net=-0.110±0.214
+ бәрі   4h   [KZ+Engulf]
+    disc  n=100   win= 40% gross=+0.376 net=+0.355±0.348
+    holdA n=100   win= 39% gross=+0.318 net=+0.294±0.348
+    holdB n=212   win= 31% gross=-0.016 net=-0.034±0.201
+ ifvg   бәрі [Liq+Engulf]
+    disc  n=84    win= 33% gross=+0.397 net=+0.332±0.442
+    holdA n=71    win= 24% gross=-0.007 net=-0.066±0.431
+    holdB n=148   win= 28% gross=+0.029 net=-0.018±0.275
+ snr    бәрі [Fibo+Кластер+VP]
+    disc  n=86    win= 44% gross=+0.378 net=+0.325±0.342
+    holdA n=75    win= 24% gross=-0.187 net=-0.233±0.355
+    holdB n=153   win= 33% gross=+0.069 net=+0.034±0.247
+ snr    4h   [KZ+CHoCH]
+    disc  n=82    win= 39% gross=+0.351 net=+0.325±0.394
+    holdA n=82    win= 26% gross=-0.132 net=-0.155±0.337
+    holdB n=165   win= 30% gross=-0.020 net=-0.040±0.242
+ snr    4h   [Liq+BOS]
+    disc  n=118   win= 40% gross=+0.346 net=+0.319±0.314
+    holdA n=112   win= 30% gross=-0.072 net=-0.097±0.273
+    holdB n=280   win= 33% gross=+0.081 net=+0.059±0.192
+ бәрі   1h   [MTF+Liq+Кластер]
+    disc  n=101   win= 43% gross=+0.362 net=+0.309±0.328
+    holdA n=110   win= 36% gross=+0.224 net=+0.173±0.320
+    holdB n=233   win= 30% gross=+0.027 net=-0.016±0.210
+ snr    4h   [Bias+Vol]
+    disc  n=122   win= 40% gross=+0.312 net=+0.287±0.299
+    holdA n=136   win= 27% gross=-0.170 net=-0.194±0.234
+    holdB n=244   win= 39% gross=+0.225 net=+0.203±0.203
+ snr    4h   [Liq+Vol+CHoCH]
+    disc  n=123   win= 38% gross=+0.298 net=+0.272±0.313
+    holdA n=110   win= 26% gross=-0.147 net=-0.171±0.275
+    holdB n=261   win= 37% gross=+0.175 net=+0.155±0.195
+ бәрі   1h   [MTF+P/D+SNR]
+    disc  n=131   win= 36% gross=+0.314 net=+0.261±0.320
+    holdA n=96    win= 29% gross=+0.188 net=+0.142±0.390
+    holdB n=219   win= 25% gross=-0.155 net=-0.200±0.206
+
+-- Discovery ТОП-ында да, holdA мен holdB-да да net>0 (n≥50) комбинациялар
+ snr    4h   [CHoCH+BOS]
+    disc  n=97    win= 42% gross=+0.410 net=+0.384±0.344
+    holdA n=112   win= 29% gross=+0.026 net=+0.001±0.320
+    holdB n=248   win= 31% gross=+0.069 net=+0.048±0.209
+ бәрі   4h   [Vol+CHoCH+BOS]
+    disc  n=256   win= 38% gross=+0.259 net=+0.235±0.209
+    holdA n=348   win= 30% gross=+0.050 net=+0.026±0.174
+    holdB n=616   win= 31% gross=+0.030 net=+0.011±0.130
+ бәрі   бәрі [Fibo+Engulf+VP]
+    disc  n=89    win= 39% gross=+0.262 net=+0.215±0.361
+    holdA n=72    win= 33% gross=+0.173 net=+0.135±0.401
+    holdB n=124   win= 33% gross=+0.044 net=+0.014±0.272
+ snr    бәрі [KZ+SMT+Кластер]
+    disc  n=89    win= 39% gross=+0.258 net=+0.207±0.345
+    holdA n=68    win= 34% gross=+0.122 net=+0.074±0.397
+    holdB n=215   win= 35% gross=+0.148 net=+0.107±0.213
+ ifvg   4h   [Bias]
+    disc  n=82    win= 34% gross=+0.231 net=+0.197±0.387
+    holdA n=91    win= 33% gross=+0.289 net=+0.257±0.395
+    holdB n=176   win= 32% gross=+0.156 net=+0.129±0.261
+ ifvg   бәрі [Bias+Liq+CHoCH]
+    disc  n=81    win= 33% gross=+0.234 net=+0.180±0.402
+    holdA n=102   win= 28% gross=+0.070 net=+0.020±0.343
+    holdB n=179   win= 28% gross=+0.040 net=+0.002±0.254
+ choch  бәрі [Liq+CHoCH+TPO]
+    disc  n=94    win= 35% gross=+0.207 net=+0.174±0.355
+    holdA n=76    win= 32% gross=+0.063 net=+0.032±0.370
+    holdB n=180   win= 31% gross=+0.049 net=+0.022±0.243
+ choch  бәрі [Liq+TPO]
+    disc  n=94    win= 35% gross=+0.207 net=+0.174±0.355
+    holdA n=76    win= 32% gross=+0.063 net=+0.032±0.370
+    holdB n=180   win= 31% gross=+0.049 net=+0.022±0.243
+ бәрі   бәрі [Fibo+Engulf+TPO]
+    disc  n=83    win= 37% gross=+0.212 net=+0.164±0.375
+    holdA n=72    win= 32% gross=+0.190 net=+0.154±0.416
+    holdB n=133   win= 33% gross=+0.044 net=+0.014±0.262
+ disp   1h   [Liq+Кластер]
+    disc  n=84    win= 38% gross=+0.195 net=+0.163±0.343
+    holdA n=58    win= 43% gross=+0.346 net=+0.311±0.423
+    holdB n=136   win= 35% gross=+0.026 net=+0.002±0.241
+
+################ ҰЗАҚ ҰСТАУ: 4h және 1d, үлкен RR, кең стоп ################
+
+################ TP: RR 3, стоп +0.5 ATR, комиссия 6 bps/жақ, ТФ 4h,1d ################
+Бөліну: 2024-08-16. Discovery=BTCUSDT+ETHUSDT (1-жарты), HOLD-A=BTCUSDT+ETHUSDT (2-жарты), HOLD-B=SOLUSDT+BNBUSDT (бүкіл кезең)
+Барлығы:  disc n=1861  win= 28% gross=+0.045 net=-0.002±0.078
+          holdA n=1864  win= 29% gross=+0.112 net=+0.058±0.079
+          holdB n=3551  win= 29% gross=+0.067 net=+0.025±0.056
+
+-- Модель бойынша (сүзгісіз)
+  ict    disc n=46    win= 22% gross=-0.190 net=-0.223±0.445
+         holdA n=50    win= 30% gross=+0.145 net=+0.110±0.488
+         holdB n=95    win= 33% gross=+0.013 net=-0.015±0.310
+  ifvg   disc n=242   win= 26% gross=+0.008 net=-0.052±0.218
+         holdA n=257   win= 29% gross=+0.145 net=+0.074±0.221
+         holdB n=456   win= 29% gross=+0.125 net=+0.070±0.164
+  ob     disc n=95    win= 33% gross=+0.305 net=+0.248±0.379
+         holdA n=103   win= 29% gross=+0.148 net=+0.079±0.349
+         holdB n=198   win= 27% gross=+0.070 net=+0.015±0.246
+  turtle disc n=173   win= 25% gross=-0.091 net=-0.139±0.243
+         holdA n=177   win= 28% gross=+0.081 net=+0.030±0.257
+         holdB n=348   win= 30% gross=+0.122 net=+0.081±0.184
+  bpr    disc n=185   win= 23% gross=-0.088 net=-0.146±0.240
+         holdA n=185   win= 36% gross=+0.388 net=+0.324±0.273
+         holdB n=301   win= 33% gross=+0.246 net=+0.195±0.206
+  sb     disc n<2
+         holdA n<2
+         holdB n<2
+  snr    disc n=513   win= 30% gross=+0.148 net=+0.097±0.153
+         holdA n=486   win= 30% gross=+0.125 net=+0.068±0.157
+         holdB n=966   win= 27% gross=+0.005 net=-0.037±0.106
+  choch  disc n=170   win= 26% gross=-0.076 net=-0.116±0.242
+         holdA n=172   win= 23% gross=-0.138 net=-0.188±0.239
+         holdB n=336   win= 24% gross=-0.166 net=-0.205±0.168
+  bos    disc n=173   win= 31% gross=+0.045 net=+0.012±0.243
+         holdA n=171   win= 30% gross=+0.078 net=+0.039±0.252
+         holdB n=342   win= 31% gross=+0.063 net=+0.033±0.176
+  fz     disc n=47    win= 32% gross=+0.184 net=+0.143±0.514
+         holdA n=45    win= 42% gross=+0.567 net=+0.514±0.560
+         holdB n=115   win= 31% gross=+0.156 net=+0.120±0.322
+  disp   disc n=146   win= 29% gross=+0.085 net=+0.053±0.281
+         holdA n=134   win= 25% gross=-0.129 net=-0.165±0.262
+         holdB n=239   win= 35% gross=+0.241 net=+0.211±0.223
+  engulf disc n=71    win= 31% gross=+0.034 net=+0.009±0.375
+         holdA n=84    win= 29% gross=+0.052 net=+0.020±0.361
+         holdB n=155   win= 30% gross=+0.019 net=-0.007±0.258
+
+-- Әр расталудың жеке үлесі (бар / жоқ), барлық модель, discovery | holdA | holdB
+  HTF      +0.13/-0.04 (n=397)      -0.05/+0.10 (n=511)      +0.01/+0.03 (n=922)
+  Bias     -0.00/-0.00 (n=547)      -0.01/+0.11 (n=801)      +0.10/-0.02 (n=1303)
+  MTF      -0.05/+0.00 (n=73)       -0.22/+0.07 (n=80)       +0.09/+0.02 (n=232)
+  P/D      -0.02/+0.02 (n=1011)     +0.04/+0.08 (n=1016)     -0.04/+0.11 (n=1996)
+  Fibo     -0.22/+0.02 (n=184)      +0.07/+0.06 (n=249)      -0.04/+0.03 (n=438)
+  Liq      -0.09/+0.09 (n=905)      +0.02/+0.11 (n=1140)     +0.01/+0.04 (n=2045)
+  KZ       -0.01/+0.00 (n=379)      +0.01/+0.08 (n=541)      -0.00/+0.03 (n=864)
+  Vol      +0.04/-0.08 (n=1181)     +0.06/+0.04 (n=1262)     +0.05/-0.02 (n=2219)
+  SNR      +0.02/-0.02 (n=949)      +0.08/+0.03 (n=1005)     +0.02/+0.03 (n=1923)
+  SMT      -0.21/+0.04 (n=307)      +0.21/+0.03 (n=308)      +0.07/+0.01 (n=820)
+  AMD      –                        –                        –
+  CHoCH    -0.00/+0.00 (n=1351)     +0.08/-0.01 (n=1324)     +0.03/+0.02 (n=2557)
+  BOS      +0.03/-0.03 (n=868)      -0.00/+0.13 (n=973)      +0.01/+0.04 (n=1798)
+  Кластер  -0.03/+0.06 (n=1309)     +0.08/-0.00 (n=1349)     -0.00/+0.10 (n=2512)
+  Disp     +0.01/-0.01 (n=546)      +0.06/+0.06 (n=589)      +0.11/-0.00 (n=911)
+  Engulf   -0.01/+0.00 (n=411)      +0.04/+0.06 (n=451)      +0.05/+0.02 (n=773)
+  Imb      +0.03/-0.01 (n=206)      -0.06/+0.07 (n=179)      -0.03/+0.03 (n=390)
+  TPO      +0.03/-0.01 (n=337)      +0.15/+0.03 (n=427)      -0.05/+0.05 (n=779)
+  VP       +0.03/-0.01 (n=354)      +0.15/+0.03 (n=454)      -0.06/+0.05 (n=801)
+
+Тексерілген комбинация (disc n≥40): 2325; discovery-де net>0: 963
+  олардың holdA-да (n≥50) net>0: 457/821, орташа net 0.029R
+  олардың holdB-да (n≥50) net>0: 485/944, орташа net 0.010R
+ бәрі   1d   [P/D+Vol+BOS]
+    disc  n=60    win= 47% gross=+0.749 net=+0.731±0.486
+    holdA n=31    win= 26% gross=+0.032 net=+0.013±0.628
+    holdB n=64    win= 28% gross=-0.038 net=-0.054±0.398
+ бәрі   1d   [P/D+CHoCH+BOS]
+    disc  n=84    win= 44% gross=+0.726 net=+0.706±0.419
+    holdA n=40    win= 30% gross=+0.200 net=+0.178±0.576
+    holdB n=94    win= 34% gross=+0.297 net=+0.281±0.371
+ бәрі   бәрі [KZ+SNR+Engulf]
+    disc  n=48    win= 46% gross=+0.734 net=+0.682±0.552
+    holdA n=63    win= 35% gross=+0.336 net=+0.271±0.462
+    holdB n=102   win= 30% gross=+0.069 net=+0.021±0.327
+ бәрі   4h   [KZ+SNR+Engulf]
+    disc  n=48    win= 46% gross=+0.734 net=+0.682±0.552
+    holdA n=63    win= 35% gross=+0.336 net=+0.271±0.462
+    holdB n=102   win= 30% gross=+0.069 net=+0.021±0.327
+ бәрі   1d   [HTF+Vol+Disp]
+    disc  n=44    win= 45% gross=+0.673 net=+0.657±0.570
+    holdA n=14    win= 21% gross=-0.143 net=-0.160±0.889
+    holdB n=60    win= 28% gross=+0.114 net=+0.101±0.451
+ бәрі   1d   [Vol+BOS+Disp]
+    disc  n=90    win= 44% gross=+0.659 net=+0.642±0.398
+    holdA n=29    win= 24% gross=-0.034 net=-0.051±0.634
+    holdB n=107   win= 30% gross=+0.136 net=+0.122±0.334
+ бәрі   1d   [P/D+BOS]
+    disc  n=103   win= 43% gross=+0.624 net=+0.604±0.370
+    holdA n=51    win= 25% gross=+0.020 net=-0.003±0.484
+    holdB n=119   win= 31% gross=+0.145 net=+0.128±0.316
+ бәрі   1d   [P/D+BOS+Кластер]
+    disc  n=81    win= 43% gross=+0.611 net=+0.590±0.416
+    holdA n=39    win= 31% gross=+0.231 net=+0.207±0.588
+    holdB n=89    win= 30% gross=+0.141 net=+0.124±0.367
+ bos    бәрі [Vol+CHoCH]
+    disc  n=62    win= 48% gross=+0.619 net=+0.588±0.437
+    holdA n=79    win= 30% gross=+0.146 net=+0.112±0.381
+    holdB n=143   win= 31% gross=+0.004 net=-0.022±0.259
+ bos    бәрі [Vol+CHoCH+BOS]
+    disc  n=62    win= 48% gross=+0.619 net=+0.588±0.437
+    holdA n=79    win= 30% gross=+0.146 net=+0.112±0.381
+    holdB n=143   win= 31% gross=+0.004 net=-0.022±0.259
+ бәрі   1d   [P/D+SNR+BOS]
+    disc  n=53    win= 42% gross=+0.589 net=+0.568±0.522
+    holdA n=34    win= 24% gross=-0.059 net=-0.079±0.580
+    holdB n=56    win= 29% gross=+0.042 net=+0.025±0.449
+ бәрі   1d   [HTF+Vol+BOS]
+    disc  n=66    win= 44% gross=+0.566 net=+0.549±0.452
+    holdA n=24    win= 17% gross=-0.333 net=-0.350±0.608
+    holdB n=88    win= 28% gross=+0.111 net=+0.097±0.371
+
+-- Discovery ТОП-ында да, holdA мен holdB-да да net>0 (n≥50) комбинациялар
+ бәрі   бәрі [KZ+SNR+Engulf]
+    disc  n=48    win= 46% gross=+0.734 net=+0.682±0.552
+    holdA n=63    win= 35% gross=+0.336 net=+0.271±0.462
+    holdB n=102   win= 30% gross=+0.069 net=+0.021±0.327
+ бәрі   4h   [KZ+SNR+Engulf]
+    disc  n=48    win= 46% gross=+0.734 net=+0.682±0.552
+    holdA n=63    win= 35% gross=+0.336 net=+0.271±0.462
+    holdB n=102   win= 30% gross=+0.069 net=+0.021±0.327
+ бәрі   бәрі [P/D+KZ+Engulf]
+    disc  n=42    win= 40% gross=+0.582 net=+0.535±0.589
+    holdA n=63    win= 37% gross=+0.379 net=+0.316±0.460
+    holdB n=106   win= 32% gross=+0.146 net=+0.101±0.333
+ бәрі   4h   [P/D+KZ+Engulf]
+    disc  n=42    win= 40% gross=+0.582 net=+0.535±0.589
+    holdA n=63    win= 37% gross=+0.379 net=+0.316±0.460
+    holdB n=106   win= 32% gross=+0.146 net=+0.101±0.333
+ snr    бәрі [Bias+CHoCH+BOS]
+    disc  n=45    win= 40% gross=+0.472 net=+0.412±0.549
+    holdA n=63    win= 32% gross=+0.270 net=+0.211±0.463
+    holdB n=110   win= 31% gross=+0.183 net=+0.135±0.333
+ snr    4h   [Bias+CHoCH+BOS]
+    disc  n=45    win= 40% gross=+0.472 net=+0.412±0.549
+    holdA n=63    win= 32% gross=+0.270 net=+0.211±0.463
+    holdB n=110   win= 31% gross=+0.183 net=+0.135±0.333
+ bos    бәрі [SNR+BOS+Кластер]
+    disc  n=42    win= 40% gross=+0.449 net=+0.412±0.563
+    holdA n=60    win= 40% gross=+0.447 net=+0.410±0.466
+    holdB n=105   win= 32% gross=+0.153 net=+0.114±0.328
+ bos    бәрі [SNR+Кластер]
+    disc  n=42    win= 40% gross=+0.449 net=+0.412±0.563
+    holdA n=60    win= 40% gross=+0.447 net=+0.410±0.466
+    holdB n=105   win= 32% gross=+0.153 net=+0.114±0.328
+ bos    бәрі [Vol]
+    disc  n=83    win= 42% gross=+0.428 net=+0.396±0.374
+    holdA n=96    win= 30% gross=+0.094 net=+0.061±0.336
+    holdB n=177   win= 32% gross=+0.045 net=+0.019±0.238
+ bos    бәрі [Vol+BOS]
+    disc  n=83    win= 42% gross=+0.428 net=+0.396±0.374
+    holdA n=96    win= 30% gross=+0.094 net=+0.061±0.336
+    holdB n=177   win= 32% gross=+0.045 net=+0.019±0.238
+
+################ TP: RR 4, стоп +0.5 ATR, комиссия 6 bps/жақ, ТФ 4h,1d ################
+Бөліну: 2024-08-27. Discovery=BTCUSDT+ETHUSDT (1-жарты), HOLD-A=BTCUSDT+ETHUSDT (2-жарты), HOLD-B=SOLUSDT+BNBUSDT (бүкіл кезең)
+Барлығы:  disc n=1786  win= 25% gross=+0.094 net=+0.047±0.091
+          holdA n=1786  win= 25% gross=+0.108 net=+0.054±0.092
+          holdB n=3366  win= 26% gross=+0.102 net=+0.061±0.066
+
+-- Модель бойынша (сүзгісіз)
+  ict    disc n=45    win= 22% gross=-0.050 net=-0.082±0.533
+         holdA n=49    win= 29% gross=+0.279 net=+0.244±0.582
+         holdB n=94    win= 31% gross=+0.045 net=+0.016±0.350
+  ifvg   disc n=227   win= 22% gross=+0.029 net=-0.032±0.258
+         holdA n=239   win= 24% gross=+0.182 net=+0.112±0.267
+         holdB n=443   win= 25% gross=+0.185 net=+0.130±0.196
+  ob     disc n=119   win= 26% gross=+0.233 net=+0.176±0.381
+         holdA n=122   win= 20% gross=-0.021 net=-0.088±0.348
+         holdB n=237   win= 22% gross=+0.072 net=+0.017±0.260
+  turtle disc n=164   win= 21% gross=-0.129 net=-0.178±0.275
+         holdA n=167   win= 22% gross=+0.014 net=-0.038±0.295
+         holdB n=328   win= 25% gross=+0.092 net=+0.050±0.213
+  bpr    disc n=185   win= 21% gross=+0.018 net=-0.041±0.289
+         holdA n=181   win= 29% gross=+0.326 net=+0.261±0.315
+         holdB n=299   win= 27% gross=+0.254 net=+0.203±0.238
+  sb     disc n<2
+         holdA n<2
+         holdB n<2
+  snr    disc n=448   win= 28% gross=+0.206 net=+0.154±0.190
+         holdA n=442   win= 24% gross=+0.098 net=+0.041±0.186
+         holdB n=834   win= 24% gross=+0.038 net=-0.004±0.131
+  choch  disc n=170   win= 22% gross=-0.095 net=-0.136±0.273
+         holdA n=164   win= 21% gross=-0.070 net=-0.118±0.282
+         holdB n=326   win= 22% gross=-0.116 net=-0.155±0.194
+  bos    disc n=165   win= 30% gross=+0.140 net=+0.107±0.289
+         holdA n=166   win= 27% gross=+0.099 net=+0.059±0.292
+         holdB n=320   win= 30% gross=+0.148 net=+0.117±0.210
+  fz     disc n=47    win= 32% gross=+0.381 net=+0.340±0.623
+         holdA n=45    win= 38% gross=+0.611 net=+0.559±0.647
+         holdB n=113   win= 26% gross=+0.061 net=+0.025±0.354
+  disp   disc n=146   win= 27% gross=+0.154 net=+0.122±0.329
+         holdA n=130   win= 25% gross=-0.047 net=-0.084±0.307
+         holdB n=221   win= 34% gross=+0.371 net=+0.342±0.271
+  engulf disc n=70    win= 31% gross=+0.202 net=+0.177±0.449
+         holdA n=81    win= 27% gross=+0.096 net=+0.065±0.405
+         holdB n=151   win= 28% gross=+0.034 net=+0.008±0.283
+
+-- Әр расталудың жеке үлесі (бар / жоқ), барлық модель, discovery | holdA | holdB
+  HTF      +0.25/-0.01 (n=380)      -0.10/+0.11 (n=490)      +0.04/+0.07 (n=880)
+  Bias     -0.01/+0.07 (n=537)      -0.04/+0.12 (n=757)      +0.09/+0.04 (n=1230)
+  MTF      +0.18/+0.04 (n=68)       -0.31/+0.07 (n=72)       +0.12/+0.06 (n=200)
+  P/D      +0.02/+0.08 (n=977)      +0.03/+0.08 (n=963)      -0.01/+0.15 (n=1872)
+  Fibo     -0.10/+0.06 (n=187)      +0.07/+0.05 (n=242)      -0.10/+0.08 (n=436)
+  Liq      -0.01/+0.10 (n=857)      -0.00/+0.15 (n=1099)     +0.03/+0.10 (n=1943)
+  KZ       +0.12/+0.03 (n=354)      -0.14/+0.14 (n=542)      -0.00/+0.08 (n=833)
+  Vol      +0.08/-0.01 (n=1138)     +0.07/+0.01 (n=1219)     +0.09/+0.01 (n=2099)
+  SNR      +0.00/+0.09 (n=901)      +0.10/+0.01 (n=935)      +0.07/+0.05 (n=1796)
+  SMT      -0.28/+0.11 (n=291)      +0.21/+0.03 (n=284)      +0.14/+0.04 (n=771)
+  AMD      –                        –                        –
+  CHoCH    +0.03/+0.10 (n=1295)     +0.04/+0.10 (n=1280)     +0.10/-0.03 (n=2444)
+  BOS      +0.13/-0.03 (n=827)      +0.00/+0.11 (n=956)      +0.01/+0.11 (n=1710)
+  Кластер  -0.00/+0.16 (n=1262)     +0.09/-0.03 (n=1300)     +0.05/+0.09 (n=2424)
+  Disp     +0.02/+0.06 (n=545)      +0.11/+0.03 (n=578)      +0.16/+0.03 (n=861)
+  Engulf   +0.02/+0.05 (n=403)      +0.08/+0.05 (n=426)      +0.09/+0.05 (n=750)
+  Imb      +0.07/+0.04 (n=189)      -0.23/+0.09 (n=174)      +0.02/+0.07 (n=355)
+  TPO      +0.11/+0.03 (n=335)      +0.22/+0.00 (n=419)      -0.02/+0.08 (n=744)
+  VP       +0.11/+0.03 (n=352)      +0.17/+0.01 (n=443)      -0.02/+0.08 (n=764)
+
+Тексерілген комбинация (disc n≥40): 2247; discovery-де net>0: 1167
+  олардың holdA-да (n≥50) net>0: 530/1004, орташа net 0.023R
+  олардың holdB-да (n≥50) net>0: 738/1146, орташа net 0.060R
+ бәрі   1d   [P/D+Vol+BOS]
+    disc  n=54    win= 46% gross=+1.133 net=+1.114±0.638
+    holdA n=28    win= 25% gross=+0.220 net=+0.200±0.799
+    holdB n=65    win= 25% gross=+0.043 net=+0.026±0.468
+ бәрі   бәрі [KZ+SNR+Engulf]
+    disc  n=47    win= 47% gross=+1.136 net=+1.085±0.683
+    holdA n=59    win= 29% gross=+0.232 net=+0.167±0.521
+    holdB n=102   win= 25% gross=-0.035 net=-0.083±0.357
+ бәрі   4h   [KZ+SNR+Engulf]
+    disc  n=47    win= 47% gross=+1.136 net=+1.085±0.683
+    holdA n=59    win= 29% gross=+0.232 net=+0.167±0.521
+    holdB n=102   win= 25% gross=-0.035 net=-0.083±0.357
+ бәрі   1d   [HTF+Vol+BOS]
+    disc  n=65    win= 46% gross=+1.020 net=+1.003±0.574
+    holdA n=25    win= 16% gross=-0.200 net=-0.217±0.732
+    holdB n=85    win= 26% gross=+0.211 net=+0.197±0.446
+ snr    1d   [BOS]
+    disc  n=49    win= 43% gross=+0.983 net=+0.966±0.673
+    holdA n=37    win= 19% gross=-0.054 net=-0.076±0.639
+    holdB n=71    win= 24% gross=+0.096 net=+0.082±0.470
+ бәрі   1d   [P/D+CHoCH+BOS]
+    disc  n=75    win= 40% gross=+0.949 net=+0.930±0.546
+    holdA n=40    win= 25% gross=+0.229 net=+0.206±0.669
+    holdB n=97    win= 30% gross=+0.362 net=+0.345±0.430
+ бәрі   1d   [HTF+Vol+Disp]
+    disc  n=44    win= 43% gross=+0.919 net=+0.903±0.696
+    holdA n=15    win= 13% gross=-0.333 net=-0.355±0.888
+    holdB n=63    win= 27% gross=+0.271 net=+0.256±0.528
+ бәрі   1d   [P/D+BOS]
+    disc  n=94    win= 40% gross=+0.888 net=+0.869±0.477
+    holdA n=50    win= 22% gross=+0.083 net=+0.060±0.572
+    holdB n=118   win= 27% gross=+0.233 net=+0.215±0.377
+ бәрі   бәрі [P/D+KZ+Engulf]
+    disc  n=42    win= 40% gross=+0.919 net=+0.868±0.721
+    holdA n=58    win= 29% gross=+0.244 net=+0.183±0.522
+    holdB n=107   win= 22% gross=-0.148 net=-0.195±0.329
+ бәрі   4h   [P/D+KZ+Engulf]
+    disc  n=42    win= 40% gross=+0.919 net=+0.868±0.721
+    holdA n=58    win= 29% gross=+0.244 net=+0.183±0.522
+    holdB n=107   win= 22% gross=-0.148 net=-0.195±0.329
+ бәрі   1d   [P/D+BOS+Кластер]
+    disc  n=75    win= 40% gross=+0.823 net=+0.803±0.529
+    holdA n=38    win= 26% gross=+0.294 net=+0.269±0.699
+    holdB n=90    win= 29% gross=+0.332 net=+0.314±0.446
+ бәрі   1d   [P/D+SNR+BOS]
+    disc  n=47    win= 38% gross=+0.818 net=+0.798±0.680
+    holdA n=34    win= 21% gross=+0.005 net=-0.016±0.675
+    holdB n=53    win= 28% gross=+0.325 net=+0.307±0.584
+
+-- Discovery ТОП-ында да, holdA мен holdB-да да net>0 (n≥50) комбинациялар
+ бәрі   1d   [P/D+BOS]
+    disc  n=94    win= 40% gross=+0.888 net=+0.869±0.477
+    holdA n=50    win= 22% gross=+0.083 net=+0.060±0.572
+    holdB n=118   win= 27% gross=+0.233 net=+0.215±0.377
+ bos    бәрі [Vol+CHoCH]
+    disc  n=60    win= 48% gross=+0.809 net=+0.777±0.520
+    holdA n=78    win= 26% gross=+0.160 net=+0.126±0.441
+    holdB n=135   win= 31% gross=+0.104 net=+0.077±0.310
+ bos    бәрі [Vol+CHoCH+BOS]
+    disc  n=60    win= 48% gross=+0.809 net=+0.777±0.520
+    holdA n=78    win= 26% gross=+0.160 net=+0.126±0.441
+    holdB n=135   win= 31% gross=+0.104 net=+0.077±0.310
+ бәрі   1d   [HTF+BOS]
+    disc  n=138   win= 38% gross=+0.724 net=+0.706±0.386
+    holdA n=53    win= 23% gross=+0.132 net=+0.111±0.568
+    holdB n=147   win= 26% gross=+0.207 net=+0.193±0.339
+ бәрі   1d   [Vol+BOS]
+    disc  n=165   win= 38% gross=+0.694 net=+0.676±0.344
+    holdA n=70    win= 24% gross=+0.180 net=+0.161±0.494
+    holdB n=204   win= 24% gross=+0.052 net=+0.036±0.267
+ bos    бәрі [Vol]
+    disc  n=80    win= 43% gross=+0.598 net=+0.566±0.444
+    holdA n=97    win= 26% gross=+0.084 net=+0.051±0.377
+    holdB n=166   win= 32% gross=+0.149 net=+0.123±0.286
+ bos    бәрі [Vol+BOS]
+    disc  n=80    win= 43% gross=+0.598 net=+0.566±0.444
+    holdA n=97    win= 26% gross=+0.084 net=+0.051±0.377
+    holdB n=166   win= 32% gross=+0.149 net=+0.123±0.286
+ бәрі   1d   [BOS]
+    disc  n=314   win= 34% gross=+0.543 net=+0.524±0.247
+    holdA n=123   win= 24% gross=+0.200 net=+0.178±0.376
+    holdB n=350   win= 26% gross=+0.198 net=+0.182±0.216
+ бәрі   1d   [P/D+Vol+CHoCH]
+    disc  n=129   win= 33% gross=+0.540 net=+0.522±0.385
+    holdA n=50    win= 30% gross=+0.373 net=+0.352±0.600
+    holdB n=126   win= 29% gross=+0.248 net=+0.233±0.358
+ бәрі   бәрі [KZ+Engulf]
+    disc  n=90    win= 36% gross=+0.549 net=+0.497±0.455
+    holdA n=117   win= 26% gross=+0.086 net=+0.024±0.355
+    holdB n=199   win= 27% gross=+0.060 net=+0.011±0.265
+
+################ TP: авто RR, стоп +0.5 ATR, комиссия 6 bps/жақ, ТФ 4h,1d ################
+Бөліну: 2024-09-04. Discovery=BTCUSDT+ETHUSDT (1-жарты), HOLD-A=BTCUSDT+ETHUSDT (2-жарты), HOLD-B=SOLUSDT+BNBUSDT (бүкіл кезең)
+Барлығы:  disc n=1774  win= 31% gross=+0.010 net=-0.038±0.073
+          holdA n=1774  win= 33% gross=+0.060 net=+0.004±0.074
+          holdB n=3475  win= 33% gross=+0.041 net=-0.003±0.052
+
+-- Модель бойынша (сүзгісіз)
+  ict    disc n=43    win= 16% gross=-0.423 net=-0.455±0.386
+         holdA n=41    win= 41% gross=+0.279 net=+0.244±0.483
+         holdB n=82    win= 34% gross=-0.098 net=-0.128±0.278
+  ifvg   disc n=224   win= 30% gross=+0.030 net=-0.033±0.217
+         holdA n=229   win= 32% gross=+0.094 net=+0.020±0.212
+         holdB n=431   win= 33% gross=+0.141 net=+0.085±0.162
+  ob     disc n=63    win= 27% gross=-0.045 net=-0.113±0.406
+         holdA n=78    win= 31% gross=+0.126 net=+0.051±0.408
+         holdB n=145   win= 27% gross=+0.012 net=-0.048±0.289
+  turtle disc n=188   win= 29% gross=-0.131 net=-0.183±0.199
+         holdA n=178   win= 30% gross=-0.060 net=-0.116±0.215
+         holdB n=360   win= 34% gross=+0.075 net=+0.031±0.163
+  bpr    disc n=167   win= 28% gross=-0.026 net=-0.084±0.244
+         holdA n=171   win= 36% gross=+0.240 net=+0.175±0.263
+         holdB n=286   win= 38% gross=+0.266 net=+0.212±0.197
+  sb     disc n<2
+         holdA n<2
+         holdB n<2
+  snr    disc n=563   win= 35% gross=+0.123 net=+0.076±0.131
+         holdA n=558   win= 33% gross=+0.067 net=+0.010±0.133
+         holdB n=1119  win= 32% gross=+0.001 net=-0.044±0.090
+  choch  disc n=178   win= 30% gross=-0.007 net=-0.047±0.241
+         holdA n=153   win= 25% gross=-0.169 net=-0.217±0.230
+         holdB n=333   win= 25% gross=-0.191 net=-0.230±0.156
+  bos    disc n=136   win= 25% gross=-0.215 net=-0.254±0.230
+         holdA n=140   win= 35% gross=+0.069 net=+0.027±0.251
+         holdB n=293   win= 38% gross=+0.134 net=+0.100±0.177
+  fz     disc n=49    win= 43% gross=+0.332 net=+0.289±0.452
+         holdA n=44    win= 45% gross=+0.404 net=+0.351±0.470
+         holdB n=109   win= 36% gross=+0.125 net=+0.088±0.291
+  disp   disc n=98    win= 31% gross=-0.015 net=-0.049±0.306
+         holdA n=94    win= 34% gross=+0.005 net=-0.037±0.302
+         holdB n=161   win= 35% gross=+0.017 net=-0.016±0.225
+  engulf disc n=65    win= 38% gross=+0.110 net=+0.084±0.368
+         holdA n=88    win= 31% gross=-0.067 net=-0.100±0.300
+         holdB n=156   win= 35% gross=-0.051 net=-0.078±0.205
+
+-- Әр расталудың жеке үлесі (бар / жоқ), барлық модель, discovery | holdA | holdB
+  HTF      -0.04/-0.04 (n=261)      -0.13/+0.05 (n=419)      -0.04/+0.01 (n=753)
+  Bias     -0.04/-0.04 (n=484)      +0.01/+0.00 (n=728)      +0.05/-0.03 (n=1188)
+  MTF      -0.22/-0.03 (n=50)       -0.12/+0.01 (n=78)       +0.01/-0.00 (n=196)
+  P/D      -0.07/+0.02 (n=1153)     +0.01/-0.01 (n=1132)     -0.03/+0.05 (n=2263)
+  Fibo     -0.21/-0.02 (n=192)      +0.05/-0.00 (n=240)      +0.01/-0.00 (n=442)
+  Liq      -0.07/-0.01 (n=839)      -0.09/+0.14 (n=1056)     -0.02/+0.01 (n=1929)
+  KZ       +0.04/-0.06 (n=357)      -0.08/+0.04 (n=511)      -0.09/+0.03 (n=922)
+  Vol      +0.00/-0.11 (n=1096)     +0.02/-0.03 (n=1183)     +0.02/-0.03 (n=2142)
+  SNR      -0.05/-0.02 (n=1001)     +0.05/-0.06 (n=1022)     -0.01/+0.01 (n=2011)
+  SMT      -0.30/+0.02 (n=326)      +0.10/-0.02 (n=315)      +0.04/-0.02 (n=853)
+  AMD      –                        –                        –
+  CHoCH    -0.02/-0.08 (n=1291)     +0.01/-0.00 (n=1268)     -0.00/-0.01 (n=2460)
+  BOS      -0.04/-0.04 (n=695)      -0.03/+0.04 (n=823)      -0.04/+0.03 (n=1591)
+  Кластер  -0.06/+0.03 (n=1288)     +0.02/-0.03 (n=1300)     -0.01/+0.01 (n=2467)
+  Disp     -0.11/-0.02 (n=429)      +0.02/-0.00 (n=470)      -0.02/+0.00 (n=729)
+  Engulf   -0.03/-0.04 (n=386)      +0.06/-0.01 (n=419)      -0.00/-0.00 (n=706)
+  Imb      -0.00/-0.04 (n=198)      -0.10/+0.02 (n=192)      -0.07/+0.01 (n=425)
+  TPO      -0.07/-0.03 (n=356)      +0.09/-0.02 (n=430)      -0.01/-0.00 (n=796)
+  VP       -0.03/-0.04 (n=368)      +0.06/-0.01 (n=441)      -0.03/+0.01 (n=809)
+
+Тексерілген комбинация (disc n≥40): 2175; discovery-де net>0: 775
+  олардың holdA-да (n≥50) net>0: 336/632, орташа net 0.016R
+  олардың holdB-да (n≥50) net>0: 300/757, орташа net -0.029R
+ бәрі   бәрі [KZ+SNR+Engulf]
+    disc  n=51    win= 55% gross=+0.718 net=+0.669±0.452
+    holdA n=56    win= 45% gross=+0.578 net=+0.520±0.515
+    holdB n=111   win= 31% gross=-0.158 net=-0.205±0.239
+ бәрі   4h   [KZ+SNR+Engulf]
+    disc  n=51    win= 55% gross=+0.718 net=+0.669±0.452
+    holdA n=56    win= 45% gross=+0.578 net=+0.520±0.515
+    holdB n=111   win= 31% gross=-0.158 net=-0.205±0.239
+ бәрі   1d   [Vol+Кластер+Engulf]
+    disc  n=55    win= 49% gross=+0.639 net=+0.624±0.466
+    holdA n=27    win= 56% gross=+0.807 net=+0.787±0.663
+    holdB n=53    win= 25% gross=-0.124 net=-0.137±0.454
+ snr    4h   [Vol+CHoCH+BOS]
+    disc  n=41    win= 54% gross=+0.684 net=+0.623±0.502
+    holdA n=88    win= 35% gross=+0.171 net=+0.109±0.354
+    holdB n=149   win= 30% gross=-0.032 net=-0.083±0.245
+ snr    бәрі [Liq+CHoCH+BOS]
+    disc  n=46    win= 52% gross=+0.641 net=+0.577±0.480
+    holdA n=68    win= 38% gross=+0.203 net=+0.136±0.391
+    holdB n=129   win= 29% gross=-0.115 net=-0.165±0.249
+ snr    4h   [Liq+CHoCH+BOS]
+    disc  n=46    win= 52% gross=+0.641 net=+0.577±0.480
+    holdA n=68    win= 38% gross=+0.203 net=+0.136±0.391
+    holdB n=129   win= 29% gross=-0.115 net=-0.165±0.249
+ бәрі   1d   [Vol+CHoCH+Engulf]
+    disc  n=44    win= 48% gross=+0.580 net=+0.565±0.522
+    holdA n=24    win= 58% gross=+1.033 net=+1.014±0.795
+    holdB n=60    win= 28% gross=+0.057 net=+0.044±0.459
+ snr    бәрі [Bias+Vol+CHoCH]
+    disc  n=59    win= 53% gross=+0.625 net=+0.562±0.424
+    holdA n=90    win= 32% gross=+0.004 net=-0.054±0.316
+    holdB n=149   win= 39% gross=+0.201 net=+0.146±0.248
+ snr    4h   [Bias+Vol+CHoCH]
+    disc  n=59    win= 53% gross=+0.625 net=+0.562±0.424
+    holdA n=90    win= 32% gross=+0.004 net=-0.054±0.316
+    holdB n=149   win= 39% gross=+0.201 net=+0.146±0.248
+ snr    бәрі [CHoCH+Engulf]
+    disc  n=40    win= 53% gross=+0.567 net=+0.527±0.469
+    holdA n=48    win= 35% gross=+0.312 net=+0.263±0.541
+    holdB n=97    win= 41% gross=+0.291 net=+0.256±0.322
+ бәрі   1d   [Vol+Engulf]
+    disc  n=65    win= 48% gross=+0.522 net=+0.507±0.414
+    holdA n=35    win= 51% gross=+0.745 net=+0.726±0.627
+    holdB n=76    win= 28% gross=+0.005 net=-0.008±0.393
+ snr    бәрі [Liq+Vol+CHoCH]
+    disc  n=85    win= 49% gross=+0.546 net=+0.482±0.360
+    holdA n=106   win= 33% gross=+0.026 net=-0.038±0.291
+    holdB n=215   win= 35% gross=+0.045 net=-0.008±0.196
+
+-- Discovery ТОП-ында да, holdA мен holdB-да да net>0 (n≥50) комбинациялар
+ snr    бәрі [Vol+Engulf]
+    disc  n=42    win= 50% gross=+0.501 net=+0.460±0.466
+    holdA n=58    win= 36% gross=+0.270 net=+0.226±0.473
+    holdB n=121   win= 39% gross=+0.220 net=+0.184±0.283
+ ifvg   бәрі [Bias+CHoCH+Кластер]
+    disc  n=51    win= 45% gross=+0.485 net=+0.399±0.488
+    holdA n=66    win= 38% gross=+0.320 net=+0.245±0.427
+    holdB n=121   win= 33% gross=+0.129 net=+0.064±0.308
+ ifvg   4h   [Bias+CHoCH+Кластер]
+    disc  n=51    win= 45% gross=+0.485 net=+0.399±0.488
+    holdA n=66    win= 38% gross=+0.320 net=+0.245±0.427
+    holdB n=121   win= 33% gross=+0.129 net=+0.064±0.308
+ бәрі   бәрі [KZ+CHoCH+Engulf]
+    disc  n=70    win= 46% gross=+0.445 net=+0.389±0.388
+    holdA n=81    win= 36% gross=+0.281 net=+0.218±0.410
+    holdB n=135   win= 38% gross=+0.107 net=+0.057±0.250
+ бәрі   4h   [KZ+CHoCH+Engulf]
+    disc  n=70    win= 46% gross=+0.445 net=+0.389±0.388
+    holdA n=81    win= 36% gross=+0.281 net=+0.218±0.410
+    holdB n=135   win= 38% gross=+0.107 net=+0.057±0.250
+ ifvg   бәрі [Bias+Vol+CHoCH]
+    disc  n=40    win= 45% gross=+0.428 net=+0.342±0.510
+    holdA n=58    win= 33% gross=+0.176 net=+0.104±0.448
+    holdB n=93    win= 39% gross=+0.341 net=+0.280±0.363
+ ifvg   4h   [Bias+Vol+CHoCH]
+    disc  n=40    win= 45% gross=+0.428 net=+0.342±0.510
+    holdA n=58    win= 33% gross=+0.176 net=+0.104±0.448
+    holdB n=93    win= 39% gross=+0.341 net=+0.280±0.363
+ snr    бәрі [HTF+BOS]
+    disc  n=43    win= 44% gross=+0.375 net=+0.332±0.484
+    holdA n=69    win= 42% gross=+0.240 net=+0.174±0.373
+    holdB n=132   win= 35% gross=+0.087 net=+0.039±0.263
+ snr    бәрі [Bias+CHoCH]
+    disc  n=83    win= 45% gross=+0.390 net=+0.327±0.353
+    holdA n=134   win= 35% gross=+0.100 net=+0.039±0.266
+    holdB n=209   win= 36% gross=+0.118 net=+0.062±0.205
+ snr    4h   [Bias+CHoCH]
+    disc  n=83    win= 45% gross=+0.390 net=+0.327±0.353
+    holdA n=134   win= 35% gross=+0.100 net=+0.039±0.266
+    holdB n=209   win= 36% gross=+0.118 net=+0.062±0.205
+
+################ 141–161 ЗОНАСЫ: оқиға-зерттеу (1h,4h) ################
+
+######## RR 1 (gross, комиссиясыз; break-even winrate 50%) ########
+зона (·AB)      | discovery BTC/ETH 1-жарты        | holdout BTC/ETH 2-жарты          | holdout SOL/BNB
+0.800–1.004 | n=412   win= 51% gross=+0.029±0.097 | n=413   win= 48% gross=-0.046±0.096 | n=841   win= 50% gross=+0.001±0.068
+1.000–1.204 | n=317   win= 50% gross=-0.001±0.110 | n=317   win= 47% gross=-0.054±0.110 | n=636   win= 50% gross=-0.002±0.078
+1.200–1.404 | n=236   win= 55% gross=+0.098±0.127 | n=236   win= 48% gross=-0.031±0.128 | n=489   win= 50% gross=-0.005±0.089
+1.414–1.618 | n=178   win= 48% gross=-0.034±0.147 | n=179   win= 50% gross=-0.006±0.147 | n=352   win= 44% gross=-0.123±0.104 ◀ 141–161
+1.600–1.804 | n=126   win= 48% gross=-0.048±0.175 | n=127   win= 50% gross=+0.008±0.175 | n=256   win= 45% gross=-0.102±0.122
+1.800–2.004 | n=97    win= 43% gross=-0.139±0.197 | n=98    win= 43% gross=-0.143±0.197 | n=190   win= 47% gross=-0.065±0.142
+2.000–2.204 | n=88    win= 49% gross=-0.023±0.210 | n=89    win= 49% gross=-0.011±0.209 | n=155   win= 45% gross=-0.097±0.157
+2.200–2.404 | n=70    win= 40% gross=-0.200±0.231 | n=70    win= 37% gross=-0.257±0.228 | n=119   win= 51% gross=+0.025±0.180
+2.400–2.604 | n=58    win= 43% gross=-0.138±0.257 | n=59    win= 41% gross=-0.186±0.253 | n=94    win= 46% gross=-0.085±0.203
+141–161 орташа R: disc -0.034, holdA -0.006, holdB -0.123  |  басқа аймақтардың орташасы: disc -0.053, holdA -0.090, holdB -0.041
+
+######## RR 2 (gross, комиссиясыз; break-even winrate 33%) ########
+зона (·AB)      | discovery BTC/ETH 1-жарты        | holdout BTC/ETH 2-жарты          | holdout SOL/BNB
+0.800–1.004 | n=393   win= 36% gross=+0.058±0.141 | n=393   win= 36% gross=+0.068±0.142 | n=804   win= 37% gross=+0.106±0.100
+1.000–1.204 | n=306   win= 38% gross=+0.117±0.162 | n=306   win= 35% gross=+0.026±0.159 | n=617   win= 33% gross=-0.020±0.111
+1.200–1.404 | n=227   win= 40% gross=+0.160±0.189 | n=228   win= 31% gross=-0.072±0.179 | n=480   win= 33% gross=-0.028±0.125
+1.414–1.618 | n=174   win= 31% gross=-0.077±0.205 | n=175   win= 37% gross=+0.089±0.214 | n=347   win= 32% gross=-0.051±0.146 ◀ 141–161
+1.600–1.804 | n=124   win= 27% gross=-0.196±0.232 | n=124   win= 33% gross=-0.014±0.248 | n=255   win= 28% gross=-0.181±0.163
+1.800–2.004 | n=97    win= 22% gross=-0.376±0.240 | n=98    win= 29% gross=-0.143±0.270 | n=190   win= 30% gross=-0.131±0.192
+2.000–2.204 | n=88    win= 34% gross=+0.023±0.299 | n=88    win= 31% gross=-0.086±0.289 | n=155   win= 28% gross=-0.160±0.212
+2.200–2.404 | n=70    win= 30% gross=-0.121±0.319 | n=70    win= 20% gross=-0.400±0.283 | n=119   win= 29% gross=-0.163±0.241
+2.400–2.604 | n=58    win= 31% gross=-0.069±0.360 | n=58    win= 26% gross=-0.239±0.336 | n=94    win= 30% gross=-0.132±0.274
+141–161 орташа R: disc -0.077, holdA 0.089, holdB -0.051  |  басқа аймақтардың орташасы: disc -0.050, holdA -0.107, holdB -0.089
+
+################ 141–161 ЗОНАСЫ: 4h,1d ################
+
+######## RR 1 (gross, комиссиясыз; break-even winrate 50%) ########
+зона (·AB)      | discovery BTC/ETH 1-жарты        | holdout BTC/ETH 2-жарты          | holdout SOL/BNB
+0.800–1.004 | n=107   win= 49% gross=-0.028±0.190 | n=107   win= 57% gross=+0.140±0.188 | n=211   win= 45% gross=-0.100±0.135
+1.000–1.204 | n=79    win= 39% gross=-0.215±0.217 | n=79    win= 53% gross=+0.053±0.220 | n=187   win= 45% gross=-0.102±0.143
+1.200–1.404 | n=63    win= 49% gross=-0.016±0.249 | n=64    win= 56% gross=+0.125±0.245 | n=157   win= 55% gross=+0.108±0.156
+1.414–1.618 | n=50    win= 56% gross=+0.120±0.278 | n=50    win= 60% gross=+0.200±0.274 | n=119   win= 48% gross=-0.042±0.180 ◀ 141–161
+1.600–1.804 | n=33    win= 39% gross=-0.212±0.339 | n=33    win= 52% gross=+0.030±0.346 | n=90    win= 49% gross=-0.022±0.208
+1.800–2.004 | n=25    win= 44% gross=-0.120±0.397 | n=27    win= 41% gross=-0.185±0.378 | n=67    win= 54% gross=+0.075±0.241
+2.000–2.204 | n=22    win= 50% gross=+0.000±0.428 | n=23    win= 61% gross=+0.217±0.408 | n=53    win= 43% gross=-0.132±0.269
+2.200–2.404 | n=15    win= 47% gross=-0.067±0.523 | n=15    win= 47% gross=-0.067±0.523 | n=39    win= 56% gross=+0.128±0.315
+2.400–2.604 | n=14    win= 43% gross=-0.143±0.538 | n=15    win= 47% gross=-0.067±0.523 | n=33    win= 48% gross=-0.030±0.346
+141–161 орташа R: disc 0.120, holdA 0.200, holdB -0.042  |  басқа аймақтардың орташасы: disc -0.100, holdA 0.031, holdB -0.009
+
+######## RR 2 (gross, комиссиясыз; break-even winrate 33%) ########
+зона (·AB)      | discovery BTC/ETH 1-жарты        | holdout BTC/ETH 2-жарты          | holdout SOL/BNB
+0.800–1.004 | n=102   win= 34% gross=+0.025±0.277 | n=102   win= 47% gross=+0.418±0.291 | n=207   win= 33% gross=+0.000±0.193
+1.000–1.204 | n=77    win= 27% gross=-0.189±0.298 | n=77    win= 40% gross=+0.170±0.325 | n=185   win= 31% gross=-0.086±0.199
+1.200–1.404 | n=62    win= 37% gross=+0.113±0.364 | n=63    win= 40% gross=+0.177±0.362 | n=156   win= 38% gross=+0.139±0.229
+1.414–1.618 | n=49    win= 43% gross=+0.286±0.420 | n=49    win= 51% gross=+0.531±0.424 | n=119   win= 37% gross=+0.094±0.259 ◀ 141–161
+1.600–1.804 | n=33    win= 33% gross=+0.000±0.490 | n=33    win= 36% gross=+0.067±0.491 | n=90    win= 32% gross=-0.068±0.285
+1.800–2.004 | n=25    win= 28% gross=-0.160±0.539 | n=27    win= 33% gross=-0.053±0.524 | n=67    win= 40% gross=+0.181±0.351
+2.000–2.204 | n=22    win= 41% gross=+0.227±0.631 | n=23    win= 43% gross=+0.239±0.603 | n=53    win= 30% gross=-0.129±0.366
+2.200–2.404 | n=15    win= 27% gross=-0.200±0.695 | n=15    win= 27% gross=-0.200±0.695 | n=39    win= 36% gross=-0.006±0.434
+2.400–2.604 | n=14    win= 43% gross=+0.286±0.807 | n=14    win= 43% gross=+0.286±0.807 | n=33    win= 24% gross=-0.371±0.400
+141–161 орташа R: disc 0.286, holdA 0.531, holdB 0.094  |  басқа аймақтардың орташасы: disc 0.013, holdA 0.138, holdB -0.043
+
+######## ML МЕТА-МОДЕЛЬ (тарихтан үйрену): TP 2, стоп +0.3 ATR ########
+мәміле: train 8144, test-A 8145, test-B 16518; белгі саны 41; бөліну 2024-11-21
+
+== регрессия(net R)
+  train (in-sample, сенбе): базалық net -0.162R (n=8144) | AUC(win)=0.646 | топ50%: net +0.146±0.045 win 43% (n=4072) | топ20%: net +0.352±0.072 win 50% (n=1628) | топ10%: net +0.493±0.102 win 54% (n=814)
+  TEST-A BTC/ETH 2-жарты: базалық net -0.124R (n=8145) | AUC(win)=0.497 | топ50%: net -0.115±0.043 win 34% (n=4072) | топ20%: net -0.151±0.067 win 32% (n=1629) | топ10%: net -0.073±0.096 win 35% (n=814)
+  TEST-B SOL/BNB: базалық net -0.108R (n=16518) | AUC(win)=0.498 | топ50%: net -0.095±0.030 win 34% (n=8259) | топ20%: net -0.074±0.048 win 34% (n=3303) | топ10%: net -0.099±0.067 win 33% (n=1651)
+
+== классификация(win)
+  train (in-sample, сенбе): базалық net -0.162R (n=8144) | AUC(win)=0.660 | топ50%: net +0.132±0.045 win 43% (n=4072) | топ20%: net +0.372±0.072 win 52% (n=1628) | топ10%: net +0.484±0.100 win 56% (n=814)
+  TEST-A BTC/ETH 2-жарты: базалық net -0.124R (n=8145) | AUC(win)=0.496 | топ50%: net -0.131±0.043 win 34% (n=4072) | топ20%: net -0.127±0.068 win 34% (n=1629) | топ10%: net -0.146±0.097 win 34% (n=814)
+  TEST-B SOL/BNB: базалық net -0.108R (n=16518) | AUC(win)=0.499 | топ50%: net -0.104±0.030 win 34% (n=8259) | топ20%: net -0.122±0.048 win 34% (n=3303) | топ10%: net -0.146±0.067 win 33% (n=1651)
+
+== Walk-forward (регрессия), BTC/ETH 2-жарты, 6 қадам; топ20% жиынтығы
+  таңдалған 1627 мәміле: net -0.082±0.068R, win 34%; сол кезеңнің барлығы -0.124R
+
+######## ML МЕТА-МОДЕЛЬ (тарихтан үйрену): TP auto, стоп +0.3 ATR ########
+мәміле: train 7252, test-A 7252, test-B 14690; белгі саны 41; бөліну 2024-11-27
+
+== регрессия(net R)
+  train (in-sample, сенбе): базалық net -0.168R (n=7252) | AUC(win)=0.662 | топ50%: net +0.199±0.057 win 39% (n=3626) | топ20%: net +0.567±0.098 win 48% (n=1450) | топ10%: net +0.877±0.143 win 55% (n=725)
+  TEST-A BTC/ETH 2-жарты: базалық net -0.173R (n=7252) | AUC(win)=0.506 | топ50%: net -0.158±0.051 win 29% (n=3626) | топ20%: net -0.194±0.081 win 27% (n=1450) | топ10%: net -0.156±0.117 win 28% (n=725)
+  TEST-B SOL/BNB: базалық net -0.119R (n=14690) | AUC(win)=0.508 | топ50%: net -0.094±0.037 win 30% (n=7345) | топ20%: net -0.084±0.058 win 30% (n=2938) | топ10%: net -0.099±0.082 win 30% (n=1469)
+
+== классификация(win)
+  train (in-sample, сенбе): базалық net -0.168R (n=7252) | AUC(win)=0.580 | топ50%: net +0.093±0.060 win 34% (n=3626) | топ20%: net +0.385±0.109 win 37% (n=1450) | топ10%: net +0.563±0.164 win 39% (n=725)
+  TEST-A BTC/ETH 2-жарты: базалық net -0.173R (n=7252) | AUC(win)=0.429 | топ50%: net -0.194±0.057 win 24% (n=3626) | топ20%: net -0.228±0.094 win 22% (n=1450) | топ10%: net -0.267±0.135 win 20% (n=725)
+  TEST-B SOL/BNB: базалық net -0.119R (n=14690) | AUC(win)=0.434 | топ50%: net -0.155±0.040 win 25% (n=7345) | топ20%: net -0.131±0.068 win 23% (n=2938) | топ10%: net -0.153±0.099 win 21% (n=1469)
+
+== Walk-forward (регрессия), BTC/ETH 2-жарты, 6 қадам; топ20% жиынтығы
+  таңдалған 1448 мәміле: net -0.063±0.081R, win 32%; сол кезеңнің барлығы -0.173R
