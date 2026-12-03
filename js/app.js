@@ -2,7 +2,7 @@
    График, тақырыптар, сигнал тізімі, дерек жүктеу. Сигнал логикасы engine.js ішінде. */
 (function () {
   'use strict';
-  var E = window.ICTEngine, M = window.ICTModels, CF = window.ICTConfluence, LW = window.LightweightCharts;
+  var E = window.ICTEngine, M = window.ICTModels, CF = window.ICTConfluence, LW = window.LightweightCharts, T = window.ICTTools;
   var $ = function (s) { return document.querySelector(s); };
   var FONT = '"Onest","Noto Sans","Segoe UI",system-ui,sans-serif';
 
@@ -15,7 +15,7 @@
   var FEES = { none: { name: 'Комиссиясыз', bps: 0 }, fut: { name: 'Futures 0.06%/жақ', bps: 6 }, spot: { name: 'Spot 0.11%/жақ', bps: 11 } };
   var MODELS = { conf: 'Confluence (бәрі біріккен)', ict: 'Sweep + MSS + FVG', ifvg: 'IFVG (инверсия)', ob: 'Order block', turtle: 'Turtle soup (EQH/EQL)', bpr: 'BPR (баланстық аймақ)', sb: 'Silver Bullet (NY терезелері)', snr: 'MSNR (fresh A/V деңгей)', aplus: 'A+ үміткер (4h, тәжірибелік)', choch: 'CHoCH (құрылым ауысуы)', bos: 'BOS (тренд жалғасы)', fz: 'Fib 1.41–1.61 бұрылыс' };
   var APLUS = { model: 'snr', tags: ['Bias', 'Liq'], rr: 2, slBuf: 0.3, tf: '4h' };
-  var TFS = ['15m', '1h', '4h', '1d'];
+  var TFS = ['15m', '30m', '1h', '2h', '4h', '8h', '1d', '1w'];
 
   /* ---------- күй ---------- */
   var state = { theme: 'light', custom: {}, rr: 'auto', fee: 'none', live: true, model: 'conf', minScore: 2, rail: false, acct: 1000, riskPct: 1, slBuf: 0, grid: false, sym: 'BTCUSDT', tf: '1h', label: '', demo: true, candles: [], res: null, stats: null, selectedId: null, files: [], manifest: [] };
@@ -85,7 +85,7 @@
 
   function drawOverlay(target, layer) {
     var res = state.res;
-    if (!res) return;
+    if (!res || state.replay) return;
     var ts = chart.timeScale(), vr = ts.getVisibleLogicalRange();
     if (!vr) return;
     target.useMediaCoordinateSpace(function (scope) {
@@ -341,6 +341,7 @@
   function setData(label, candles, demo) {
     state.label = label; state.demo = !!demo; state.candles = candles;
     state.timeIndex = {}; candles.forEach(function (b, i) { state.timeIndex[b.time] = i; });
+    T.onData();
     var last = candles[candles.length - 1].close;
     decimals = last >= 1000 ? 1 : last >= 1 ? 2 : 5;
     series.applyOptions({ priceFormat: { type: 'price', precision: decimals, minMove: 1 / Math.pow(10, decimals) } });
@@ -359,9 +360,9 @@
   toLatest.addEventListener('click', function () { chart.timeScale().scrollToRealTime(); chart.priceScale('right').applyOptions({ autoScale: true }); });
 
   /* ---------- тікелей режим: Binance REST + WebSocket (кілт керек емес) ---------- */
-  var TFSEC = { '15m': 900, '1h': 3600, '4h': 14400, '1d': 86400 };
+  var TFSEC = T.SEC;
   var live = { ws: null, timer: null, key: '' };
-  function liveActive() { return state.live && !state.demo && /^[A-Z0-9]+$/.test(state.sym) && state.sym !== 'demo' && !!TFSEC[state.tf]; }
+  function liveActive() { return state.live && !state.replay && !state.demo && /^[A-Z0-9]+$/.test(state.sym) && state.sym !== 'demo' && !!TFSEC[state.tf]; }
   function setDot(on, msg) {
     var d = $('#liveDot'); d.hidden = !liveActive();
     d.className = 'liveDot' + (on ? ' on' : ''); d.title = on ? 'Binance-пен тікелей байланыс' : (msg || 'Тікелей байланыс жоқ');
@@ -444,10 +445,12 @@
     symSel.innerHTML = opts.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('');
     if (opts.some(function (o) { return o[0] === state.sym; })) symSel.value = state.sym; else symSel.value = syms.length ? syms[0] : 'demo';
   }
+  // Таймфрейм дерек көзі: тікелей файл бар болса — соның өзі, әйтпесе төмен ТФ-тан resample (30m←15m, 2h←1h, 8h←4h, 1w←1d)
+  function srcTf(sym, tf) { var D = T.DERIVED[tf]; return manifestEntry(sym, tf) ? tf : (D && manifestEntry(sym, D.base) ? D.base : null); }
   function markTfs() {
     var v = symSel.value;
     document.querySelectorAll('#tfs button').forEach(function (b) {
-      var ok = v === 'demo' ? b.dataset.tf === '15m' : v[0] === 'f' ? false : !!manifestEntry(v, b.dataset.tf);
+      var ok = v === 'demo' ? b.dataset.tf === '15m' : v[0] === 'f' ? false : !!srcTf(v, b.dataset.tf);
       b.disabled = !ok; b.setAttribute('aria-pressed', String(ok && b.dataset.tf === state.tf));
     });
   }
@@ -456,11 +459,11 @@
     if (v === 'demo') { state.sym = v; markTfs(); return setData('BTCUSDT · 15m (демо)', E.makeDemoCandles({ seed: 7 }), true); }
     if (v[0] === 'f') { var f = state.files[Number(v.slice(1))]; state.sym = v; markTfs(); return setData(f.name, f.candles, false); }
     var tf = state.tf;
-    if (!manifestEntry(v, tf)) { var alt = TFS.filter(function (t) { return manifestEntry(v, t); })[0]; if (!alt) return notice('Бұл символға дерек жоқ.'); tf = alt; }
+    if (!srcTf(v, tf)) { var alt = TFS.filter(function (t) { return srcTf(v, t); })[0]; if (!alt) return notice('Бұл символға дерек жоқ.'); tf = alt; }
     state.sym = v; state.tf = tf; save(); markTfs();
-    var m = manifestEntry(v, tf);
+    var m = manifestEntry(v, srcTf(v, tf));
     var get = cache[m.file] ? Promise.resolve(cache[m.file]) : fetch('data/' + m.file, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(function (j) { return (cache[m.file] = E.parseCandles(j)); });
-    get.then(function (c) { if (symSel.value === v && state.tf === tf) setData(m.symbol + ' · ' + m.tf, c, false); })
+    get.then(function (c) { if (symSel.value === v && state.tf === tf) setData(m.symbol + ' · ' + tf, m.tf === tf ? c : T.resample(c, tf), false); })
       .catch(function () { notice('Дерек файлы ашылмады: data/' + m.file + '. Сайтты http арқылы аш (README-ді қара).'); });
   }
   symSel.addEventListener('change', function () { if (symSel.value[0] !== 'f' && symSel.value !== 'demo') state.sym = symSel.value; loadSelection(); });
@@ -509,5 +512,6 @@
       }).catch(function () {});
   }
 
-  window.__ictlab = { chart: chart, series: series, state: state, select: select, applyTheme: applyTheme, setData: setData, setTheme: function (k) { state.theme = k; state.custom = {}; applyTheme(); } };
+    window.__ictlab = { colors: colors, rgba: rgba, fp: fp, font: FONT, plot: plot, recompute: recompute, liveStart: liveStart, liveStop: liveStop, prim: prim, renderLegend: renderLegend, stamp: stamp, feeBps: function () { return FEES[state.fee].bps; }, chart: chart, series: series, state: state, select: select, applyTheme: applyTheme, setData: setData, setTheme: function (k) { state.theme = k; state.custom = {}; applyTheme(); } };
+  T.init(window.__ictlab);
 })();
