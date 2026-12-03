@@ -30,12 +30,17 @@ jobs:
           S="BTCUSDT ETHUSDT SOLUSDT BNBUSDT"
           python fetch_data.py --symbols $S --tfs 4h  --days 1500
           python fetch_data.py --symbols $S --tfs 1h  --days 1500
+          python fetch_data.py --symbols $S --tfs 1d  --days 3000
       - name: Есеп
         run: |
           mkdir -p /tmp/out
           {
             echo "Жасалды: $(date -u '+%Y-%m-%d %H:%M UTC'), commit ${GITHUB_SHA::7}"
             node tests/research_btceth.js data 6 1h,4h
+            echo; echo '################ ТӨМЕН КОМИССИЯ (maker ~2 bps/жақ) ################'
+            CFGS="2:0.3,auto:0.3" node tests/research_btceth.js data 2 1h,4h
+            echo; echo '################ ҰЗАҚ ҰСТАУ: 4h және 1d, үлкен RR, кең стоп ################'
+            CFGS="3:0.5,4:0.5,auto:0.5" MINN=40 node tests/research_btceth.js data 6 4h,1d
           } > /tmp/out/report.txt 2>&1 || true
           pip install -q numpy pandas scikit-learn
           for CFG in "2 0.3" "auto 0.3"; do

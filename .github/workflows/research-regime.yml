@@ -1,0 +1,50 @@
+name: Зерттеу (күндік режим, funding/OI, carry)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ml/regime.py", "ml/fetch_flow.py", ".github/workflows/research-regime.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-regime
+  cancel-in-progress: true
+
+jobs:
+  regime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pandas
+      - name: Күндік шамдар
+        run: python fetch_data.py --symbols BTCUSDT ETHUSDT SOLUSDT BNBUSDT --tfs 1d --days 3000
+      - name: Funding / OI
+        run: python ml/fetch_flow.py --days 1500 --out data/flow
+      - name: Есеп
+        run: |
+          mkdir -p /tmp/out
+          {
+            echo "Жасалды: $(date -u '+%Y-%m-%d %H:%M UTC'), commit ${GITHUB_SHA::7}"
+            echo; echo "######## КОМИССИЯ 6 bps/жақ ########"
+            python ml/regime.py --daily data --flow data/flow --fee-bps 6
+            echo; echo "######## КОМИССИЯ 15 bps/жақ (стресс) ########"
+            python ml/regime.py --daily data --flow data/flow --fee-bps 15
+          } > /tmp/out/report.txt 2>&1 || true
+          tail -n 5 /tmp/out/report.txt
+      - name: Есепті research-regime тармағына жариялау
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan research-regime
+          git rm -rf -q .
+          cp /tmp/out/report.txt .
+          git add report.txt
+          git commit -q -m "Режим есебі $(date -u +%F)"
+          git push --force origin research-regime
