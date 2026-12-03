@@ -26,7 +26,7 @@ jobs:
       - name: Күндік шамдар
         run: python fetch_data.py --symbols BTCUSDT ETHUSDT SOLUSDT BNBUSDT --tfs 1d --days 3000
       - name: Funding / OI
-        run: python ml/fetch_flow.py --days 1500 --out data/flow
+        run: python ml/fetch_flow.py --days 2700 --out data/flow
       - name: Есеп
         run: |
           mkdir -p /tmp/out

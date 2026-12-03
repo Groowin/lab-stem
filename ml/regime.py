@@ -126,7 +126,7 @@ def main():
         oiz = zscore(oi.reindex(k.index).ffill().pct_change(7)) if len(oi) else pd.Series(0.0, index=k.index)
         ens = ensemble(k); er = eff_ratio(c)
         r7 = c.pct_change(7)
-        start = max(k.index[0] + pd.Timedelta(days=230), (fund.index[0] + pd.Timedelta(days=180)) if len(fund) else k.index[0])
+        start = k.index[0] + pd.Timedelta(days=230)           # funding/OI жоқ кезеңде олар қабаттары өшірулі (z=0), perp шығыны 0
         S = {
             "Buy&Hold (spot)": pd.Series(1.0, index=k.index),
             "Buy&Hold (perp, funding төлейді)": pd.Series(1.0, index=k.index),
@@ -150,8 +150,9 @@ def main():
             out[name] = (r, pos)
         # carry (delta-neutral): spot long + perp short, funding алынады. Базис P&L мен маржа есепке алынбаған!
         if len(fund):
-            f = fund.reindex(k.index).fillna(0)[k.index >= start]
-            on = (fund.rolling(7).sum().reindex(k.index).shift(0) > 0).astype(float)[k.index >= start]
+            cs = max(start, fund.index[0])
+            f = fund.reindex(k.index).fillna(0)[k.index >= cs]
+            on = (fund.rolling(7).sum().reindex(k.index).shift(0) > 0).astype(float)[k.index >= cs]
             carry_all = f.copy(); carry_all.iloc[0] -= 30 / 1e4
             fl = f * on.shift(1).fillna(0) - on.diff().abs().fillna(0) * 15 / 1e4          # әр ауысуда 15 bps (spot+perp, бір жақ)
             out["Carry (spot long + perp short), әрқашан"] = (carry_all, pd.Series(1.0, index=f.index))
