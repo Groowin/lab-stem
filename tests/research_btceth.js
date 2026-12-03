@@ -6,7 +6,7 @@ const E = require('../js/engine.js'), C = require('../js/confluence.js');
 const dir = process.argv[2] || 'data', bps = Number(process.argv[3] || 6), TFS = (process.argv[4] || '1h,4h').split(',');
 const SA = (process.env.SYMS_A || 'BTCUSDT,ETHUSDT').split(','), SB = (process.env.SYMS_B || 'SOLUSDT,BNBUSDT').split(',');
 const REF = {}; REF[SA[0]] = SA[1]; REF[SA[1]] = SA[0]; SB.forEach(s => REF[s] = SA[0]);
-const TAGS = C.TAGS, MODELS = ['ict', 'ifvg', 'ob', 'turtle', 'bpr', 'sb', 'snr', 'choch', 'bos', 'fz'];
+const TAGS = C.TAGS, MODELS = ['ict', 'ifvg', 'ob', 'turtle', 'bpr', 'sb', 'snr', 'choch', 'bos', 'fz', 'disp', 'engulf'];
 const MINN = Number(process.env.MINN || 80);
 const CFGS = (process.env.CFGS || '2:0.3,auto:0.3,2:0').split(',').map(x => { const [a, b] = x.split(':'); return [a === 'auto' ? 'auto' : Number(a), Number(b)]; });
 const load = (s, tf) => { const f = path.join(dir, `${s}_${tf}.json`); return fs.existsSync(f) ? E.parseCandles(fs.readFileSync(f, 'utf8')) : null; };

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["js/confluence.js", "js/models.js", "js/engine.js", "tests/research_btceth.js", "tests/export_trades.js", "ml/meta.py", ".github/workflows/research-btceth.yml"]
+    paths: ["js/confluence.js", "js/models.js", "js/engine.js", "tests/research_btceth.js", "tests/export_trades.js", "tests/research_fz.js", "ml/meta.py", ".github/workflows/research-btceth.yml"]
 
 permissions:
   contents: write
@@ -41,6 +41,10 @@ jobs:
             CFGS="2:0.3,auto:0.3" node tests/research_btceth.js data 2 1h,4h
             echo; echo '################ ҰЗАҚ ҰСТАУ: 4h және 1d, үлкен RR, кең стоп ################'
             CFGS="3:0.5,4:0.5,auto:0.5" MINN=40 node tests/research_btceth.js data 6 4h,1d
+            echo; echo '################ 141–161 ЗОНАСЫ: оқиға-зерттеу (1h,4h) ################'
+            node tests/research_fz.js data 1h,4h
+            echo; echo '################ 141–161 ЗОНАСЫ: 4h,1d ################'
+            node tests/research_fz.js data 4h,1d
           } > /tmp/out/report.txt 2>&1 || true
           pip install -q numpy pandas scikit-learn
           for CFG in "2 0.3" "auto 0.3"; do

@@ -7,11 +7,11 @@
   else root.ICTConfluence = factory(root.ICTEngine, root.ICTModels);
 })(typeof self !== 'undefined' ? self : this, function (E, M) {
   'use strict';
-  var TAGS = ['HTF', 'Bias', 'MTF', 'P/D', 'Fibo', 'Liq', 'KZ', 'Vol', 'SNR', 'SMT', 'AMD', 'CHoCH', 'BOS', 'Кластер'];
+  var TAGS = ['HTF', 'Bias', 'MTF', 'P/D', 'Fibo', 'Liq', 'KZ', 'Vol', 'SNR', 'SMT', 'AMD', 'CHoCH', 'BOS', 'Кластер', 'Disp', 'Engulf', 'Imb', 'TPO', 'VP'];
   var TAG_HELP = {
     'HTF': 'Күндік тренд бағытымен (EMA50/EMA200)', 'Bias': 'Күн bias-ы (ертеңгі PDH/PDL жабылу логикасы) сигнал бағытымен сәйкес', 'P/D': 'Premium/Discount: long — дисконтта, short — премиумда',
     'Fibo': 'Соңғы импульстің 50–79% кері қайтуында (OTE)', 'Liq': 'Алдыңғы күн биігі/төмені (немесе тең деңгей) ликвидтігі алынды',
-    'KZ': 'Killzone уақыты (Лондон/Нью-Йорк)', 'Vol': 'Соңғы шамдарда көлем өсімі', 'SNR': 'Malaysian SnR: fresh A/V деңгейінің жанында (0.3 ATR)', 'MTF': 'Екі жоғары таймфреймнің құрылымы (HH/HL немесе LH/LL) сигнал бағытымен', 'SMT': 'BTC/ETH дивергенциясы: екі активтің біреуі ғана жаңа экстремум жасады', 'AMD': 'PO3: Азия диапазоны sweep болып, қайта ішке жабылды', 'CHoCH': 'Соңғы 30 шамда сигнал бағытындағы CHoCH', 'BOS': 'Соңғы 30 шамда сигнал бағытындағы BOS', 'Кластер': 'Басқа модельдің аймағымен беттесті'
+    'KZ': 'Killzone уақыты (Лондон/Нью-Йорк)', 'Vol': 'Соңғы шамдарда көлем өсімі', 'SNR': 'Malaysian SnR: fresh A/V деңгейінің жанында (0.3 ATR)', 'MTF': 'Екі жоғары таймфреймнің құрылымы (HH/HL немесе LH/LL) сигнал бағытымен', 'SMT': 'BTC/ETH дивергенциясы: екі активтің біреуі ғана жаңа экстремум жасады', 'AMD': 'PO3: Азия диапазоны sweep болып, қайта ішке жабылды', 'CHoCH': 'Соңғы 30 шамда сигнал бағытындағы CHoCH', 'BOS': 'Соңғы 30 шамда сигнал бағытындағы BOS', 'Кластер': 'Басқа модельдің аймағымен беттесті', 'Disp': 'Соңғы 5 шамда сигнал бағытындағы displacement (күшті импульс)', 'Engulf': 'Соңғы 3 шамда сигнал бағытындағы engulfing', 'Imb': 'Баға сол бағыттағы әлі жабылмаған FVG/Volume Imbalance аймағында', 'TPO': 'Алдыңғы күн TPO деңгейінің (POC/VAH/VAL) жанында', 'VP': 'Алдыңғы күн көлем профилінің (POC/VAH/VAL) жанында'
   };
 
   function ema(a, n) { var k = 2 / (n + 1), out = [], p = null; for (var i = 0; i < a.length; i++) { p = p === null ? a[i] : a[i] * k + p * (1 - k); out.push(p); } return out; }
@@ -64,8 +64,8 @@
       ents.push({ i: t.createdIdx, dir: t.dir === 'long' ? 1 : -1, entry: t.entry, sl: t.sl, valid: 36, model: 'ict', level: t.level, swingIdx: t.swingIdx, sweepIdx: t.sweepIdx,
         zone: t.fvg ? { i0: t.fvg.i0, lo: t.fvg.lo, hi: t.fvg.hi } : null });
     });
-    ['ifvg', 'ob', 'turtle', 'bpr', 'sb', 'snr', 'choch', 'bos', 'fz'].forEach(function (m) {
-      var fn = { ifvg: M.entriesIfvg, ob: M.entriesOb, turtle: M.entriesTurtle, bpr: M.entriesBpr, sb: M.entriesSb, snr: M.entriesSnr, choch: M.entriesChoch, bos: M.entriesBos, fz: M.entriesFz }[m];
+    ['ifvg', 'ob', 'turtle', 'bpr', 'sb', 'snr', 'choch', 'bos', 'fz', 'disp', 'engulf'].forEach(function (m) {
+      var fn = { ifvg: M.entriesIfvg, ob: M.entriesOb, turtle: M.entriesTurtle, bpr: M.entriesBpr, sb: M.entriesSb, snr: M.entriesSnr, choch: M.entriesChoch, bos: M.entriesBos, fz: M.entriesFz, disp: M.entriesDisp, engulf: M.entriesEngulf }[m];
       fn(c, atr).forEach(function (e) { e.model = m; ents.push(e); });
     });
 
@@ -74,6 +74,8 @@
     var lv = M.snrLevels(c), lvByBorn = lv;                // born бойынша өспелі
     var stEv = M.structure(c, 2), smt = opts.ref ? M.smtFlags(c, opts.ref, 24) : null, amd = intraday && bs <= 3600 ? M.amdFlags(c) : null;
     var HS = bs <= 900 ? [3600, 14400] : bs <= 3600 ? [14400, 86400] : bs <= 14400 ? [86400, 604800] : null;
+    var dispD = M.dispDirs(c, atr), engD = M.engulfDirs(c, atr), imb = M.imbZones(c, atr);
+    var tpoL = intraday ? M.profileLevels(c, 'tpo') : null, vpL = intraday ? M.profileLevels(c, 'vp') : null;
     var mtf1 = HS ? M.htfTrend(c, HS[0]) : null, mtf2 = HS ? M.htfTrend(c, HS[1]) : null;
     function evNear(i, type, d) { var lo = 0, hi = stEv.length; while (lo < hi) { var m = (lo + hi) >> 1; if (stEv[m].i <= i) lo = m + 1; else hi = m; } for (var q = lo - 1; q >= 0 && stEv[q].i >= i - 30; q--) if (stEv[q].dir === d && stEv[q].type === type) return true; return false; }
     /* 2) әр ордерге расталулар */
@@ -124,6 +126,21 @@
       if (intraday) { var h = Math.floor((c[i].time % 86400) / 3600); if ((h >= 7 && h <= 10) || (h >= 12 && h <= 15)) tags.push('KZ'); }
       // Көлем
       if (volOk(i)) tags.push('Vol');
+      // Displacement / Engulfing (тек өткен шамдар)
+      for (j = Math.max(0, i - 4); j <= i; j++) if (dispD[j] === d) { tags.push('Disp'); break; }
+      for (j = Math.max(0, i - 2); j <= i; j++) if (engD[j] === d) { tags.push('Engulf'); break; }
+      // Imbalance: баға сол бағыттағы тірі FVG/VI аймағында (аймақ i-ден бұрын туған, i-ге дейін жабылмаған)
+      for (j = 0; j < imb.length; j++) {
+        var Z = imb[j]; if (Z.born >= i) break;
+        if (Z.d !== d || i - Z.born > 150 || (Z.dead !== null && Z.dead <= i)) continue;
+        if (px >= Z.lo - 0.1 * a && px <= Z.hi + 0.1 * a) { tags.push('Imb'); break; }
+      }
+      // TPO / көлем профилі: алдыңғы күн POC/VAH/VAL жанында (long — төменгі жақ/POC, short — жоғарғы жақ/POC)
+      [[tpoL, 'TPO'], [vpL, 'VP']].forEach(function (pr) {
+        var P = pr[0] && pr[0][i]; if (!P) return;
+        var near = Math.abs(P.poc - px) <= 0.3 * a || (d > 0 ? Math.abs(P.val - px) <= 0.3 * a : Math.abs(P.vah - px) <= 0.3 * a);
+        if (near) tags.push(pr[1]);
+      });
       // MSNR: fresh A/V деңгейі жақын (long — V төменде/жанында, short — A жоғарыда/жанында)
       for (var q = lvLo(i); q < lv.length && lv[q].born < i; q++) {
         var Lv = lv[q];

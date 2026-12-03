@@ -5,7 +5,7 @@ const dir = process.argv[2] || 'data', out = process.argv[3] || 'trades.csv', rr
 const rr = rrArg === 'auto' ? 'auto' : Number(rrArg), bps = 6;
 const A = (process.env.SYMS_A || 'BTCUSDT,ETHUSDT').split(','), B = (process.env.SYMS_B || 'SOLUSDT,BNBUSDT').split(',');
 const REF = {}; REF[A[0]] = A[1]; REF[A[1]] = A[0]; B.forEach(s => REF[s] = A[0]);
-const MODELS = ['ict', 'ifvg', 'ob', 'turtle', 'bpr', 'sb', 'snr', 'choch', 'bos', 'fz'];
+const MODELS = ['ict', 'ifvg', 'ob', 'turtle', 'bpr', 'sb', 'snr', 'choch', 'bos', 'fz', 'disp', 'engulf'];
 const load = (s, tf) => { const f = path.join(dir, `${s}_${tf}.json`); return fs.existsSync(f) ? E.parseCandles(fs.readFileSync(f, 'utf8')) : null; };
 const head = ['grp', 'sym', 'tf', 'time', 'model', 'dir', 'rr', 'risk_atr', 'risk_pct', 'hour', 'dow', 'ret20', 'ret100', 'atr_pct'].concat(C.TAGS.map(g => 't_' + g), ['r', 'net']);
 const rows = [head.join(',')];

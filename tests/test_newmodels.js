@@ -3,7 +3,7 @@ const E = require('../js/engine.js'), M = require('../js/models.js'), C = requir
 const c = E.makeDemoCandles({ seed: 11, n: 6000 });
 const atrFull = E.atrSeries(c, 14);
 let bad = 0;
-for (const [name, fn] of [['bpr', M.entriesBpr], ['sb', M.entriesSb], ['snr', M.entriesSnr], ['choch', M.entriesChoch], ['bos', M.entriesBos], ['fz', M.entriesFz]]) {
+for (const [name, fn] of [['bpr', M.entriesBpr], ['sb', M.entriesSb], ['snr', M.entriesSnr], ['choch', M.entriesChoch], ['bos', M.entriesBos], ['fz', M.entriesFz], ['disp', M.entriesDisp], ['engulf', M.entriesEngulf]]) {
   const full = fn(c, atrFull), key = e => `${e.i}|${e.dir}|${(e.entry === null ? 0 : e.entry).toFixed(6)}|${e.sl.toFixed(6)}`;
   const fullSet = new Set(full.map(key));
   let cmp = 0;

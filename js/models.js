@@ -278,7 +278,8 @@
 
   /* Fib 141–161 бұрылыс аймағы: A→B импульс, C — қайта қайту (38–79%), D аймағы = C-дан 1.414–1.618·AB (AB=CD кеңеюі).
      Аймаққа тиіп, одан жоғары/төмен жабылса — бұрылыс (келесі шам ашылуында кіру), стоп — аймақ артында. */
-  function entriesFz(c, atr) {
+  function entriesFz(c, atr, ka, kb) {
+    ka = ka || 1.414; kb = kb || 1.618;
     var sw = swings(c, 3), piv = [], res = [], n = c.length, act = null, i, i2;
     function push(t, idx, p) {
       var l = piv[piv.length - 1];
@@ -291,8 +292,8 @@
       if (changed && piv.length >= 3) {
         var A = piv[piv.length - 3], B = piv[piv.length - 2], C = piv[piv.length - 1], ab, r;
         act = null;
-        if (A.t === 'H' && C.t === 'H') { ab = A.p - B.p; r = (C.p - B.p) / ab; if (ab > 0 && r >= 0.382 && r <= 0.786) act = { d: 1, zh: C.p - 1.414 * ab, zl: C.p - 1.618 * ab, born: i }; }
-        else if (A.t === 'L' && C.t === 'L') { ab = B.p - A.p; r = (B.p - C.p) / ab; if (ab > 0 && r >= 0.382 && r <= 0.786) act = { d: -1, zl: C.p + 1.414 * ab, zh: C.p + 1.618 * ab, born: i }; }
+        if (A.t === 'H' && C.t === 'H') { ab = A.p - B.p; r = (C.p - B.p) / ab; if (ab > 0 && r >= 0.382 && r <= 0.786) act = { d: 1, zh: C.p - ka * ab, zl: C.p - kb * ab, born: i }; }
+        else if (A.t === 'L' && C.t === 'L') { ab = B.p - A.p; r = (B.p - C.p) / ab; if (ab > 0 && r >= 0.382 && r <= 0.786) act = { d: -1, zl: C.p + ka * ab, zh: C.p + kb * ab, born: i }; }
       }
       var a = atr[i];
       if (act && ok(a) && i + 1 < n && i > act.born) {
@@ -315,6 +316,123 @@
       }
     }
     return res;
+  }
+
+
+  /* ---- Displacement: күшті импульс шамы (дене ≥1.5 ATR, ≥65% диапазон) алдыңғы 10 шамның экстремумын бұзып, FVG қалдырады.
+     Кіру: FVG ортасына (CE) лимит, стоп импульс басталған шамның арғы жағында. Сигнал i шамы жабылғанда белгілі. */
+  function entriesDisp(c, atr) {
+    var res = [], n = c.length, i, j;
+    for (i = 12; i < n; i++) {
+      var m = i - 1, a = atr[i - 2];
+      if (!ok(a)) continue;
+      var body = Math.abs(c[m].close - c[m].open), rng = c[m].high - c[m].low;
+      if (!(rng > 0) || body < 1.5 * a || body / rng < 0.65) continue;
+      var up = c[m].close > c[m].open, ext, lo, hi, mid, sl, risk;
+      if (up && c[i].low > c[i - 2].high) {
+        ext = -Infinity; for (j = m - 10; j < m; j++) if (c[j].high > ext) ext = c[j].high;
+        if (c[m].close <= ext) continue;
+        lo = c[i - 2].high; hi = c[i].low; mid = (lo + hi) / 2; sl = c[i - 2].low - 0.1 * a; risk = mid - sl;
+        if (hi - lo >= 0.1 * a && RMIN * a <= risk && risk <= RMAX * a) res.push({ i: i, dir: 1, entry: mid, sl: sl, valid: 24, zone: { i0: i - 2, lo: lo, hi: hi }, level: null });
+      } else if (!up && c[i].high < c[i - 2].low) {
+        ext = Infinity; for (j = m - 10; j < m; j++) if (c[j].low < ext) ext = c[j].low;
+        if (c[m].close >= ext) continue;
+        lo = c[i].high; hi = c[i - 2].low; mid = (lo + hi) / 2; sl = c[i - 2].high + 0.1 * a; risk = sl - mid;
+        if (hi - lo >= 0.1 * a && RMIN * a <= risk && risk <= RMAX * a) res.push({ i: i, dir: -1, entry: mid, sl: sl, valid: 24, zone: { i0: i - 2, lo: lo, hi: hi }, level: null });
+      }
+    }
+    return res;
+  }
+
+  /* ---- Engulfing (жұтып қою): дене ≥0.8 ATR, алдыңғы шамның денесін жауып, соңғы 20 шамның экстремумын sweep жасаған (ликвидтіктен кейінгі бұрылыс).
+     Кіру: келесі шам ашылуында (market), стоп engulfing экстремумының арғы жағында. */
+  function engulfDir(c, atr, i) {
+    var a = atr[i]; if (i < 1 || !ok(a)) return 0;
+    var p = c[i - 1], q = c[i];
+    if (Math.abs(q.close - q.open) < 0.8 * a) return 0;
+    if (p.close < p.open && q.close > q.open && q.close >= p.open && q.open <= p.close) return 1;
+    if (p.close > p.open && q.close < q.open && q.close <= p.open && q.open >= p.close) return -1;
+    return 0;
+  }
+  function entriesEngulf(c, atr) {
+    var res = [], n = c.length, i, j;
+    for (i = 22; i < n - 1; i++) {
+      var d = engulfDir(c, atr, i), a = atr[i];
+      if (!d) continue;
+      var q = c[i], p = c[i - 1], ext, sl, risk;
+      if (d > 0) {
+        ext = Infinity; for (j = i - 21; j <= i - 2; j++) if (c[j].low < ext) ext = c[j].low;
+        var lo = Math.min(q.low, p.low); if (lo >= ext) continue;
+        sl = lo - 0.1 * a; risk = q.close - sl;
+        if (RMIN * a <= risk && risk <= RMAX * a) res.push({ i: i, dir: 1, entry: null, sl: sl, valid: 1, zone: null, level: ext, sweepIdx: i });
+      } else {
+        ext = -Infinity; for (j = i - 21; j <= i - 2; j++) if (c[j].high > ext) ext = c[j].high;
+        var hi = Math.max(q.high, p.high); if (hi <= ext) continue;
+        sl = hi + 0.1 * a; risk = sl - q.close;
+        if (RMIN * a <= risk && risk <= RMAX * a) res.push({ i: i, dir: -1, entry: null, sl: sl, valid: 1, zone: null, level: ext, sweepIdx: i });
+      }
+    }
+    return res;
+  }
+
+  /* ---- Белгілер (тегтер) үшін: displacement / engulfing бағыты әр шамда ---- */
+  function dispDirs(c, atr) {
+    var out = new Array(c.length), i;
+    for (i = 0; i < c.length; i++) {
+      var a = atr[i > 0 ? i - 1 : 0], b = c[i], body = Math.abs(b.close - b.open), rng = b.high - b.low;
+      out[i] = (i > 0 && ok(a) && rng > 0 && body >= 1.5 * a && body / rng >= 0.65) ? (b.close > b.open ? 1 : -1) : 0;
+    }
+    return out;
+  }
+  function engulfDirs(c, atr) { var out = new Array(c.length), i; for (i = 0; i < c.length; i++) out[i] = engulfDir(c, atr, i); return out; }
+
+  /* ---- Imbalance аймақтары: FVG (3 шам, ≥0.15 ATR) және Volume Imbalance (дене-дене саңылау, қабықтар жабысқан).
+     dead — аймақ алғаш рет жабылу бағасымен толық «өтілген» шам индексі (null = әлі тірі). Қолданғанда тек dead>i тексеріледі, болашақ ақпарат жоқ. */
+  function imbZones(c, atr) {
+    var zs = [], n = c.length, i, k;
+    for (i = 2; i < n; i++) {
+      var a = atr[i]; if (!ok(a)) continue;
+      if (c[i].low > c[i - 2].high && c[i].low - c[i - 2].high >= 0.15 * a) zs.push({ d: 1, lo: c[i - 2].high, hi: c[i].low, born: i, kind: 'fvg' });
+      else if (c[i].high < c[i - 2].low && c[i - 2].low - c[i].high >= 0.15 * a) zs.push({ d: -1, lo: c[i].high, hi: c[i - 2].low, born: i, kind: 'fvg' });
+      var pb = Math.max(c[i - 1].open, c[i - 1].close), pt = Math.min(c[i - 1].open, c[i - 1].close), qb = Math.max(c[i].open, c[i].close), qt = Math.min(c[i].open, c[i].close);
+      if (qt > pb && c[i].low <= c[i - 1].high && qt - pb >= 0.1 * a) zs.push({ d: 1, lo: pb, hi: qt, born: i, kind: 'vi' });
+      else if (qb < pt && c[i].high >= c[i - 1].low && pt - qb >= 0.1 * a) zs.push({ d: -1, lo: qb, hi: pt, born: i, kind: 'vi' });
+    }
+    zs.forEach(function (z) {
+      z.dead = null;
+      for (k = z.born + 1; k < n; k++) { if ((z.d > 0 && c[k].close < z.lo) || (z.d < 0 && c[k].close > z.hi)) { z.dead = k; break; } }
+    });
+    return zs;
+  }
+
+  /* ---- Алдыңғы күн профилі: TPO (уақыт×баға) немесе көлем профилі → POC, VAH, VAL (70% құнды аймақ). Тек жабылған алдыңғы күн. ---- */
+  function profileLevels(c, mode) {
+    var n = c.length, days = [], map = {}, i, b;
+    for (i = 0; i < n; i++) { var d = Math.floor(c[i].time / 86400); if (map[d] === undefined) { map[d] = days.length; days.push({ d: d, idx: [] }); } days[map[d]].idx.push(i); }
+    var prof = days.map(function (D) {
+      var hi = -Infinity, lo = Infinity, j;
+      D.idx.forEach(function (k) { if (c[k].high > hi) hi = c[k].high; if (c[k].low < lo) lo = c[k].low; });
+      if (!(hi > lo)) return null;
+      var NB = 48, st = (hi - lo) / NB, w = new Array(NB).fill(0);
+      D.idx.forEach(function (k) {
+        var b0 = Math.max(0, Math.floor((c[k].low - lo) / st)), b1 = Math.min(NB - 1, Math.floor((c[k].high - lo) / st)), cntb = b1 - b0 + 1;
+        for (j = b0; j <= b1; j++) w[j] += mode === 'tpo' ? 1 : (c[k].volume || 0) / cntb;
+      });
+      var tot = w.reduce(function (x, y) { return x + y; }, 0); if (!(tot > 0)) return null;
+      var poc = 0; for (j = 1; j < NB; j++) if (w[j] > w[poc]) poc = j;
+      var l = poc, h = poc, acc = w[poc];
+      while (acc < 0.7 * tot && (l > 0 || h < NB - 1)) {
+        var up = h < NB - 1 ? w[h + 1] : -1, dn = l > 0 ? w[l - 1] : -1;
+        if (up >= dn) { h++; acc += w[h]; } else { l--; acc += w[l]; }
+      }
+      return { poc: lo + (poc + 0.5) * st, vah: lo + (h + 1) * st, val: lo + l * st };
+    });
+    var out = new Array(n);
+    for (i = 0; i < n; i++) {
+      var di = map[Math.floor(c[i].time / 86400)], pj = di - 1;
+      out[i] = pj >= 0 && prof[pj] ? prof[pj] : null;
+    }
+    return out;
   }
 
   /* ---- Мультитаймфрейм құрылымы: жоғары ТФ шамдары (тек ЖАБЫЛҒАН) бойынша тренд: 2 соңғы биіктік пен төмендік бірге өседі/түседі ---- */
@@ -374,7 +492,7 @@
     return { bull: bull, bear: bear };
   }
 
-  var NAMES = { ifvg: 'IFVG', ob: 'OB', turtle: 'Turtle', ict: 'ICT', bpr: 'BPR', sb: 'SilverBullet', snr: 'MSNR', choch: 'CHoCH', bos: 'BOS', fz: 'Fib141-161' };
+  var NAMES = { ifvg: 'IFVG', ob: 'OB', turtle: 'Turtle', ict: 'ICT', bpr: 'BPR', sb: 'SilverBullet', snr: 'MSNR', choch: 'CHoCH', bos: 'BOS', fz: 'Fib141-161', disp: 'Displacement', engulf: 'Engulfing' };
 
   function simulate(c, ents, atr, rr, model) {
     var n = c.length, free = -1, trades = [], pending = [], maxHold = 96, id = 1;
@@ -430,11 +548,11 @@
 
   function detect(candles, model, opts) {
     var rr = (opts && opts.rr) || 2, atr = E.atrSeries(candles, 14);
-    var fn = model === 'ifvg' ? entriesIfvg : model === 'ob' ? entriesOb : model === 'bpr' ? entriesBpr : model === 'sb' ? entriesSb : model === 'snr' ? entriesSnr : model === 'choch' ? entriesChoch : model === 'bos' ? entriesBos : model === 'fz' ? entriesFz : entriesTurtle;
+    var fn = model === 'ifvg' ? entriesIfvg : model === 'ob' ? entriesOb : model === 'bpr' ? entriesBpr : model === 'sb' ? entriesSb : model === 'snr' ? entriesSnr : model === 'choch' ? entriesChoch : model === 'bos' ? entriesBos : model === 'fz' ? entriesFz : model === 'disp' ? entriesDisp : model === 'engulf' ? entriesEngulf : entriesTurtle;
     var out = simulate(candles, fn(candles, atr), atr, rr, model);
     out.opts = { retraceWindow: 48, rr: rr };
     return out;
   }
 
-  return { simulate: simulate, swings: swings, detect: detect, entriesIfvg: entriesIfvg, entriesTurtle: entriesTurtle, entriesOb: entriesOb, entriesBpr: entriesBpr, entriesSb: entriesSb, entriesSnr: entriesSnr, snrLevels: snrLevels, snrFresh: snrFresh, nyHour: nyHour, structure: structure, entriesChoch: entriesChoch, entriesBos: entriesBos, entriesFz: entriesFz, htfTrend: htfTrend, smtFlags: smtFlags, amdFlags: amdFlags, NAMES: NAMES };
+  return { simulate: simulate, swings: swings, detect: detect, entriesIfvg: entriesIfvg, entriesTurtle: entriesTurtle, entriesOb: entriesOb, entriesBpr: entriesBpr, entriesSb: entriesSb, entriesSnr: entriesSnr, snrLevels: snrLevels, snrFresh: snrFresh, nyHour: nyHour, structure: structure, entriesChoch: entriesChoch, entriesBos: entriesBos, entriesFz: entriesFz, entriesDisp: entriesDisp, entriesEngulf: entriesEngulf, dispDirs: dispDirs, engulfDirs: engulfDirs, imbZones: imbZones, profileLevels: profileLevels, htfTrend: htfTrend, smtFlags: smtFlags, amdFlags: amdFlags, NAMES: NAMES };
 });
