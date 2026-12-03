@@ -164,6 +164,12 @@ select:hover, .btn:hover { border-color:var(--muted); }
 #tools i { height:1px; margin:3px 4px; background:var(--line); }
 #tools #replayBtn { width:34px; flex-direction:column; height:44px; font-size:9.5px; gap:0; }
 #chartWrap.tooling canvas, #chartWrap.picking canvas { cursor:crosshair !important; }
+#chartWrap.overDraw canvas { cursor:pointer !important; }
+#styleBar { position:absolute; left:50%; top:10px; transform:translateX(-50%); z-index:8; display:flex; align-items:center; gap:6px; padding:5px 8px; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.14); }
+#styleBar[hidden] { display:none; }
+#styleBar .sw { width:20px; height:20px; border-radius:50%; padding:0; border:2px solid var(--panel); box-shadow:0 0 0 1px var(--line); cursor:pointer; }
+#styleBar select { height:26px; }
+#styleBar #sbDel { height:26px; width:28px; border:1px solid var(--line); border-radius:6px; background:var(--panel); cursor:pointer; color:var(--down); }
 #replayBar { position:absolute; left:50%; bottom:40px; transform:translateX(-50%); z-index:8; display:flex; align-items:center; gap:6px; padding:6px 8px; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:0 4px 18px rgba(0,0,0,.18); max-width:calc(100% - 100px); flex-wrap:wrap; justify-content:center; }
 #replayBar[hidden] { display:none; }
 #replayBar button { height:28px; min-width:32px; padding:0 8px; border:1px solid var(--line); border-radius:6px; background:var(--panel); cursor:pointer; }

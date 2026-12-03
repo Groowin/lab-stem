@@ -85,7 +85,7 @@
     return { risk: risk, tp: long ? d.entry + d.rr * risk : d.entry - d.rr * risk };
   }
 
-  var api = { SEC: SEC, DERIVED: DERIVED, resample: resample, tToL: tToL, lToT: lToT, lastLE: lastLE, evalPosition: evalPosition, netR: netR, stats: stats, posLevels: posLevels, init: null, onData: function () {} };
+  var api = { afterData: function () {}, SEC: SEC, DERIVED: DERIVED, resample: resample, tToL: tToL, lToT: lToT, lastLE: lastLE, evalPosition: evalPosition, netR: netR, stats: stats, posLevels: posLevels, init: null, onData: function () {} };
 
   /* =====================  БРАУЗЕР ЖАҒЫ  ===================== */
   if (typeof document === 'undefined') return api;
@@ -209,7 +209,7 @@
       ctx.beginPath(); ctx.arc(x, y, 4.5, 0, 6.2832); ctx.fill(); ctx.stroke();
     }
     function drawOne(ctx, d, W, H, col, sel) {
-      var P = pts(d), ac = d.col || col.accent, lw = sel ? 2.4 : 1.6;
+      var P = pts(d), ac = d.col || col.accent, lw = (d.w || 1.6) + (sel ? 0.8 : 0);
       if (P.x1 === null || P.y1 === null) return;
       ctx.lineWidth = lw; ctx.strokeStyle = ac; ctx.setLineDash(d.pending ? [5, 4] : []);
       if (d.type === 'hline') {
@@ -277,7 +277,7 @@
       paneViews: function () { return [{ zOrder: function () { return 'top'; }, renderer: function () { return { draw: drawAll }; } }]; }
     };
     series.attachPrimitive(prim);
-    function redraw() { if (prim._req) prim._req(); renderBt(); }
+    function redraw() { if (prim._req) prim._req(); renderBt(); if (typeof syncStyleBar === 'function') syncStyleBar(); }
 
     /* ---------- hit-test ---------- */
     function hit(x, y) {
@@ -332,7 +332,7 @@
         p.rr = typeof state.rr === 'number' ? state.rr : 2;
       } else if (Math.abs(p.a.p - p.b.p) < 1e-12 && p.b.t === p.a.t) { setTool(null); return; }
       addDrawing({ type: p.type, a: { t: p.a.t, p: p.a.p }, b: { t: p.b.t, p: p.b.p }, rr: p.rr });
-      setTool(null);
+      setTool(D.lock ? p.type : null);
     }
     function constrain(p, from, type) { return (type === 'trend' || type === 'ray' || type === 'rect') ? { t: p.t, p: from.p, l: p.l } : p; }
 
@@ -343,13 +343,13 @@
     wrap.addEventListener('pointerdown', function (e) {
       captured = false; if (e.button !== undefined && e.button !== 0) return;
       var m = evt(e); if (!inPane(m.x, m.y)) return;
-      var tgt = e.target; if (tgt && tgt.closest && tgt.closest('#tools, #replayBar, #btStats, #toLatest')) return;
+      var tgt = e.target; if (tgt && tgt.closest && tgt.closest('#tools, #replayBar, #btStats, #toLatest, #styleBar')) return;
       if (rp.picking) {
         var l = Math.round(ts.coordinateToLogical(m.x)); if (isFinite(l)) { captured = true; e.stopPropagation(); e.preventDefault(); beginReplay(l); } return;
       }
       if (D.tool) {
         var pt = px2pt(m.x, m.y); if (!pt) return; captured = true; e.stopPropagation(); e.preventDefault();
-        if (SINGLE[D.tool]) { addDrawing({ type: D.tool, a: { t: pt.t, p: pt.p } }); setTool(null); return; }
+        if (SINGLE[D.tool]) { var tl = D.tool; addDrawing({ type: tl, a: { t: pt.t, p: pt.p } }); setTool(D.lock ? tl : null); return; }
         if (!D.pend) { D.pend = { type: D.tool, a: pt, b: pt, pressed: true, sx: m.x, sy: m.y }; }
         else { D.pend.b = e.shiftKey ? constrain(pt, D.pend.a, D.pend.type) : pt; finalize(); }
         redraw(); return;
@@ -367,6 +367,10 @@
     }, true);
     window.addEventListener('pointermove', function (e) {
       var m = evt(e);
+      if (!D.pend && !D.drag && !D.tool && !rp.picking && e.buttons === 0) {
+        var hv = inPane(m.x, m.y) ? hit(m.x, m.y) : null, hid = hv ? hv.d.id : null;
+        if (hid !== D.hover) { D.hover = hid; wrap.classList.toggle('overDraw', hid !== null); }
+      }
       if (D.pend) {
         var pt = px2pt(m.x, m.y); if (!pt) return;
         D.pend.b = e.shiftKey ? constrain(pt, D.pend.a, D.pend.type) : pt; redraw(); return;
@@ -428,12 +432,33 @@
     var sepEl = document.createElement('i'); tools.appendChild(sepEl);
     var mg = document.createElement('button'); mg.type = 'button'; mg.title = TOOL_TIPS.magnet; mg.setAttribute('aria-label', TOOL_TIPS.magnet); mg.innerHTML = svg('magnet'); mg.setAttribute('aria-pressed', 'true');
     mg.addEventListener('click', function () { D.magnet = !D.magnet; mg.setAttribute('aria-pressed', String(D.magnet)); }); tools.appendChild(mg);
+    var lk = document.createElement('button'); lk.type = 'button'; lk.title = 'Сызу режимінде қалу (бір құралмен көп сызу)'; lk.setAttribute('aria-label', lk.title); lk.setAttribute('aria-pressed', 'false');
+    lk.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+    lk.addEventListener('click', function () { D.lock = !D.lock; lk.setAttribute('aria-pressed', String(D.lock)); }); tools.appendChild(lk);
     var tr = document.createElement('button'); tr.type = 'button'; tr.title = TOOL_TIPS.trash; tr.setAttribute('aria-label', TOOL_TIPS.trash); tr.innerHTML = svg('trash');
     tr.addEventListener('click', function () { if (!D.list.length) return; snapshot(); D.list = []; D.sel = null; save(); redraw(); }); tools.appendChild(tr);
     var rb = document.createElement('button'); rb.type = 'button'; rb.id = 'replayBtn'; rb.title = TOOL_TIPS.replay; rb.setAttribute('aria-label', TOOL_TIPS.replay); rb.innerHTML = svg('replay') + '<span>Replay</span>'; rb.setAttribute('aria-pressed', 'false');
     rb.addEventListener('click', function () { if (rp.on || rp.picking) exitReplay(); else { setTool(null); rp.picking = true; showBar(); } });
     tools.appendChild(rb);
     wrap.appendChild(tools);
+
+    /* ---------- таңдалған сызықтың стилі: түс, қалыңдық, өшіру ---------- */
+    var sb = document.createElement('div'); sb.id = 'styleBar'; sb.hidden = true;
+    var COLS = [null, '#EF4444', '#22C55E', '#F59E0B', '#A855F7', '#6B7280'];
+    sb.innerHTML = COLS.map(function (cc, i) { return '<button type="button" class="sw" data-i="' + i + '" aria-label="Түс ' + (i + 1) + '" style="background:' + (cc || 'var(--accent)') + '"></button>'; }).join('') +
+      '<select id="sbW" aria-label="Қалыңдық"><option value="1.2">жіңішке</option><option value="1.6">орташа</option><option value="2.6">қалың</option></select><button type="button" id="sbDel" aria-label="Өшіру" title="Өшіру (Delete)">✕</button>';
+    wrap.appendChild(sb);
+    function selected() { return D.list.filter(function (d) { return d.id === D.sel; })[0]; }
+    sb.addEventListener('click', function (e) {
+      var d = selected(); if (!d) return; var b = e.target.closest('button'); if (!b) return;
+      if (b.id === 'sbDel') return removeSel();
+      if (b.dataset.i !== undefined) { snapshot(); d.col = COLS[Number(b.dataset.i)] || undefined; save(); redraw(); }
+    });
+    sb.querySelector('#sbW').addEventListener('change', function (e) { var d = selected(); if (d) { snapshot(); d.w = Number(e.target.value); save(); redraw(); } });
+    function syncStyleBar() {
+      var d = selected(); sb.hidden = !d || !!D.tool;
+      if (d) sb.querySelector('#sbW').value = String(d.w || 1.6);
+    }
 
     /* ---------- Replay ---------- */
     var bar = document.createElement('div'); bar.id = 'replayBar'; bar.hidden = true;
@@ -444,8 +469,9 @@
     var info = bar.querySelector('#rpInfo'), playBtn = bar.querySelector('#rpPlay');
     function stamp(t) { return L.stamp(t); }
     function showBar() {
+      if (rp.on && cs()[rp.idx]) rp.now = cs()[rp.idx].time + (SEC[state.tf] || 3600);
       bar.hidden = !(rp.on || rp.picking);
-      info.textContent = rp.picking ? 'Бастау шамын графикте шертіп таңда (Esc — бас тарту)' : rp.on ? 'Replay · ' + stamp(cs()[rp.idx].time) + ' · ' + (rp.idx + 1) + '/' + cs().length : '';
+      info.textContent = rp.picking ? 'Бастау шамын графикте шертіп таңда (Esc — бас тарту)' : rp.on && cs()[rp.idx] ? 'Replay · ' + stamp(cs()[rp.idx].time) + ' · ' + (rp.idx + 1) + '/' + cs().length : '';
       playBtn.textContent = rp.playing ? '❚❚' : '▶';
       rb.setAttribute('aria-pressed', String(rp.on || rp.picking));
       wrap.classList.toggle('picking', rp.picking);
@@ -455,7 +481,7 @@
       var c = cs(); idx = Math.max(20, Math.min(c.length - 2, idx));
       rp.picking = false; rp.on = true; rp.idx = idx; state.replay = true;
       L.liveStop(); series.setMarkers([]);
-      series.setData(show(idx)); L.prim.refresh();
+      series.setData(show(idx)); chart.priceScale('right').applyOptions({ autoScale: true }); L.prim.refresh();
       ts.setVisibleLogicalRange({ from: idx - 110, to: idx + 30 });
       L.renderLegend(c[idx], c[idx - 1]); showBar(); redraw();
     }
@@ -480,7 +506,7 @@
     }
     function exitReplay() {
       pause(); rp.picking = false; var was = rp.on; rp.on = false; state.replay = false;
-      if (was && cs().length) { series.setData(cs().map(L.plot)); L.recompute(); L.liveStart(); L.renderLegend(cs()[cs().length - 1], cs()[cs().length - 2]); }
+      if (was && cs().length) { series.setData(cs().map(L.plot)); chart.priceScale('right').applyOptions({ autoScale: true }); L.recompute(); L.liveStart(); L.renderLegend(cs()[cs().length - 1], cs()[cs().length - 2]); }
       showBar(); redraw();
     }
     bar.querySelector('#rpPlay').addEventListener('click', togglePlay);
@@ -530,9 +556,16 @@
 
     /* ---------- дерек ауысқанда ---------- */
     api.onData = function () {
-      if (rp.on || rp.picking) { pause(); rp.picking = false; rp.on = false; state.replay = false; showBar(); }
+      if (rp.on) rp.carry = rp.now;                    // ТФ ауысқанда Replay сол уақытта қалады (TradingView сияқты)
+      if (rp.on || rp.picking) { rp.picking = false; rp.on = false; state.replay = false; pause(); showBar(); }
       if (D.sym !== state.sym) loadFor(state.sym);
       D.pend = null; D.drag = null; memo = {}; redraw();
+    };
+    api.afterData = function () {
+      if (rp.carry === undefined || rp.carry === null) return;
+      var c = cs(), now = rp.carry, sec = SEC[state.tf] || 3600; rp.carry = null;
+      var i = lastLE(c, now - sec);                      // тек «now» сәтінде ЖАБЫЛҒАН шамдар көрінеді (болашақты көрмейміз)
+      if (i >= 20 && i < c.length - 1) beginReplay(i);
     };
     api.state = function () { return { D: D, rp: rp }; };
     api.api = { beginReplay: beginReplay, step: step, exitReplay: exitReplay, setTool: setTool, finalize: finalize, addDrawing: addDrawing, redraw: redraw };

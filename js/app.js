@@ -349,6 +349,8 @@
     renderLegend(candles[candles.length - 1], candles[candles.length - 2]);
     recompute();
     chart.timeScale().setVisibleLogicalRange({ from: candles.length - 160, to: candles.length + 24 });
+    chart.priceScale('right').applyOptions({ autoScale: true });   // қолмен масштабталған баға осі жаңа деректі «жасырып» қоймасын
+    T.afterData();
     liveStart();
   }
 
