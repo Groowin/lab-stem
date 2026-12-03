@@ -61,12 +61,36 @@ def raw_ema(d):
     return (np.array(eng.ema_series(c, 50)) > np.array(eng.ema_series(c, 200))).astype(float) * (np.arange(len(c)) >= 200)
 
 
+def _donch_simple(h, l, c, n_in=20, n_out=10):
+    """Классикалық Donchian: n_in-ең жоғарыдан жоғары жабылса кіру, n_out-ең төменнен төмен жабылса шығу."""
+    out = np.zeros(len(c)); st = 0
+    for i in range(len(c)):
+        if i >= n_in:
+            if st == 0 and c[i] > max(h[i - n_in:i]):
+                st = 1
+            elif st == 1 and i >= n_out and c[i] < min(l[i - n_out:i]):
+                st = 0
+        out[i] = st
+    return out
+
+
+def raw_trend3(d):
+    """Тренд ансамблі (3): Donchian 20/10 + TSMOM (20/50/100/200) + EMA жұптары (10/30, 20/60, 50/150), орташасы 0..1."""
+    c = pd.Series(d["c"])
+    don = _donch_simple(d["h"], d["l"], d["c"])
+    tsm = np.mean([(c > c.shift(n)).astype(float).to_numpy() for n in (20, 50, 100, 200)], axis=0)
+    ema = np.mean([(c.ewm(span=a, adjust=False).mean() > c.ewm(span=b, adjust=False).mean()).astype(float).to_numpy()
+                   for a, b in ((10, 30), (20, 60), (50, 150))], axis=0)
+    return (don + tsm + ema) / 3
+
+
 def raw_hold(d):
     return np.ones(len(d["c"]))
 
 
 STRATS = {  # атауы: (сигнал функциясы, волатильдік бойынша өлшемдеу керек пе)
     "Buy & hold": (raw_hold, False),
+    "Тренд ансамблі (3)": (raw_trend3, False),
     "EMA 50/200": (raw_ema, False),
     "TS моментум (ансамбль)": (raw_tsmom, True),
     "Donchian (ансамбль)": (raw_donchian, True),

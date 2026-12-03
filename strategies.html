@@ -72,10 +72,11 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
 
   <h2>Бүгінгі сигнал</h2>
   <div class="wrap"><table id="sigTable" aria-label="Бүгінгі сигналдар">
-    <thead><tr><th>Актив</th><th>Баға</th><th>1 күн</th><th>Donchian</th><th>TS моментум</th></tr></thead>
+    <thead><tr><th>Актив</th><th>Баға</th><th>1 күн</th><th>Тренд ансамблі</th><th>Donchian</th><th>TS моментум</th></tr></thead>
     <tbody></tbody>
   </table></div>
   <p class="hint">Көрсеткіш алдыңғы күнмен салыстырылады: ▲ позицияны көтеру, ▼ азайту. Позиция өлшемі тек сигнал ауысқанда немесе есептік мән 20%-дан артық өзгергенде қайта қаралады, сондықтан көп күн бойы өзгермей тұруы қалыпты.</p>
+  <p class="hint"><b>Тренд ансамблі</b> — Donchian, моментум және EMA сигналдарының орташасы (0–100%). Зерттеуде ол Buy&amp;Hold-тан көп табыс бермейді, бірақ ең үлкен просадканы шамамен екі есе азайтады (BTC+ETH: −76% → −47%). Табыс уәдесі емес, тәуекелді басқару құралы.</p>
 
   <h2>Портфель калькуляторы</h2>
   <div class="pick">
@@ -129,7 +130,7 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
 (function () {
   'use strict';
   var $ = function (s) { return document.querySelector(s); };
-  var NAMES = { 'Buy & hold': 'Buy & hold', 'TS моментум (ансамбль)': 'TS моментум', 'Donchian (ансамбль)': 'Donchian' };
+  var NAMES = { 'Buy & hold': 'Buy & hold', 'Тренд ансамблі (3)': 'Тренд ансамблі', 'TS моментум (ансамбль)': 'TS моментум', 'Donchian (ансамбль)': 'Donchian' };
   var THEMES = {
     light:{page:'#F3F4F6',panel:'#FFFFFF',chart:'#FFFFFF',ink:'#131722',muted:'#6B7280',line:'#E1E4EA',grid:'#EEF0F4',up:'#16A34A',down:'#DC2626',accent:'#2962FF'},
     dark:{page:'#0A0B0E',panel:'#111317',chart:'#000000',ink:'#E6E8EC',muted:'#8B909A',line:'#23262E',grid:'#1B1E26',up:'#22C55E',down:'#EF4444',accent:'#4C7DFF'}
@@ -140,7 +141,7 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
   Object.keys(T).forEach(function (k) { document.documentElement.style.setProperty('--' + k, T[k]); });
   var dark = theme === 'dark';
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-  var COLORS = { 'Buy & hold': T.muted, 'TS моментум (ансамбль)': T.up, 'Donchian (ансамбль)': T.accent };
+  var COLORS = { 'Buy & hold': T.muted, 'Тренд ансамблі (3)': T.ink, 'TS моментум (ансамбль)': T.up, 'Donchian (ансамбль)': T.accent };
 
   var pct = function (x, d) { return x === null || x === undefined ? '–' : (x * 100).toFixed(d === undefined ? 0 : d) + '%'; };
   var num = function (x, d) { return x === null || x === undefined ? '–' : x.toFixed(d === undefined ? 2 : d); };
@@ -154,7 +155,7 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
   function init(R) {
     $('#upd').textContent = 'Жаңартылды: ' + R.updated;
     $('#cost').textContent = R.params.cost_bps;
-    var syms = Object.keys(R.symbols), S = ['TS моментум (ансамбль)', 'Donchian (ансамбль)'];
+    var syms = Object.keys(R.symbols), S = ['Тренд ансамблі (3)', 'TS моментум (ансамбль)', 'Donchian (ансамбль)'];
 
     // ---- бүгінгі сигнал
     function cell(sg) {
@@ -166,13 +167,13 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
       var x = R.symbols[k];
       var ch = x.change_1d;
       return '<tr><td>' + k.replace('USDT', '') + '</td><td>' + x.close.toLocaleString('en-US', { maximumFractionDigits: x.close >= 100 ? 1 : 4 }) +
-        '</td><td class="' + (ch >= 0 ? 'up' : 'down') + '">' + (ch >= 0 ? '+' : '−') + Math.abs(ch * 100).toFixed(1) + '%</td><td>' + cell(x.signals[S[1]]) + '</td><td>' + cell(x.signals[S[0]]) + '</td></tr>';
+        '</td><td class="' + (ch >= 0 ? 'up' : 'down') + '">' + (ch >= 0 ? '+' : '−') + Math.abs(ch * 100).toFixed(1) + '%</td><td>' + cell(x.signals[S[0]]) + '</td><td>' + cell(x.signals[S[2]]) + '</td><td>' + cell(x.signals[S[1]]) + '</td></tr>';
     });
-    if (R.portfolio) rows.push('<tr class="total"><td>Портфель (тең салмақ)</td><td></td><td></td><td>' + cell(R.portfolio.signals[S[1]]) + '</td><td>' + cell(R.portfolio.signals[S[0]]) + '</td></tr>');
+    if (R.portfolio) rows.push('<tr class="total"><td>Портфель (тең салмақ)</td><td></td><td></td><td>' + cell(R.portfolio.signals[S[0]]) + '</td><td>' + cell(R.portfolio.signals[S[2]]) + '</td><td>' + cell(R.portfolio.signals[S[1]]) + '</td></tr>');
     $('#sigTable tbody').innerHTML = rows.join('');
 
     // ---- портфель калькуляторы
-    var calc = { cap: 1000, strat: S[1] };
+    var calc = { cap: 1000, strat: S[0] };
     try { var cs = JSON.parse(localStorage.getItem('ictlab.calc')); if (cs) { if (cs.cap >= 0) calc.cap = cs.cap; if (S.indexOf(cs.strat) >= 0) calc.strat = cs.strat; } } catch (e) {}
     $('#capIn').value = calc.cap;
     $('#calcStrat').innerHTML = S.map(function (n) { return '<option value="' + n + '">' + NAMES[n] + '</option>'; }).join('');

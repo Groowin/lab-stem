@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import backtest as bt  # noqa: E402
 import engine as eng  # noqa: E402
 
-SHOW = ["Buy & hold", "TS моментум (ансамбль)", "Donchian (ансамбль)"]
+SHOW = ["Buy & hold", "Тренд ансамблі (3)", "TS моментум (ансамбль)", "Donchian (ансамбль)"]
 SIGNAL_STRATS = SHOW[1:]
 
 
