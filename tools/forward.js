@@ -7,6 +7,9 @@ const SEC = { '1h': 3600, '4h': 14400 };
 
 /** Бір серия (символ+ТФ) үшін журналды жаңартады. c — жабылған шамдар. */
 const APLUS = { label: 'A+', tf: '4h', opts: { rr: 2, minScore: 0, slBuf: 0.3 }, ok: t => t.model === 'snr' && t.tags.includes('Bias') && t.tags.includes('Liq') };
+// 141–161 үміткері: зерттеуде 4h/1d-та ғана әлсіз оң (n аз), сондықтан нақты уақытта бақыланады. Тек Fib 141–161 моделі, RR 3, стоп +0.5 ATR.
+const FZ = { label: 'FZ', tf: '4h', opts: { rr: 3, minScore: 0, slBuf: 0.5, perModel: true }, ok: t => t.model === 'fz' };
+const SPECIAL = ['A+', 'FZ'];
 const BASE = { label: null, opts: { rr: 'auto', minScore: 0 }, ok: () => true };
 
 function step(log, sym, tf, c, now, cfg) {
@@ -39,7 +42,7 @@ function step(log, sym, tf, c, now, cfg) {
     if (it.status !== before) updated++;
   }
   for (const it of log.items) {            // сетап енді жоқ және ордер мерзімі өтті → толмады
-    if (it.symbol !== sym || it.tf !== tf || it.status !== 'pending' || found.has(it.key) || (cfg.label ? it.model !== cfg.label : it.model === 'A+')) continue;
+    if (it.symbol !== sym || it.tf !== tf || it.status !== 'pending' || found.has(it.key) || (cfg.label ? it.model !== cfg.label : SPECIAL.includes(it.model))) continue;
     if ((c[n - 1].time - it.created) / SEC[tf] > 50) { it.status = 'cancelled'; updated++; }
   }
   return { added, updated };
@@ -54,7 +57,7 @@ function main() {
   for (const tf of ['1h', '4h']) for (const sym of syms) {
     const f = path.join(dir, `${sym}_${tf}.json`); if (!fs.existsSync(f)) continue;
     const c = E.parseCandles(fs.readFileSync(f, 'utf8'));
-    const cfgs = tf === APLUS.tf ? [BASE, APLUS] : [BASE];
+    const cfgs = tf === APLUS.tf ? [BASE, APLUS, FZ] : [BASE];
     for (const cfg of cfgs) { const r = step(log, sym, tf, c, now, cfg); added += r.added; updated += r.updated; }
   }
   log.updated = now;
@@ -64,4 +67,4 @@ function main() {
   console.log(`Forward: +${added} жаңа, ${updated} жаңарды. Барлығы ${log.items.length} (pending ${cnt('pending')}, open ${cnt('open')}, win ${cnt('win')}, loss ${cnt('loss')}, timeout ${cnt('timeout')}, cancelled ${cnt('cancelled')})`);
 }
 if (require.main === module) main();
-module.exports = { step, APLUS, BASE };
+module.exports = { step, APLUS, BASE, FZ };
