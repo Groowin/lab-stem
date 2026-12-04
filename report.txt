@@ -1,0 +1,345 @@
+Жасалды: 2026-12-04 23:51 UTC, commit 2a0e915
+Комиссия 6 bps/жақ; swing K=3, аяқ ≥ 4 ATR; зона [k, k+0.204]·L; FADE: тейк k−0.414L; CONT: тейк k+1L.
+REV = закреплениеге дейін k−0.414L-ге қайтты; ACC = шам арғы шектен тыс жабылды; FADE/CONT — комиссиядан кейінгі орташа R.
+
+
+=== ТФ 15m (бөліну 2025-12-15) ===
+ k=1.200  D  n=1726  REV 48% ACC 51% | FADE -0.297±0.06 | CONT(n872) win 35% -0.242±0.10
+         H  n=1692  REV 51% ACC 48% | FADE -0.397±0.07 | CONT(n790) win 38% -0.262±0.10
+         B  n=3478  REV 45% ACC 54% | FADE -0.310±0.04 | CONT(n1862) win 35% -0.189±0.07
+ k=1.414◀ D  n=1372  REV 51% ACC 49% | FADE -0.379±0.07 | CONT(n658) win 35% -0.247±0.11
+         H  n=1345  REV 55% ACC 45% | FADE -0.463±0.07 | CONT(n581) win 39% -0.219±0.12
+         B  n=2795  REV 49% ACC 51% | FADE -0.345±0.05 | CONT(n1402) win 37% -0.131±0.08
+ k=1.600  D  n=1160  REV 53% ACC 46% | FADE -0.328±0.08 | CONT(n525) win 38% -0.215±0.12
+         H  n=1144  REV 58% ACC 42% | FADE -0.484±0.08 | CONT(n460) win 38% -0.273±0.13
+         B  n=2355  REV 49% ACC 50% | FADE -0.377±0.05 | CONT(n1158) win 36% -0.190±0.08
+ k=1.800  D  n=963   REV 57% ACC 43% | FADE -0.330±0.08 | CONT(n402) win 38% -0.167±0.14
+         H  n=963   REV 60% ACC 39% | FADE -0.503±0.08 | CONT(n355) win 40% -0.236±0.14
+         B  n=1968  REV 53% ACC 47% | FADE -0.365±0.06 | CONT(n893) win 39% -0.163±0.09
+ k=2.000  D  n=797   REV 58% ACC 42% | FADE -0.337±0.09 | CONT(n321) win 40% -0.151±0.16
+         H  n=831   REV 62% ACC 38% | FADE -0.435±0.09 | CONT(n292) win 42% -0.250±0.15
+         B  n=1655  REV 55% ACC 45% | FADE -0.373±0.06 | CONT(n725) win 39% -0.181±0.10
+ k=2.200  D  n=660   REV 61% ACC 39% | FADE -0.404±0.10 | CONT(n251) win 43% -0.189±0.17
+         H  n=691   REV 61% ACC 38% | FADE -0.457±0.10 | CONT(n246) win 47% -0.097±0.18
+         B  n=1418  REV 57% ACC 43% | FADE -0.360±0.07 | CONT(n590) win 43% -0.095±0.11
+ k=2.600  D  n=480   REV 59% ACC 41% | FADE -0.484±0.11 | CONT(n195) win 41% -0.239±0.19
+         H  n=492   REV 65% ACC 35% | FADE -0.545±0.11 | CONT(n152) win 43% -0.248±0.21
+         B  n=1045  REV 59% ACC 41% | FADE -0.401±0.08 | CONT(n396) win 46% -0.046±0.14
+  -- k=1.414 контекст бойынша
+   үлкен ТФ (1h) зонасымен беттесті A n=542   REV 54% ACC 46% | FADE -0.186±0.12 | CONT(n241) win 37% -0.149±0.19
+                          B n=553   REV 52% ACC 48% | FADE -0.174±0.11 | CONT(n265) win 39% +0.019±0.19
+   беттеспеді             A n=2175  REV 53% ACC 47% | FADE -0.479±0.06 | CONT(n998) win 37% -0.254±0.09
+                          B n=2242  REV 48% ACC 52% | FADE -0.387±0.05 | CONT(n1137) win 37% -0.166±0.09
+   FADE трендпен          A n=814   REV 55% ACC 45% | FADE -0.418±0.09 | CONT(n359) win 40% -0.177±0.15
+                          B n=827   REV 49% ACC 51% | FADE -0.330±0.09 | CONT(n413) win 35% -0.208±0.14
+   FADE тренд қарсы       A n=879   REV 51% ACC 49% | FADE -0.385±0.09 | CONT(n413) win 42% -0.069±0.14
+                          B n=963   REV 48% ACC 52% | FADE -0.378±0.08 | CONT(n491) win 39% -0.084±0.13
+   тренд жоқ              A n=1024  REV 53% ACC 47% | FADE -0.453±0.08 | CONT(n467) win 30% -0.423±0.12
+                          B n=1005  REV 50% ACC 50% | FADE -0.326±0.08 | CONT(n498) win 37% -0.113±0.13
+   аяқ <6 ATR             A n=2011  REV 54% ACC 46% | FADE -0.486±0.06 | CONT(n890) win 37% -0.283±0.09
+                          B n=2131  REV 50% ACC 49% | FADE -0.369±0.06 | CONT(n1037) win 37% -0.159±0.09
+   аяқ 6–12 ATR           A n=700   REV 49% ACC 50% | FADE -0.231±0.10 | CONT(n345) win 38% -0.095±0.16
+                          B n=660   REV 44% ACC 56% | FADE -0.271±0.10 | CONT(n363) win 37% -0.046±0.16
+   аяқ ≥12 ATR            A n=6 (аз)
+                          B n=4 (аз)
+   CONT, жалғасу with    n=904 win 40% net -0.077±0.10
+   CONT, жалғасу against n=772 win 37% net -0.194±0.10
+   CONT, жалғасу flat    n=965 win 34% net -0.263±0.09
+
+=== ТФ 1h (бөліну 2024-11-04) ===
+ k=1.200  D  n=860   REV 51% ACC 49% | FADE -0.240±0.09 | CONT(n404) win 45% +0.126±0.15
+         H  n=896   REV 51% ACC 48% | FADE -0.140±0.09 | CONT(n424) win 38% -0.041±0.14
+         B  n=1778  REV 50% ACC 50% | FADE -0.127±0.06 | CONT(n875) win 36% -0.043±0.10
+ k=1.414◀ D  n=697   REV 57% ACC 43% | FADE -0.270±0.10 | CONT(n288) win 44% +0.068±0.17
+         H  n=717   REV 54% ACC 46% | FADE -0.166±0.10 | CONT(n322) win 42% +0.072±0.16
+         B  n=1422  REV 54% ACC 46% | FADE -0.182±0.07 | CONT(n644) win 39% -0.014±0.11
+ k=1.600  D  n=591   REV 54% ACC 46% | FADE -0.283±0.10 | CONT(n257) win 47% +0.229±0.19
+         H  n=600   REV 56% ACC 43% | FADE -0.224±0.10 | CONT(n253) win 45% +0.114±0.18
+         B  n=1195  REV 54% ACC 46% | FADE -0.206±0.07 | CONT(n530) win 35% -0.101±0.12
+ k=1.800  D  n=508   REV 58% ACC 42% | FADE -0.299±0.11 | CONT(n199) win 53% +0.278±0.20
+         H  n=508   REV 56% ACC 44% | FADE -0.210±0.11 | CONT(n221) win 42% +0.042±0.19
+         B  n=999   REV 58% ACC 42% | FADE -0.174±0.08 | CONT(n408) win 33% -0.186±0.14
+ k=2.000  D  n=423   REV 58% ACC 42% | FADE -0.372±0.12 | CONT(n166) win 45% +0.090±0.23
+         H  n=423   REV 59% ACC 41% | FADE -0.221±0.12 | CONT(n171) win 42% +0.024±0.22
+         B  n=836   REV 63% ACC 37% | FADE -0.063±0.09 | CONT(n301) win 37% -0.134±0.15
+ k=2.200  D  n=366   REV 58% ACC 42% | FADE -0.329±0.13 | CONT(n139) win 47% +0.139±0.24
+         H  n=349   REV 60% ACC 40% | FADE -0.242±0.14 | CONT(n137) win 36% -0.070±0.25
+         B  n=676   REV 61% ACC 39% | FADE -0.205±0.10 | CONT(n254) win 33% -0.194±0.18
+ k=2.600  D  n=279   REV 65% ACC 35% | FADE -0.280±0.15 | CONT(n91) win 59% +0.317±0.28
+         H  n=241   REV 55% ACC 45% | FADE -0.342±0.16 | CONT(n103) win 38% -0.162±0.26
+         B  n=490   REV 66% ACC 34% | FADE -0.146±0.12 | CONT(n161) win 43% -0.003±0.21
+  -- k=1.414 контекст бойынша
+   үлкен ТФ (4h) зонасымен беттесті A n=298   REV 61% ACC 38% | FADE -0.053±0.16 | CONT(n110) win 44% +0.126±0.28
+                          B n=281   REV 51% ACC 49% | FADE -0.317±0.15 | CONT(n139) win 40% +0.027±0.25
+   беттеспеді             A n=1116  REV 54% ACC 46% | FADE -0.261±0.08 | CONT(n500) win 43% +0.057±0.13
+                          B n=1141  REV 55% ACC 45% | FADE -0.148±0.08 | CONT(n505) win 39% -0.026±0.13
+   FADE трендпен          A n=366   REV 56% ACC 44% | FADE -0.253±0.13 | CONT(n156) win 37% -0.120±0.22
+                          B n=384   REV 59% ACC 40% | FADE -0.092±0.13 | CONT(n152) win 36% -0.151±0.22
+   FADE тренд қарсы       A n=494   REV 54% ACC 46% | FADE -0.182±0.12 | CONT(n223) win 48% +0.191±0.20
+                          B n=532   REV 52% ACC 47% | FADE -0.188±0.11 | CONT(n245) win 39% -0.026±0.18
+   тренд жоқ              A n=554   REV 56% ACC 43% | FADE -0.225±0.11 | CONT(n231) win 43% +0.081±0.19
+                          B n=506   REV 51% ACC 49% | FADE -0.242±0.11 | CONT(n247) win 40% +0.081±0.19
+   аяқ <6 ATR             A n=1023  REV 59% ACC 41% | FADE -0.210±0.08 | CONT(n408) win 43% -0.013±0.14
+                          B n=1054  REV 56% ACC 44% | FADE -0.182±0.08 | CONT(n456) win 36% -0.079±0.13
+   аяқ 6–12 ATR           A n=389   REV 47% ACC 52% | FADE -0.236±0.13 | CONT(n201) win 44% +0.244±0.22
+                          B n=368   REV 48% ACC 52% | FADE -0.180±0.13 | CONT(n188) win 45% +0.142±0.21
+   аяқ ≥12 ATR            A n=2 (аз)
+                          B n=0 (аз)
+   CONT, жалғасу with    n=468 win 43% net +0.078±0.13
+   CONT, жалғасу against n=308 win 36% net -0.135±0.15
+   CONT, жалғасу flat    n=478 win 42% net +0.081±0.14
+
+=== ТФ 4h (бөліну 2024-12-05) ===
+ k=1.200  D  n=219   REV 52% ACC 47% | FADE -0.125±0.18 | CONT(n101) win 54% +0.485±0.31
+         H  n=231   REV 47% ACC 51% | FADE -0.196±0.17 | CONT(n117) win 38% +0.126±0.29
+         B  n=446   REV 46% ACC 54% | FADE -0.224±0.12 | CONT(n237) win 41% +0.109±0.19
+ k=1.414◀ D  n=178   REV 48% ACC 52% | FADE -0.244±0.19 | CONT(n91) win 58% +0.548±0.32
+         H  n=192   REV 53% ACC 45% | FADE -0.085±0.19 | CONT(n84) win 48% +0.380±0.35
+         B  n=373   REV 52% ACC 48% | FADE -0.127±0.13 | CONT(n177) win 36% +0.025±0.22
+ k=1.600  D  n=147   REV 48% ACC 51% | FADE -0.185±0.21 | CONT(n73) win 53% +0.418±0.35
+         H  n=156   REV 58% ACC 42% | FADE +0.046±0.21 | CONT(n64) win 58% +0.590±0.39
+         B  n=310   REV 53% ACC 46% | FADE -0.181±0.14 | CONT(n142) win 37% -0.035±0.23
+ k=1.800  D  n=125   REV 48% ACC 51% | FADE -0.339±0.22 | CONT(n63) win 62% +0.592±0.37
+         H  n=125   REV 53% ACC 47% | FADE -0.172±0.23 | CONT(n57) win 51% +0.382±0.40
+         B  n=258   REV 61% ACC 39% | FADE -0.055±0.16 | CONT(n98) win 45% +0.158±0.29
+ k=2.000  D  n=109   REV 45% ACC 55% | FADE -0.497±0.21 | CONT(n58) win 52% +0.283±0.37
+         H  n=101   REV 52% ACC 46% | FADE -0.271±0.24 | CONT(n45) win 53% +0.576±0.49
+         B  n=221   REV 59% ACC 41% | FADE -0.138±0.17 | CONT(n87) win 39% -0.077±0.28
+ k=2.200  D  n=97    REV 55% ACC 45% | FADE -0.205±0.26 | CONT(n42) win 48% +0.185±0.45
+         H  n=89    REV 52% ACC 48% | FADE -0.273±0.26 | CONT(n43) win 44% +0.185±0.46
+         B  n=180   REV 61% ACC 39% | FADE -0.211±0.18 | CONT(n68) win 41% +0.065±0.34
+ k=2.600  D  n=75    REV 59% ACC 41% | FADE -0.213±0.29 | CONT(n31) win 48% +0.181±0.54
+         H  n=65    REV 62% ACC 38% | FADE -0.153±0.32 | CONT(n25) win 48% +0.472±0.67
+         B  n=138   REV 64% ACC 36% | FADE -0.050±0.22 | CONT(n49) win 53% +0.286±0.39
+  -- k=1.414 контекст бойынша
+   үлкен ТФ (1d) зонасымен беттесті A n=47    REV 51% ACC 49% | FADE -0.105±0.39 | CONT(n23) win 52% +0.636±0.73
+                          B n=63    REV 49% ACC 51% | FADE -0.117±0.33 | CONT(n32) win 44% +0.106±0.51
+   беттеспеді             A n=323   REV 50% ACC 48% | FADE -0.170±0.14 | CONT(n152) win 53% +0.442±0.25
+                          B n=310   REV 53% ACC 47% | FADE -0.129±0.15 | CONT(n145) win 34% +0.007±0.25
+   FADE трендпен          A n=70    REV 61% ACC 37% | FADE -0.044±0.32 | CONT(n26) win 38% -0.034±0.55
+                          B n=68    REV 69% ACC 31% | FADE +0.155±0.33 | CONT(n21) win 19% -0.668±0.36
+   FADE тренд қарсы       A n=163   REV 48% ACC 51% | FADE -0.239±0.20 | CONT(n83) win 60% +0.706±0.34
+                          B n=164   REV 46% ACC 54% | FADE -0.189±0.20 | CONT(n89) win 37% +0.092±0.33
+   тренд жоқ              A n=137   REV 48% ACC 51% | FADE -0.129±0.22 | CONT(n66) win 50% +0.365±0.38
+                          B n=141   REV 52% ACC 48% | FADE -0.191±0.21 | CONT(n67) win 40% +0.155±0.38
+   аяқ <6 ATR             A n=274   REV 51% ACC 48% | FADE -0.208±0.15 | CONT(n128) win 53% +0.454±0.27
+                          B n=279   REV 56% ACC 44% | FADE -0.151±0.15 | CONT(n122) win 34% -0.081±0.25
+   аяқ 6–12 ATR           A n=96    REV 48% ACC 49% | FADE -0.028±0.27 | CONT(n47) win 53% +0.503±0.46
+                          B n=94    REV 41% ACC 59% | FADE -0.056±0.27 | CONT(n55) win 40% +0.261±0.45
+   аяқ ≥12 ATR            A n=0 (аз)
+                          B n=0 (аз)
+   CONT, жалғасу with    n=172 win 48% net +0.388±0.24
+   CONT, жалғасу against n=47 win 30% net -0.318±0.36
+   CONT, жалғасу flat    n=133 win 45% net +0.259±0.27
+
+=== ТФ 1d (бөліну 2022-05-05) ===
+ k=1.200  D  n=71    REV 35% ACC 65% | FADE -0.385±0.28 | CONT(n46) win 59% +0.885±0.51
+         H  n=73    REV 40% ACC 59% | FADE -0.239±0.29 | CONT(n41) win 39% +0.146±0.48
+         B  n=115   REV 33% ACC 66% | FADE -0.305±0.22 | CONT(n76) win 51% +0.452±0.34
+ k=1.414◀ D  n=61    REV 43% ACC 57% | FADE -0.331±0.31 | CONT(n34) win 56% +0.612±0.55
+         H  n=65    REV 40% ACC 58% | FADE -0.325±0.29 | CONT(n38) win 50% +0.452±0.50
+         B  n=97    REV 37% ACC 61% | FADE -0.456±0.22 | CONT(n58) win 55% +0.823±0.44
+ k=1.600  D  n=54    REV 41% ACC 59% | FADE -0.457±0.30 | CONT(n31) win 55% +0.653±0.60
+         H  n=59    REV 53% ACC 47% | FADE -0.174±0.33 | CONT(n28) win 61% +0.799±0.60
+         B  n=89    REV 44% ACC 56% | FADE -0.309±0.25 | CONT(n48) win 50% +0.360±0.43
+ k=1.800  D  n=51    REV 41% ACC 59% | FADE -0.264±0.34 | CONT(n28) win 50% +0.215±0.49
+         H  n=50    REV 42% ACC 58% | FADE -0.415±0.32 | CONT(n29) win 45% +0.323±0.60
+         B  n=83    REV 39% ACC 60% | FADE -0.572±0.22 | CONT(n50) win 46% -0.002±0.33
+ k=2.000  D  n=48    REV 33% ACC 67% | FADE -0.500±0.31 | CONT(n31) win 48% +0.185±0.48
+         H  n=45    REV 51% ACC 49% | FADE -0.162±0.38 | CONT(n22) win 55% +0.674±0.71
+         B  n=79    REV 46% ACC 52% | FADE -0.238±0.27 | CONT(n41) win 41% -0.107±0.35
+ k=2.200  D  n=41    REV 41% ACC 59% | FADE -0.427±0.35 | CONT(n23) win 48% -0.066±0.49
+         H  n=40    REV 55% ACC 45% | FADE -0.197±0.40 | CONT(n18) win 50% +0.257±0.69
+         B  n=70    REV 63% ACC 31% | FADE -0.246±0.28 | CONT(n22) win 41% -0.007±0.56
+ k=2.600  D  n=36    REV 50% ACC 50% | FADE -0.204±0.41 | CONT(n18) win 56% +0.194±0.61
+         H  n=31    REV 35% ACC 65% | FADE -0.505±0.38 | CONT(n20) win 45% +0.177±0.63
+         B  n=54    REV 61% ACC 39% | FADE -0.336±0.31 | CONT(n21) win 33% -0.190±0.57
+  -- k=1.414 контекст бойынша
+   FADE трендпен          A n=0 (аз)
+                          B n=2 (аз)
+   FADE тренд қарсы       A n=89    REV 38% ACC 61% | FADE -0.322±0.25 | CONT(n54) win 52% +0.514±0.42
+                          B n=63    REV 37% ACC 60% | FADE -0.451±0.27 | CONT(n37) win 51% +0.761±0.57
+   тренд жоқ              A n=37    REV 49% ACC 51% | FADE -0.342±0.39 | CONT(n18) win 56% +0.570±0.74
+                          B n=32    REV 34% ACC 66% | FADE -0.428±0.39 | CONT(n21) win 62% +0.933±0.68
+   аяқ <6 ATR             A n=88    REV 45% ACC 55% | FADE -0.263±0.26 | CONT(n47) win 57% +0.597±0.43
+                          B n=74    REV 42% ACC 57% | FADE -0.415±0.26 | CONT(n42) win 62% +1.062±0.50
+   аяқ 6–12 ATR           A n=38    REV 32% ACC 66% | FADE -0.478±0.35 | CONT(n25) win 44% +0.399±0.68
+                          B n=23    REV 22% ACC 74% | FADE -0.586±0.40 | CONT(n16) win 38% +0.198±0.83
+   аяқ ≥12 ATR            A n=0 (аз)
+                          B n=0 (аз)
+   CONT, жалғасу with    n=91 win 52% net +0.615±0.34
+   CONT, жалғасу against n=0 –
+   CONT, жалғасу flat    n=39 win 59% net +0.765±0.50
+
+################ ТӨМЕН КОМИССИЯ 2 bps/жақ ################
+Комиссия 2 bps/жақ; swing K=3, аяқ ≥ 4 ATR; зона [k, k+0.204]·L; FADE: тейк k−0.414L; CONT: тейк k+1L.
+REV = закреплениеге дейін k−0.414L-ге қайтты; ACC = шам арғы шектен тыс жабылды; FADE/CONT — комиссиядан кейінгі орташа R.
+
+
+=== ТФ 15m (бөліну 2025-12-15) ===
+ k=1.200  D  n=1726  REV 48% ACC 51% | FADE -0.096±0.06 | CONT(n872) win 35% -0.104±0.10
+         H  n=1692  REV 51% ACC 48% | FADE -0.147±0.06 | CONT(n790) win 38% -0.094±0.10
+         B  n=3478  REV 45% ACC 54% | FADE -0.121±0.04 | CONT(n1862) win 35% -0.054±0.07
+ k=1.414◀ D  n=1372  REV 51% ACC 49% | FADE -0.178±0.07 | CONT(n658) win 35% -0.113±0.11
+         H  n=1345  REV 55% ACC 45% | FADE -0.206±0.07 | CONT(n581) win 39% -0.049±0.11
+         B  n=2795  REV 49% ACC 51% | FADE -0.153±0.05 | CONT(n1402) win 37% +0.004±0.08
+ k=1.600  D  n=1160  REV 53% ACC 46% | FADE -0.123±0.08 | CONT(n525) win 38% -0.081±0.12
+         H  n=1144  REV 58% ACC 42% | FADE -0.220±0.08 | CONT(n460) win 38% -0.105±0.13
+         B  n=2355  REV 49% ACC 50% | FADE -0.181±0.05 | CONT(n1158) win 36% -0.058±0.08
+ k=1.800  D  n=963   REV 57% ACC 43% | FADE -0.121±0.08 | CONT(n402) win 38% -0.031±0.14
+         H  n=963   REV 60% ACC 39% | FADE -0.237±0.08 | CONT(n355) win 40% -0.072±0.14
+         B  n=1968  REV 53% ACC 47% | FADE -0.165±0.06 | CONT(n893) win 39% -0.030±0.09
+ k=2.000  D  n=797   REV 58% ACC 42% | FADE -0.125±0.09 | CONT(n321) win 40% -0.011±0.16
+         H  n=831   REV 62% ACC 38% | FADE -0.163±0.09 | CONT(n292) win 42% -0.092±0.15
+         B  n=1655  REV 55% ACC 45% | FADE -0.169±0.06 | CONT(n725) win 39% -0.044±0.10
+ k=2.200  D  n=660   REV 61% ACC 39% | FADE -0.186±0.10 | CONT(n251) win 43% -0.049±0.17
+         H  n=691   REV 61% ACC 38% | FADE -0.182±0.10 | CONT(n246) win 47% +0.066±0.18
+         B  n=1418  REV 57% ACC 43% | FADE -0.155±0.07 | CONT(n590) win 43% +0.043±0.11
+ k=2.600  D  n=480   REV 59% ACC 41% | FADE -0.254±0.11 | CONT(n195) win 41% -0.080±0.19
+         H  n=492   REV 65% ACC 35% | FADE -0.260±0.11 | CONT(n152) win 43% -0.080±0.21
+         B  n=1045  REV 59% ACC 41% | FADE -0.191±0.08 | CONT(n396) win 46% +0.089±0.14
+  -- k=1.414 контекст бойынша
+   үлкен ТФ (1h) зонасымен беттесті A n=542   REV 54% ACC 46% | FADE -0.018±0.11 | CONT(n241) win 37% -0.032±0.19
+                          B n=553   REV 52% ACC 48% | FADE -0.016±0.11 | CONT(n265) win 39% +0.131±0.19
+   беттеспеді             A n=2175  REV 53% ACC 47% | FADE -0.235±0.05 | CONT(n998) win 37% -0.095±0.09
+                          B n=2242  REV 48% ACC 52% | FADE -0.186±0.05 | CONT(n1137) win 37% -0.026±0.09
+   FADE трендпен          A n=814   REV 55% ACC 45% | FADE -0.186±0.09 | CONT(n359) win 40% -0.027±0.15
+                          B n=827   REV 49% ACC 51% | FADE -0.131±0.09 | CONT(n413) win 35% -0.067±0.14
+   FADE тренд қарсы       A n=879   REV 51% ACC 49% | FADE -0.165±0.09 | CONT(n413) win 42% +0.077±0.14
+                          B n=963   REV 48% ACC 52% | FADE -0.184±0.08 | CONT(n491) win 39% +0.055±0.13
+   тренд жоқ              A n=1024  REV 53% ACC 47% | FADE -0.220±0.08 | CONT(n467) win 30% -0.268±0.12
+                          B n=1005  REV 50% ACC 50% | FADE -0.140±0.08 | CONT(n498) win 37% +0.013±0.13
+   аяқ <6 ATR             A n=2011  REV 54% ACC 46% | FADE -0.232±0.06 | CONT(n890) win 37% -0.115±0.09
+                          B n=2131  REV 50% ACC 49% | FADE -0.160±0.06 | CONT(n1037) win 37% -0.012±0.09
+   аяқ 6–12 ATR           A n=700   REV 49% ACC 50% | FADE -0.072±0.10 | CONT(n345) win 38% +0.012±0.16
+                          B n=660   REV 44% ACC 56% | FADE -0.131±0.10 | CONT(n363) win 37% +0.054±0.16
+   аяқ ≥12 ATR            A n=6 (аз)
+                          B n=4 (аз)
+   CONT, жалғасу with    n=904 win 40% net +0.065±0.10
+   CONT, жалғасу against n=772 win 37% net -0.048±0.10
+   CONT, жалғасу flat    n=965 win 34% net -0.123±0.09
+
+=== ТФ 1h (бөліну 2024-11-04) ===
+ k=1.200  D  n=860   REV 51% ACC 49% | FADE -0.137±0.09 | CONT(n404) win 45% +0.192±0.15
+         H  n=896   REV 51% ACC 48% | FADE -0.047±0.09 | CONT(n424) win 38% +0.024±0.14
+         B  n=1778  REV 50% ACC 50% | FADE -0.049±0.06 | CONT(n875) win 36% +0.011±0.10
+ k=1.414◀ D  n=697   REV 57% ACC 43% | FADE -0.165±0.10 | CONT(n288) win 44% +0.132±0.17
+         H  n=717   REV 54% ACC 46% | FADE -0.072±0.10 | CONT(n322) win 42% +0.136±0.16
+         B  n=1422  REV 54% ACC 46% | FADE -0.102±0.07 | CONT(n644) win 39% +0.040±0.11
+ k=1.600  D  n=591   REV 54% ACC 46% | FADE -0.176±0.10 | CONT(n257) win 47% +0.294±0.19
+         H  n=600   REV 56% ACC 43% | FADE -0.127±0.10 | CONT(n253) win 45% +0.177±0.18
+         B  n=1195  REV 54% ACC 46% | FADE -0.125±0.07 | CONT(n530) win 35% -0.046±0.12
+ k=1.800  D  n=508   REV 58% ACC 42% | FADE -0.190±0.11 | CONT(n199) win 53% +0.344±0.20
+         H  n=508   REV 56% ACC 44% | FADE -0.111±0.11 | CONT(n221) win 42% +0.108±0.19
+         B  n=999   REV 58% ACC 42% | FADE -0.091±0.08 | CONT(n408) win 33% -0.132±0.14
+ k=2.000  D  n=423   REV 58% ACC 42% | FADE -0.262±0.12 | CONT(n166) win 45% +0.159±0.23
+         H  n=423   REV 59% ACC 41% | FADE -0.119±0.12 | CONT(n171) win 42% +0.097±0.22
+         B  n=836   REV 63% ACC 37% | FADE +0.021±0.09 | CONT(n301) win 37% -0.077±0.15
+ k=2.200  D  n=366   REV 58% ACC 42% | FADE -0.217±0.13 | CONT(n139) win 47% +0.208±0.25
+         H  n=349   REV 60% ACC 40% | FADE -0.137±0.14 | CONT(n137) win 36% +0.000±0.25
+         B  n=676   REV 61% ACC 39% | FADE -0.119±0.10 | CONT(n254) win 33% -0.135±0.18
+ k=2.600  D  n=279   REV 65% ACC 35% | FADE -0.167±0.15 | CONT(n91) win 59% +0.385±0.29
+         H  n=241   REV 55% ACC 45% | FADE -0.232±0.16 | CONT(n103) win 38% -0.092±0.26
+         B  n=490   REV 66% ACC 34% | FADE -0.058±0.12 | CONT(n161) win 43% +0.053±0.21
+  -- k=1.414 контекст бойынша
+   үлкен ТФ (4h) зонасымен беттесті A n=298   REV 61% ACC 38% | FADE +0.032±0.15 | CONT(n110) win 44% +0.181±0.28
+                          B n=281   REV 51% ACC 49% | FADE -0.250±0.15 | CONT(n139) win 40% +0.069±0.25
+   беттеспеді             A n=1116  REV 54% ACC 46% | FADE -0.158±0.08 | CONT(n500) win 43% +0.124±0.13
+                          B n=1141  REV 55% ACC 45% | FADE -0.066±0.08 | CONT(n505) win 39% +0.032±0.13
+   FADE трендпен          A n=366   REV 56% ACC 44% | FADE -0.148±0.13 | CONT(n156) win 37% -0.049±0.22
+                          B n=384   REV 59% ACC 40% | FADE -0.008±0.13 | CONT(n152) win 36% -0.094±0.22
+   FADE тренд қарсы       A n=494   REV 54% ACC 46% | FADE -0.087±0.12 | CONT(n223) win 48% +0.251±0.20
+                          B n=532   REV 52% ACC 47% | FADE -0.108±0.11 | CONT(n245) win 39% +0.029±0.18
+   тренд жоқ              A n=554   REV 56% ACC 43% | FADE -0.126±0.11 | CONT(n231) win 43% +0.145±0.19
+                          B n=506   REV 51% ACC 49% | FADE -0.168±0.11 | CONT(n247) win 40% +0.133±0.19
+   аяқ <6 ATR             A n=1023  REV 59% ACC 41% | FADE -0.100±0.08 | CONT(n408) win 43% +0.057±0.14
+                          B n=1054  REV 56% ACC 44% | FADE -0.094±0.08 | CONT(n456) win 36% -0.018±0.13
+   аяқ 6–12 ATR           A n=389   REV 47% ACC 52% | FADE -0.164±0.13 | CONT(n201) win 44% +0.296±0.22
+                          B n=368   REV 48% ACC 52% | FADE -0.125±0.13 | CONT(n188) win 45% +0.179±0.21
+   аяқ ≥12 ATR            A n=2 (аз)
+                          B n=0 (аз)
+   CONT, жалғасу with    n=468 win 43% net +0.135±0.13
+   CONT, жалғасу against n=308 win 36% net -0.071±0.15
+   CONT, жалғасу flat    n=478 win 42% net +0.138±0.14
+
+=== ТФ 4h (бөліну 2024-12-05) ===
+ k=1.200  D  n=219   REV 52% ACC 47% | FADE -0.079±0.18 | CONT(n101) win 54% +0.518±0.31
+         H  n=231   REV 47% ACC 51% | FADE -0.151±0.17 | CONT(n117) win 38% +0.157±0.29
+         B  n=446   REV 46% ACC 54% | FADE -0.187±0.12 | CONT(n237) win 41% +0.135±0.19
+ k=1.414◀ D  n=178   REV 48% ACC 52% | FADE -0.197±0.19 | CONT(n91) win 58% +0.580±0.32
+         H  n=192   REV 53% ACC 45% | FADE -0.040±0.19 | CONT(n84) win 48% +0.413±0.35
+         B  n=373   REV 52% ACC 48% | FADE -0.090±0.13 | CONT(n177) win 36% +0.050±0.23
+ k=1.600  D  n=147   REV 48% ACC 51% | FADE -0.137±0.21 | CONT(n73) win 53% +0.451±0.35
+         H  n=156   REV 58% ACC 42% | FADE +0.093±0.21 | CONT(n64) win 58% +0.622±0.39
+         B  n=310   REV 53% ACC 46% | FADE -0.143±0.14 | CONT(n142) win 37% -0.010±0.23
+ k=1.800  D  n=125   REV 48% ACC 51% | FADE -0.289±0.21 | CONT(n63) win 62% +0.627±0.37
+         H  n=125   REV 53% ACC 47% | FADE -0.125±0.23 | CONT(n57) win 51% +0.413±0.40
+         B  n=258   REV 61% ACC 39% | FADE -0.016±0.16 | CONT(n98) win 45% +0.184±0.29
+ k=2.000  D  n=109   REV 45% ACC 55% | FADE -0.446±0.21 | CONT(n58) win 52% +0.315±0.37
+         H  n=101   REV 52% ACC 46% | FADE -0.224±0.24 | CONT(n45) win 53% +0.610±0.49
+         B  n=221   REV 59% ACC 41% | FADE -0.099±0.17 | CONT(n87) win 39% -0.052±0.28
+ k=2.200  D  n=97    REV 55% ACC 45% | FADE -0.153±0.26 | CONT(n42) win 48% +0.217±0.45
+         H  n=89    REV 52% ACC 48% | FADE -0.226±0.26 | CONT(n43) win 44% +0.218±0.46
+         B  n=180   REV 61% ACC 39% | FADE -0.171±0.18 | CONT(n68) win 41% +0.092±0.34
+ k=2.600  D  n=75    REV 59% ACC 41% | FADE -0.161±0.29 | CONT(n31) win 48% +0.218±0.54
+         H  n=65    REV 62% ACC 38% | FADE -0.104±0.32 | CONT(n25) win 48% +0.510±0.67
+         B  n=138   REV 64% ACC 36% | FADE -0.008±0.22 | CONT(n49) win 53% +0.312±0.39
+  -- k=1.414 контекст бойынша
+   үлкен ТФ (1d) зонасымен беттесті A n=47    REV 51% ACC 49% | FADE -0.066±0.38 | CONT(n23) win 52% +0.666±0.74
+                          B n=63    REV 49% ACC 51% | FADE -0.085±0.33 | CONT(n32) win 44% +0.127±0.51
+   беттеспеді             A n=323   REV 50% ACC 48% | FADE -0.122±0.14 | CONT(n152) win 53% +0.474±0.25
+                          B n=310   REV 53% ACC 47% | FADE -0.091±0.15 | CONT(n145) win 34% +0.033±0.25
+   FADE трендпен          A n=70    REV 61% ACC 37% | FADE +0.004±0.32 | CONT(n26) win 38% -0.000±0.56
+                          B n=68    REV 69% ACC 31% | FADE +0.196±0.33 | CONT(n21) win 19% -0.644±0.36
+   FADE тренд қарсы       A n=163   REV 48% ACC 51% | FADE -0.196±0.20 | CONT(n83) win 60% +0.738±0.34
+                          B n=164   REV 46% ACC 54% | FADE -0.152±0.20 | CONT(n89) win 37% +0.117±0.33
+   тренд жоқ              A n=137   REV 48% ACC 51% | FADE -0.080±0.22 | CONT(n66) win 50% +0.397±0.38
+                          B n=141   REV 52% ACC 48% | FADE -0.154±0.21 | CONT(n67) win 40% +0.178±0.38
+   аяқ <6 ATR             A n=274   REV 51% ACC 48% | FADE -0.157±0.15 | CONT(n128) win 53% +0.490±0.27
+                          B n=279   REV 56% ACC 44% | FADE -0.111±0.15 | CONT(n122) win 34% -0.055±0.25
+   аяқ 6–12 ATR           A n=96    REV 48% ACC 49% | FADE +0.006±0.27 | CONT(n47) win 53% +0.527±0.46
+                          B n=94    REV 41% ACC 59% | FADE -0.027±0.27 | CONT(n55) win 40% +0.283±0.46
+   аяқ ≥12 ATR            A n=0 (аз)
+                          B n=0 (аз)
+   CONT, жалғасу with    n=172 win 48% net +0.417±0.24
+   CONT, жалғасу against n=47 win 30% net -0.288±0.36
+   CONT, жалғасу flat    n=133 win 45% net +0.287±0.27
+
+=== ТФ 1d (бөліну 2022-05-05) ===
+ k=1.200  D  n=71    REV 35% ACC 65% | FADE -0.372±0.28 | CONT(n46) win 59% +0.895±0.51
+         H  n=73    REV 40% ACC 59% | FADE -0.223±0.29 | CONT(n41) win 39% +0.157±0.48
+         B  n=115   REV 33% ACC 66% | FADE -0.292±0.22 | CONT(n76) win 51% +0.461±0.34
+ k=1.414◀ D  n=61    REV 43% ACC 57% | FADE -0.318±0.31 | CONT(n34) win 56% +0.622±0.55
+         H  n=65    REV 40% ACC 58% | FADE -0.309±0.29 | CONT(n38) win 50% +0.463±0.50
+         B  n=97    REV 37% ACC 61% | FADE -0.442±0.22 | CONT(n58) win 55% +0.833±0.44
+ k=1.600  D  n=54    REV 41% ACC 59% | FADE -0.443±0.30 | CONT(n31) win 55% +0.662±0.60
+         H  n=59    REV 53% ACC 47% | FADE -0.158±0.33 | CONT(n28) win 61% +0.811±0.60
+         B  n=89    REV 44% ACC 56% | FADE -0.295±0.25 | CONT(n48) win 50% +0.369±0.43
+ k=1.800  D  n=51    REV 41% ACC 59% | FADE -0.250±0.34 | CONT(n28) win 50% +0.225±0.49
+         H  n=50    REV 42% ACC 58% | FADE -0.398±0.32 | CONT(n29) win 45% +0.335±0.60
+         B  n=83    REV 39% ACC 60% | FADE -0.558±0.22 | CONT(n50) win 46% +0.007±0.33
+ k=2.000  D  n=48    REV 33% ACC 67% | FADE -0.485±0.31 | CONT(n31) win 48% +0.194±0.48
+         H  n=45    REV 51% ACC 49% | FADE -0.145±0.38 | CONT(n22) win 55% +0.685±0.71
+         B  n=79    REV 46% ACC 52% | FADE -0.224±0.27 | CONT(n41) win 41% -0.097±0.35
+ k=2.200  D  n=41    REV 41% ACC 59% | FADE -0.412±0.35 | CONT(n23) win 48% -0.057±0.49
+         H  n=40    REV 55% ACC 45% | FADE -0.179±0.40 | CONT(n18) win 50% +0.267±0.69
+         B  n=70    REV 63% ACC 31% | FADE -0.231±0.28 | CONT(n22) win 41% +0.004±0.56
+ k=2.600  D  n=36    REV 50% ACC 50% | FADE -0.188±0.41 | CONT(n18) win 56% +0.203±0.61
+         H  n=31    REV 35% ACC 65% | FADE -0.487±0.38 | CONT(n20) win 45% +0.189±0.63
+         B  n=54    REV 61% ACC 39% | FADE -0.318±0.31 | CONT(n21) win 33% -0.178±0.57
+  -- k=1.414 контекст бойынша
+   FADE трендпен          A n=0 (аз)
+                          B n=2 (аз)
+   FADE тренд қарсы       A n=89    REV 38% ACC 61% | FADE -0.308±0.25 | CONT(n54) win 52% +0.524±0.43
+                          B n=63    REV 37% ACC 60% | FADE -0.439±0.27 | CONT(n37) win 51% +0.771±0.57
+   тренд жоқ              A n=37    REV 49% ACC 51% | FADE -0.328±0.39 | CONT(n18) win 56% +0.580±0.74
+                          B n=32    REV 34% ACC 66% | FADE -0.414±0.39 | CONT(n21) win 62% +0.942±0.68
+   аяқ <6 ATR             A n=88    REV 45% ACC 55% | FADE -0.248±0.26 | CONT(n47) win 57% +0.607±0.43
+                          B n=74    REV 42% ACC 57% | FADE -0.401±0.26 | CONT(n42) win 62% +1.072±0.50
+   аяқ 6–12 ATR           A n=38    REV 32% ACC 66% | FADE -0.466±0.35 | CONT(n25) win 44% +0.408±0.68
+                          B n=23    REV 22% ACC 74% | FADE -0.575±0.40 | CONT(n16) win 38% +0.205±0.83
+   аяқ ≥12 ATR            A n=0 (аз)
+                          B n=0 (аз)
+   CONT, жалғасу with    n=91 win 52% net +0.625±0.34
+   CONT, жалғасу against n=0 –
+   CONT, жалғасу flat    n=39 win 59% net +0.775±0.50
