@@ -1,4 +1,4 @@
-name: Зерттеу (баға құрылымы: BTC/ETH синхрондығы, FVG, sweep, уақыт)
+name: "Зерттеу — баға құрылымы (BTC/ETH синхрондығы, FVG, sweep, уақыт)"
 
 on:
   workflow_dispatch:
