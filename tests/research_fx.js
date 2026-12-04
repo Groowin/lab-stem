@@ -62,13 +62,13 @@ function event(c, atr, g, k) {
   if (jA >= 0 && jA + 1 < n) {
     const u0 = uo(c[jA + 1], g), sl = k - BUF * a / L, tp = k + CONT_T;
     if (u0 < tp && u0 > sl) {
-      const risk = u0 - sl, rew = tp - u0, rr = rew / risk, l2 = Math.min(n - 1, jA + H); let r = null;
+      const risk = u0 - sl, rew = tp - u0, rr = rew / risk, l2 = Math.min(n - 1, jA + H); let r = null, xj = l2;
       for (let j = jA + 1; j <= l2; j++) {
-        if (ub(c[j], g) <= sl) { r = -1; break; }
-        if (uf(c[j], g) >= tp) { r = rr; break; }
+        if (ub(c[j], g) <= sl) { r = -1; xj = j; break; }
+        if (uf(c[j], g) >= tp) { r = rr; xj = j; break; }
       }
       if (r === null) r = (uc(c[l2], g) - u0) / risk;
-      cont = { r, net: r - 2 * bps / 1e4 * px / (risk * L), win: r > 0 };
+      cont = { r, net: r - 2 * bps / 1e4 * px / (risk * L), win: r > 0, t0: c[jA + 1].time, t1: c[xj].time, d: g.d };
     }
   }
   return { t, time: c[t].time, k, cls, fade, cont, price: px };
@@ -91,6 +91,7 @@ function bigZones(c, atr, dur) {
   });
 }
 
+function main() {
 const ev = [];                                                // {grp, tf, sym, k, ...}
 for (const tf of TFS) for (const [grp, syms] of [['A', SA], ['B', SB]]) for (const sym of syms) {
   const c = load(sym, tf); if (!c) continue;
@@ -140,3 +141,6 @@ for (const tf of TFS) {
   const cs = base.filter(e => e.cls === 'ACC' && e.cont);
   for (const al of ['with', 'against', 'flat']) { const g = cs.filter(e => e.contAl === al), x = g.map(e => e.cont.net); console.log(`   CONT, жалғасу ${al.padEnd(7)} n=${g.length} ${x.length >= 15 ? 'win ' + (g.filter(e => e.cont.win).length / g.length * 100).toFixed(0) + '% net ' + sg(mean(x)) + '±' + ci(x).toFixed(2) : '–'}`); }
 }
+}
+if (require.main === module) main();
+module.exports = { legs, event, dailyTrend, load, E };
