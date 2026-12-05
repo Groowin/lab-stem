@@ -34,7 +34,7 @@ def main():
             if not np.allclose(full[:k], np.concatenate([part])[:k], atol=1e-12):
                 bad += 1; print("LOOK-AHEAD:", name, k)
     # 2) кездейсоқ серуен (drift=0): орташа Sharpe нөлге жақын, комиссиядан кейін оң болмауы керек
-    for name in ("EMA 50/200", "Тренд ансамблі (3)", "TS моментум (ансамбль)", "Donchian (ансамбль)"):
+    for name in ("EMA 50/200", "Тренд ансамблі (3)", "Тренд (3) + vol", "TS моментум (ансамбль)", "Donchian (ансамбль)"):
         s = [bt.sharpe(bt.run(synth(1800, sd), name, 10, 0.25, 2.0, 0.2)[0]) for sd in range(40)]
         m, se = float(np.nanmean(s)), float(np.nanstd(s) / np.sqrt(len(s)))
         print(f"кездейсоқ серуен, {name}: орташа Sharpe {m:+.2f} ± {se:.2f}")
@@ -42,7 +42,7 @@ def main():
             bad += 1; print("ЖАЛҒАН EDGE:", name)
     # 3) күшті тренд: тренд стратегиялары оң нәтиже беруі керек (құбыр жұмыс істейтінін көрсетеді)
     d = synth(1800, 5, drift=0.002, vol=0.025)
-    for name in ("Тренд ансамблі (3)", "TS моментум (ансамбль)", "Donchian (ансамбль)"):
+    for name in ("Тренд ансамблі (3)", "Тренд (3) + vol", "TS моментум (ансамбль)", "Donchian (ансамбль)"):
         if bt.sharpe(bt.run(d, name, 10, 0.25, 2.0, 0.2)[0]) <= 0.5:
             bad += 1; print("ТРЕНДТЕ ОҢ ЕМЕС:", name)
     print("барлығы жақсы" if not bad else f"{bad} ҚАТЕ")

@@ -91,6 +91,7 @@ def raw_hold(d):
 STRATS = {  # атауы: (сигнал функциясы, волатильдік бойынша өлшемдеу керек пе)
     "Buy & hold": (raw_hold, False),
     "Тренд ансамблі (3)": (raw_trend3, False),
+    "Тренд (3) + vol": (raw_trend3, True),
     "EMA 50/200": (raw_ema, False),
     "TS моментум (ансамбль)": (raw_tsmom, True),
     "Donchian (ансамбль)": (raw_donchian, True),

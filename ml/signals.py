@@ -1,7 +1,7 @@
 """Бүгінгі сигналдар және веб-бетке арналған нәтиже файлы (data/results.json).
 
 Қолдану:
-    python fetch_data.py --symbols BTCUSDT ETHUSDT SOLUSDT BNBUSDT --tfs 1d --days 3000
+    python fetch_data.py --symbols BTCUSDT ETHUSDT SOLUSDT BNBUSDT XRPUSDT ADAUSDT DOGEUSDT AVAXUSDT LINKUSDT LTCUSDT --tfs 1d --days 3000
     python ml/signals.py
 
 Стратегиялар backtest.py-мен бірдей (параметрлері әдебиеттен, тарихқа қарап таңдалмаған).
@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import backtest as bt  # noqa: E402
 import engine as eng  # noqa: E402
 
-SHOW = ["Buy & hold", "Тренд ансамблі (3)", "TS моментум (ансамбль)", "Donchian (ансамбль)"]
+SHOW = ["Buy & hold", "Тренд ансамблі (3)", "Тренд (3) + vol", "TS моментум (ансамбль)", "Donchian (ансамбль)"]
 SIGNAL_STRATS = SHOW[1:]
 
 
@@ -101,15 +101,16 @@ def main(argv=None):
             _, eq, dd = curves(runs[sym][n][0])
             symres["curves"][n] = {"equity": eq, "dd": dd}
         res["symbols"][sym] = symres
-        print(f"{sym}: {symres['last']} жабылу {c[-1]:g}  |  " + "  ".join(f"{n.split()[0]} {sig[n]['exposure'] * 100:.0f}%" for n in SIGNAL_STRATS))
+        print(f"{sym}: {symres['last']} жабылу {c[-1]:g}  |  " + "  ".join(f"{n[:12]} {sig[n]['exposure'] * 100:.0f}%" for n in SIGNAL_STRATS))
 
     if len(runs) > 1:
         port = {"metrics": {}, "curves": {}, "signals": {}}
         for n in SHOW:
-            rets = pd.concat([runs[s][n][0] for s in runs], axis=1).dropna(how="all").fillna(0.0)
-            hl = pd.concat([runs[s][n][1] for s in runs], axis=1).reindex(rets.index).fillna(0.0)
-            net = rets.mean(axis=1)
-            port["metrics"][n] = bt.metrics(net, hl.mean(axis=1), float(np.mean([runs[s][n][2] for s in runs])))
+            # тең салмақ: әр күні тізімде бар (деректі) монеталар бойынша орташа; әлі листингке шықпаған монета кэш емес, қатыспайды
+            rets = pd.concat([runs[s][n][0] for s in runs], axis=1, sort=True).dropna(how="all")
+            hl = pd.concat([runs[s][n][1] for s in runs], axis=1, sort=True).reindex(rets.index)
+            net = rets.mean(axis=1, skipna=True)
+            port["metrics"][n] = bt.metrics(net, hl.mean(axis=1, skipna=True).fillna(0.0), float(np.mean([runs[s][n][2] for s in runs])))
             dates, eq, dd = curves(net)
             port["curves"]["dates"] = dates
             port["curves"][n] = {"equity": eq, "dd": dd}

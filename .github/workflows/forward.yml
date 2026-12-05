@@ -31,7 +31,9 @@ jobs:
       - name: Дерек (Binance)
         run: |
           S="BTCUSDT ETHUSDT SOLUSDT BNBUSDT"
-          python fetch_data.py --symbols $S --tfs 4h --days 600
+          S10="$S XRPUSDT ADAUSDT DOGEUSDT AVAXUSDT LINKUSDT LTCUSDT"
+          python fetch_data.py --symbols $S10 --tfs 1d --days 900
+          python fetch_data.py --symbols $S10 --tfs 4h --days 600
           python fetch_data.py --symbols $S --tfs 1h --days 330
       - name: Журналды жаңарту
         run: node tools/forward.js data /tmp/fl/log.json

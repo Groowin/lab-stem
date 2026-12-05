@@ -30,7 +30,8 @@ jobs:
       - name: Binance-тен күндік дерек жүктеу
         run: |
           S="BTCUSDT ETHUSDT SOLUSDT BNBUSDT"
-          python fetch_data.py --symbols $S --tfs 1d  --days 3000
+          S10="$S XRPUSDT ADAUSDT DOGEUSDT AVAXUSDT LINKUSDT LTCUSDT"
+          python fetch_data.py --symbols $S10 --tfs 1d  --days 3000
           python fetch_data.py --symbols $S --tfs 4h  --days 1000
           python fetch_data.py --symbols $S --tfs 1h  --days 400
           python fetch_data.py --symbols $S --tfs 15m --days 90
@@ -42,6 +43,8 @@ jobs:
           node tests/test_newmodels.js
           node tests/test_tools.js
           node tests/test_exits.js
+          node tests/test_fxc.js
+          node tests/test_forward_fxc.js
       - name: Бүгінгі сигналдар мен нәтиже
         run: python ml/signals.py
       - name: Сайтты жинау

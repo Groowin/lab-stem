@@ -72,10 +72,12 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
 
   <h2>Бүгінгі сигнал</h2>
   <div class="wrap"><table id="sigTable" aria-label="Бүгінгі сигналдар">
-    <thead><tr><th>Актив</th><th>Баға</th><th>1 күн</th><th>Тренд ансамблі</th><th>Donchian</th><th>TS моментум</th></tr></thead>
+    <thead><tr><th>Актив</th><th>Баға</th><th>1 күн</th><th>Тренд + vol</th><th>Тренд ансамблі</th><th>Donchian</th><th>TS моментум</th></tr></thead>
     <tbody></tbody>
   </table></div>
   <p class="hint">Көрсеткіш алдыңғы күнмен салыстырылады: ▲ позицияны көтеру, ▼ азайту. Позиция өлшемі тек сигнал ауысқанда немесе есептік мән 20%-дан артық өзгергенде қайта қаралады, сондықтан көп күн бойы өзгермей тұруы қалыпты.</p>
+  <p class="hint"><b>Тренд + vol</b> — сол тренд сигналы, бірақ әр монетаның позициясы оның соңғы 90 күндік волатильдігіне кері пропорционал (мақсатты тәуекел 25%/жыл, шегі 2×). Тыныш монета көбірек, құбылмалы монета азырақ салмақ алады, 10 монета тең бөлінеді. Бұл бетте салмақтар ғана жаңарады: пайда кепілі жоқ.</p>
+  <p class="hint"><b>Адал ескерту.</b> Зерттеуде (10 монета, 2017–2026, комиссия 10 bps, монета бойынша vol 30%/шегі 1.5×) тренд+vol Buy&amp;Hold-пен салыстырғанда: максималды просадка −20% (B&amp;H −79%), Sharpe 1.30 (B&amp;H 0.94), бірақ табыс жылына ~20% (B&amp;H ~52%). Sharpe сенім аралықтары қабаттасады, сондықтан артықшылық «дәлелденген» емес. Екінші жартыда (2022-10-26-дан) Sharpe 0.81 (B&amp;H 0.49), яғни төмендеген, бірақ B&amp;H-тан жоғары. Тізімде бүгін тірі қалған монеталар ғана (survivorship bias), нәтиже шынайыдан оптимистік. Spot-та үлес 100%-бен шектеледі. Мақсаты: ақшаны аз құлдыратып ұстау, жылдам баю емес.</p>
   <p class="hint"><b>Тренд ансамблі</b> — Donchian, моментум және EMA сигналдарының орташасы (0–100%). Зерттеуде ол Buy&amp;Hold-тан көп табыс бермейді, бірақ ең үлкен просадканы шамамен екі есе азайтады (BTC+ETH: −76% → −47%). Табыс уәдесі емес, тәуекелді басқару құралы.</p>
 
   <h2>Портфель калькуляторы</h2>
@@ -130,7 +132,7 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
 (function () {
   'use strict';
   var $ = function (s) { return document.querySelector(s); };
-  var NAMES = { 'Buy & hold': 'Buy & hold', 'Тренд ансамблі (3)': 'Тренд ансамблі', 'TS моментум (ансамбль)': 'TS моментум', 'Donchian (ансамбль)': 'Donchian' };
+  var NAMES = { 'Buy & hold': 'Buy & hold', 'Тренд ансамблі (3)': 'Тренд ансамблі', 'Тренд (3) + vol': 'Тренд + vol', 'TS моментум (ансамбль)': 'TS моментум', 'Donchian (ансамбль)': 'Donchian' };
   var THEMES = {
     light:{page:'#F3F4F6',panel:'#FFFFFF',chart:'#FFFFFF',ink:'#131722',muted:'#6B7280',line:'#E1E4EA',grid:'#EEF0F4',up:'#16A34A',down:'#DC2626',accent:'#2962FF'},
     dark:{page:'#0A0B0E',panel:'#111317',chart:'#000000',ink:'#E6E8EC',muted:'#8B909A',line:'#23262E',grid:'#1B1E26',up:'#22C55E',down:'#EF4444',accent:'#4C7DFF'}
@@ -141,7 +143,7 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
   Object.keys(T).forEach(function (k) { document.documentElement.style.setProperty('--' + k, T[k]); });
   var dark = theme === 'dark';
   document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-  var COLORS = { 'Buy & hold': T.muted, 'Тренд ансамблі (3)': T.ink, 'TS моментум (ансамбль)': T.up, 'Donchian (ансамбль)': T.accent };
+  var COLORS = { 'Buy & hold': T.muted, 'Тренд ансамблі (3)': T.ink, 'Тренд (3) + vol': dark ? '#F59E0B' : '#B45309', 'TS моментум (ансамбль)': T.up, 'Donchian (ансамбль)': T.accent };
 
   var pct = function (x, d) { return x === null || x === undefined ? '–' : (x * 100).toFixed(d === undefined ? 0 : d) + '%'; };
   var num = function (x, d) { return x === null || x === undefined ? '–' : x.toFixed(d === undefined ? 2 : d); };
@@ -155,7 +157,7 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
   function init(R) {
     $('#upd').textContent = 'Жаңартылды: ' + R.updated;
     $('#cost').textContent = R.params.cost_bps;
-    var syms = Object.keys(R.symbols), S = ['Тренд ансамблі (3)', 'TS моментум (ансамбль)', 'Donchian (ансамбль)'];
+    var syms = Object.keys(R.symbols), S = ['Тренд (3) + vol', 'Тренд ансамблі (3)', 'Donchian (ансамбль)', 'TS моментум (ансамбль)'];
 
     // ---- бүгінгі сигнал
     function cell(sg) {
@@ -167,9 +169,9 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
       var x = R.symbols[k];
       var ch = x.change_1d;
       return '<tr><td>' + k.replace('USDT', '') + '</td><td>' + x.close.toLocaleString('en-US', { maximumFractionDigits: x.close >= 100 ? 1 : 4 }) +
-        '</td><td class="' + (ch >= 0 ? 'up' : 'down') + '">' + (ch >= 0 ? '+' : '−') + Math.abs(ch * 100).toFixed(1) + '%</td><td>' + cell(x.signals[S[0]]) + '</td><td>' + cell(x.signals[S[2]]) + '</td><td>' + cell(x.signals[S[1]]) + '</td></tr>';
+        '</td><td class="' + (ch >= 0 ? 'up' : 'down') + '">' + (ch >= 0 ? '+' : '−') + Math.abs(ch * 100).toFixed(1) + '%</td>' + S.map(function (n) { return '<td>' + cell(x.signals[n]) + '</td>'; }).join('') + '</tr>';
     });
-    if (R.portfolio) rows.push('<tr class="total"><td>Портфель (тең салмақ)</td><td></td><td></td><td>' + cell(R.portfolio.signals[S[0]]) + '</td><td>' + cell(R.portfolio.signals[S[2]]) + '</td><td>' + cell(R.portfolio.signals[S[1]]) + '</td></tr>');
+    if (R.portfolio) rows.push('<tr class="total"><td>Портфель (тең салмақ)</td><td></td><td></td>' + S.map(function (n) { return '<td>' + cell(R.portfolio.signals[n]) + '</td>'; }).join('') + '</tr>');
     $('#sigTable tbody').innerHTML = rows.join('');
 
     // ---- портфель калькуляторы
@@ -246,7 +248,7 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
 (function () {
   'use strict';
   var URL_LOG = 'https://raw.githubusercontent.com/Groowin/lab-stem/forward-log/log.json';
-  var MN = { 'A+': 'A+ үміткер (MSNR 4h)', FZ: 'FZ үміткер (Fib 141–161, 4h)', ict: 'ICT', ifvg: 'IFVG', ob: 'Order block', turtle: 'Turtle soup', bpr: 'BPR', sb: 'Silver Bullet', snr: 'MSNR' }, ST = { pending: 'күтуде', open: 'ашық', win: 'тейк', loss: 'стоп', timeout: 'уақыт', cancelled: 'күшін жойды' };
+  var MN = { 'A+': 'A+ үміткер (MSNR 4h)', FZ: 'FZ үміткер (Fib 141–161, 4h)', FXC: 'FXC үміткер (141–161 закрепление, тренд, 4h/1d)', ict: 'ICT', ifvg: 'IFVG', ob: 'Order block', turtle: 'Turtle soup', bpr: 'BPR', sb: 'Silver Bullet', snr: 'MSNR' }, ST = { pending: 'күтуде', open: 'ашық', win: 'тейк', loss: 'стоп', timeout: 'уақыт', cancelled: 'күшін жойды' };
   var BPS = 12;
   var q = function (s) { return document.querySelector(s); };
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
