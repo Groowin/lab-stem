@@ -4,17 +4,18 @@
 const fs = require('fs'), https = require('https');
 
 function fmt(p) { if (p === null || p === undefined) return '—'; const a = Math.abs(p); return a >= 1000 ? p.toFixed(1) : a >= 1 ? p.toFixed(3) : p.toPrecision(4); }
-function pick(log, models) {
+function pick(log, models) {          // жаңа сетаптар; портфель лимитінен өтпегендері бөлек (taken === false)
   const set = new Set(models);
   return (log.items || []).filter(x => x.seen_at === log.updated && set.has(x.model) && x.status !== 'cancelled');
 }
-function format(items) {
+function format(all) {
+  const items = all.filter(x => x.taken !== false), skipped = all.length - items.length;
   const lines = ['🔔 Жаңа сетап (forward-тест үміткері)'];
   for (const x of items) {
     const entry = x.entry !== null && x.entry !== undefined ? fmt(x.entry) : 'келесі шам ашылуында';
     lines.push(`${x.model} · ${x.symbol} ${x.tf} · ${x.dir === 'long' ? 'LONG' : 'SHORT'}\n  кіру ${entry} · SL ${fmt(x.sl)} · TP ${fmt(x.tp)} · RR ${x.rr ? x.rr.toFixed(1) : '—'} · тәуекел ${(x.risk_pct * 100).toFixed(1)}%`);
   }
-  if (items.length > 3) lines.push('Назар: сетаптар бір нарық қозғалысынан шыққан, олар бір-бірімен тәуелді (бір мәміле сияқты).');
+  if (skipped) lines.push(`Тағы ${skipped} сетап портфель лимитінен (бір бағытта ≤3, жалпы ≤4 ашық, 0.5% тәуекел/мәміле) өткізілді: олар бір нарық қозғалысынан шыққан, бір мәміле сияқты.`);
   lines.push('Бұл кеңес емес: стратегияның пайдасы әлі дәлелденбеген, нәтиже forward-логта жиналып жатыр.');
   return lines.join('\n');
 }
@@ -30,8 +31,8 @@ function send(token, chat, text) {
 async function main() {
   const file = process.argv[2] || 'data/forward_log.json', models = (process.env.NOTIFY_MODELS || 'A+,FZ,FXC').split(',');
   const log = JSON.parse(fs.readFileSync(file, 'utf8')), items = pick(log, models);
-  if (!items.length) { console.log('Жаңа сетап жоқ — хабарлама жіберілмейді.'); return; }
-  const text = format(items.slice(0, 12)), token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
+  if (!items.some(x => x.taken !== false)) { console.log('Жаңа сетап жоқ — хабарлама жіберілмейді.'); return; }
+  const text = format(items), token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
   console.log(text);
   if (!token || !chat) { console.log('\nTelegram бапталмаған (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID жоқ) — жіберілмеді.'); return; }
   await send(token, chat, text); console.log('Telegram-ға жіберілді.');

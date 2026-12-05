@@ -2,7 +2,7 @@
 // Қолдану: node tools/forward.js <dataDir> <logFile>
 // Тек жаңа (соңғы 2 шамдағы) және әлі толмаған сетаптар жазылады, сондықтан нәтиже алдын ала белгісіз.
 const fs = require('fs'), path = require('path');
-const E = require('../js/engine.js'), C = require('../js/confluence.js'), FX = require('../js/fxc.js');
+const E = require('../js/engine.js'), C = require('../js/confluence.js'), FX = require('../js/fxc.js'), RISK = require('./risk.js');
 const SEC = { '1h': 3600, '4h': 14400, '1d': 86400 };
 
 /** Бір серия (символ+ТФ) үшін журналды жаңартады. c — жабылған шамдар. */
@@ -101,6 +101,7 @@ function main() {
       const r = stepFxc(log, sym, tf, tf === '1d' ? daily : E.parseCandles(fs.readFileSync(f, 'utf8')), trend, now); added += r.added; updated += r.updated;
     }
   }
+  log.portfolio = RISK.evaluate(log.items);       // портфель ережесі: бір нарық қозғалысынан шыққан сетаптар лимитпен алынады
   log.updated = now;
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(log));

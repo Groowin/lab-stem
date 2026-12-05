@@ -38,6 +38,7 @@ jobs:
       - name: Тесттер
         run: |
           python tests/test_backtest.py
+          python tests/test_market_data.py
           python tests/test_models_parity.py
           node tests/test_forward.js
           node tests/test_newmodels.js
@@ -47,6 +48,7 @@ jobs:
           node tests/test_forward_fxc.js
           node tests/test_crt.js
           node tests/test_notify.js
+          node tests/test_risk.js
       - name: Бүгінгі сигналдар мен нәтиже
         run: python ml/signals.py
       - name: Сайтты жинау

@@ -279,6 +279,7 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
     var nd = items.filter(done).length;
     q('#fwHint').textContent = 'Журнал басталды: ' + String(L.started || '').slice(0, 10) + ', жаңартылды: ' + String(L.updated || '').slice(0, 16).replace('T', ' ') + ' UTC. ' +
       'FXC сетаптары нарық бір бағытқа қозғалғанда көп монетада бірден шығады (корреляция), сондықтан тәуелсіз мәміле саны көрінгеннен аз. ' +
+      (L.portfolio ? 'Портфель ережесімен (тәуекел ' + (L.portfolio.cfg.risk * 100).toFixed(1) + '%/мәміле, ең көбі ' + L.portfolio.cfg.maxOpen + ' ашық, бір бағытта ' + L.portfolio.cfg.maxSide + ', просадка ' + (L.portfolio.cfg.ddPause * 100).toFixed(0) + '% болса ' + L.portfolio.cfg.pauseDays + ' күн үзіліс): алынды ' + L.portfolio.taken + ', өткізілді ' + (L.portfolio.skipped.cap + L.portfolio.skipped.side + L.portfolio.skipped.dd) + ', жабылған ' + L.portfolio.closed + ', капитал ' + ((L.portfolio.equity - 1) * 100).toFixed(1) + '%, макс. просадка ' + (L.portfolio.maxDD * 100).toFixed(1) + '%. ' : '') +
       (nd < 30 ? 'Жабылған мәміле ' + nd + ': 30-дан аз болса қорытынды шығаруға болмайды, кездейсоқ ауытқу басым.' : 'Net R комиссиямен (' + BPS + ' bps) есептелген. Нәтиже нөлден айқын жоғары болғанда ғана сенуге болады.');
   }).catch(function () { empty('Журнал әлі жарияланбаған немесе оқылмады. GitHub → Actions → «Forward-тест журналы» жұмысын бір рет қолмен іске қос.'); });
 })();

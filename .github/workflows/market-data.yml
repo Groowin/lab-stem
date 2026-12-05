@@ -1,0 +1,47 @@
+name: Нарық дерегін жинау (funding, OI, long/short)
+
+on:
+  schedule:
+    - cron: "37 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/market_data.py", ".github/workflows/market-data.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Бар деректі алу
+        run: |
+          mkdir -p /tmp/md
+          if git fetch -q origin market-data 2>/dev/null; then git archive origin/market-data | tar -x -C /tmp/md; fi
+          ls /tmp/md | wc -l
+      - name: Жинау
+        run: python tools/market_data.py --out /tmp/md | tee /tmp/md/report.txt
+      - name: market-data тармағына жазу (тарих сақталады)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin market-data >/dev/null 2>&1; then
+            git checkout -q --force -b market-data origin/market-data
+          else
+            git checkout -q --orphan market-data
+            git rm -rf -q .
+          fi
+          cp /tmp/md/* .
+          git add -A
+          git diff --cached --quiet || git commit -q -m "Нарық деректері $(date -u '+%F %H:%M')"
+          git push origin market-data
