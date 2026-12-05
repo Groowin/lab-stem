@@ -57,7 +57,7 @@ def features(d, fund, met):
     fd = fund.assign(day=pd.to_datetime(fund["ts_ms"], unit="ms").dt.normalize()).groupby("day")["rate"].sum()
     f["fund7"] = fd.reindex(idx).rolling(7, min_periods=5).mean().to_numpy()
     mm = met.set_index("date")
-    oi = mm["oi"].reindex(idx)
+    oi = mm["oi"].replace(0, np.nan).reindex(idx)
     f["oi7"] = np.log(oi / oi.shift(7)).to_numpy()
     f["lsp"] = mm["top_pos"].reindex(idx).to_numpy()
     f["tk"] = mm["taker"].reindex(idx).to_numpy()
@@ -157,11 +157,14 @@ def main(argv=None):
             continue
         data[sym] = d
         frames[sym] = features(d, *dv)
+        frames[sym]["trend_on"] = bt.raw_trend3(d) >= 0.5
     if len(data) < 2:
         print("Дерек аз (күндік баға + деривативтік дерек керек)")
         return 1
-    first = {k: v.dropna(subset=["lsp_p"]).index.min() for k, v in frames.items()}
-    print(f"Монеталар ({len(data)}): {', '.join(data)}; белгі перцентилі өсуші терезеде (≥{MIN_OBS} күн); белгілер бар алғашқы күн: " + ", ".join(f"{k} {v.date() if pd.notna(v) else '–'}" for k, v in first.items()))
+    print(f"Монеталар ({len(data)}): {', '.join(data)}; белгі перцентилі өсуші терезеде (≥{MIN_OBS} күн)")
+    print("Белгі қамтуы (бірінші дұрыс перцентил күні / күн саны):")
+    for k, v in frames.items():
+        print(f"  {k:<9}" + "  ".join(f"{c} {(v[c + '_p'].dropna().index.min().date() if v[c + '_p'].notna().any() else '–')}/{int(v[c + '_p'].notna().sum())}" for c in FEATS))
     for title, syms in (("БАРЛЫҒЫ", list(frames)), ("BTC+ETH", [s for s in ("BTCUSDT", "ETHUSDT") if s in frames])):
         if not syms:
             continue
@@ -171,6 +174,12 @@ def main(argv=None):
             print(f" горизонт {hl}")
             for k in FEATS:
                 event_study(sub, k, h, LABEL[k])
+    on = {s: f[f["trend_on"]] for s, f in frames.items()}
+    print("\n== Тек тренд ҚОСУЛЫ күндер (тренд ансамблі ≥ 0.5): белгі тренд үстінде қосымша ақпарат бере ме? (БАРЛЫҒЫ) ==")
+    for h, hl in (("fwd1", "1 күн"), ("fwd5", "5 күн")):
+        print(f" горизонт {hl}")
+        for k in FEATS:
+            event_study(on, k, h, LABEL[k])
     start = pd.Timestamp(a.eval_start)
     res = overlay(data, frames, a.cost_bps, a.target_vol, a.cap, a.thr, start, a.pct_cut, a.mult)
     bt.table(f"Қабаттау: тренд+vol портфелі, {len(data)} монета, {a.eval_start} бастап, комиссия {a.cost_bps:g} bps, ереже: перцентил ≥ {a.pct_cut:g} → позиция ×{a.mult:g}", res)
