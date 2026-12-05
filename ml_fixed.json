@@ -1,0 +1,52 @@
+{
+ "backend": "lightgbm",
+ "folds": 5,
+ "min_edge": 0.1,
+ "rr_median": 2.0,
+ "fee_bps": 5.0,
+ "slip_bps": 1.0,
+ "hours": null,
+ "n_setups": 3550,
+ "oos_auc": 0.5146742798190296,
+ "unfiltered": {
+  "n": 2959,
+  "winrate": 0.33491044271713416,
+  "expectancy": -0.23074999433132573,
+  "total_r": -682.7892332263929,
+  "max_dd": 701.9872487340941
+ },
+ "filtered": {
+  "n": 267,
+  "winrate": 0.36329588014981273,
+  "expectancy": -0.06561493933387977,
+  "total_r": -17.519188802145898,
+  "max_dd": 24.096678042486207
+ },
+ "random_subset_p": 0.019660113295568143,
+ "importance": {
+  "htf_1h_mom": 0.0986,
+  "retrace_atr": 0.0976,
+  "depth_atr": 0.0779,
+  "htf_1h_range_pos": 0.07,
+  "htf_1d_mom": 0.07,
+  "risk_atr": 0.0651,
+  "disp_atr": 0.0631,
+  "fvg_atr": 0.0621,
+  "atr_ratio": 0.0621,
+  "mom20": 0.0602,
+  "pd_align": 0.0493,
+  "hour": 0.0434,
+  "htf_1d_range_pos": 0.0434,
+  "sweep_dist": 0.0286,
+  "htf_1d_donch_align": 0.0247,
+  "dow": 0.0207,
+  "trend_ema": 0.0187,
+  "bars_to_mss": 0.0128,
+  "htf_1d_ema_side": 0.0108,
+  "htf_1d_ema_stack": 0.0108,
+  "htf_1h_ema_stack": 0.0069,
+  "htf_1h_ema_side": 0.003,
+  "tf_min": 0.0,
+  "rr": 0.0
+ }
+}
