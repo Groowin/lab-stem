@@ -45,6 +45,7 @@ jobs:
           node tests/test_exits.js
           node tests/test_fxc.js
           node tests/test_forward_fxc.js
+          node tests/test_crt.js
       - name: Бүгінгі сигналдар мен нәтиже
         run: python ml/signals.py
       - name: Сайтты жинау
