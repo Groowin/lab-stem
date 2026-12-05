@@ -36,7 +36,9 @@ jobs:
           python fetch_data.py --symbols $S10 --tfs 4h --days 600
           python fetch_data.py --symbols $S --tfs 1h --days 330
       - name: Журналды жаңарту
-        run: node tools/forward.js data /tmp/fl/log.json
+        run: |
+          node tools/forward.js data /tmp/fl/log.json
+          cp tools/notify.js /tmp/fl/notify.js
       - name: Журналды forward-log тармағына жазу (тарих сақталады)
         run: |
           git config user.name "github-actions[bot]"
@@ -51,3 +53,8 @@ jobs:
           git add log.json
           git diff --cached --quiet || git commit -q -m "Forward журнал $(date -u '+%F %H:%M')"
           git push origin forward-log
+      - name: Telegram хабарландыру (жаңа A+/FZ/FXC сетаптар)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node /tmp/fl/notify.js /tmp/fl/log.json
