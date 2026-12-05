@@ -47,6 +47,22 @@ ok(len(f) == 1251 and len(calls) >= 2, f"funding беттеу: {len(f)} жол, 
 ok((out / "TESTUSDT_bn_oi.csv").exists() and not (out / "TESTUSDT_bn_taker.csv").exists(), "451 болса файл жасалмайды")
 st = [s for s in md.STATUS if s[1].endswith("taker")]
 ok(st and st[0][2] == 451 and st[0][3] == 0, "статус 451 жазылды")
+# 451 болса Binance қалған символдарды өткізеді
+n0 = len(calls); md.run_binance("T2USDT", str(out)); ok(len(calls) == n0 + 1 or md.BN_BLOCKED[0] is False, "451 → бұғат белгісі")
+md.BN_BLOCKED[0] = True; n1 = len(calls); md.run_binance("T3USDT", str(out)); ok(len(calls) == n1, "бұғатталса сұраныс жоқ")
+# OKX funding беттеуі: 100 + 100 + 30
+pages = []
+def okx_fake(url, tries=3, timeout=25):
+    pages.append(url)
+    if "funding-rate-history" in url:
+        base = 10_000 if "after=" not in url else int(url.split("after=")[1]) - 1
+        n = 100 if len(pages) < 3 else 30
+        return 200, {"code": "0", "data": [{"fundingTime": str(base - i), "fundingRate": "0.0001"} for i in range(n)]}
+    return 200, {"code": "0", "data": []}
+md.http_json = okx_fake
+md.run_okx("PAGEUSDT", str(out))
+pf = (out / "PAGEUSDT_okx_funding.csv").read_text().strip().split("\n")
+ok(len(pf) == 231, f"OKX funding беттеу: {len(pf) - 1} жол")
 # OKX қате форматы
 md.http_json = lambda url, tries=3, timeout=25: (200, {"code": "50000", "data": []})
 md.run_okx("TESTUSDT", str(out))

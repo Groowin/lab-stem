@@ -18,6 +18,7 @@ SYMS = "BTCUSDT,ETHUSDT,SOLUSDT,BNBUSDT,XRPUSDT,ADAUSDT,DOGEUSDT,AVAXUSDT,LINKUS
 BN = "https://fapi.binance.com"
 OKX = "https://www.okx.com"
 STATUS = []          # (көз, endpoint, код, жол саны)
+BN_BLOCKED = [False]  # Binance fapi аймақ бойынша бұғатталса (HTTP 451), қалған сұранысты өткізіп жібереміз
 
 
 def http_json(url, tries=3, timeout=25):
@@ -108,7 +109,12 @@ def bn_hist(sym, out, path, name, header, pick):
 
 
 def run_binance(sym, out):
+    if BN_BLOCKED[0]:
+        return
     bn_funding(sym, out)
+    if STATUS and STATUS[-1][1].endswith("funding") and STATUS[-1][2] == 451:
+        BN_BLOCKED[0] = True
+        return
     bn_hist(sym, out, "/futures/data/openInterestHist", "oi", ["ts_ms", "oi", "oi_usd"], lambda x: [x["timestamp"], x["sumOpenInterest"], x["sumOpenInterestValue"]])
     bn_hist(sym, out, "/futures/data/globalLongShortAccountRatio", "ls_global", ["ts_ms", "ratio", "long", "short"], lambda x: [x["timestamp"], x["longShortRatio"], x["longAccount"], x["shortAccount"]])
     bn_hist(sym, out, "/futures/data/topLongShortAccountRatio", "ls_top_acct", ["ts_ms", "ratio", "long", "short"], lambda x: [x["timestamp"], x["longShortRatio"], x["longAccount"], x["shortAccount"]])
@@ -125,10 +131,18 @@ def okx_get(ep, q):
 
 def run_okx(sym, out):
     ccy = sym.replace("USDT", "")
-    code, d = okx_get("/api/v5/public/funding-rate-history", f"instId={ccy}-USDT-SWAP&limit=100")
-    note("okx", f"{sym} funding", code, len(d) if d else 0)
-    if d:
-        merge_csv(Path(out) / f"{sym}_okx_funding.csv", ["ts_ms", "rate", "mark"], [[x["fundingTime"], x["fundingRate"], ""] for x in d])
+    rows, after, code = [], "", 0
+    for _ in range(40):                                   # funding тарихын артқа қарай беттеу (OKX сақтаған шамада)
+        code, d = okx_get("/api/v5/public/funding-rate-history", f"instId={ccy}-USDT-SWAP&limit=100" + (f"&after={after}" if after else ""))
+        if not d:
+            break
+        rows += [[x["fundingTime"], x["fundingRate"], ""] for x in d]
+        if len(d) < 100 or str(d[-1]["fundingTime"]) == after:
+            break
+        after = str(d[-1]["fundingTime"])
+    note("okx", f"{sym} funding", code, len(rows))
+    if rows:
+        merge_csv(Path(out) / f"{sym}_okx_funding.csv", ["ts_ms", "rate", "mark"], rows)
     code, d = okx_get("/api/v5/rubik/stat/contracts/open-interest-volume", f"ccy={ccy}&period=1H")
     note("okx", f"{ccy} oi_vol", code, len(d) if d else 0)
     if d:
