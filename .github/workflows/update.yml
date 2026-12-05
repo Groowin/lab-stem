@@ -39,6 +39,7 @@ jobs:
         run: |
           python tests/test_backtest.py
           python tests/test_market_data.py
+          python tests/test_derivs.py
           python tests/test_models_parity.py
           node tests/test_forward.js
           node tests/test_newmodels.js

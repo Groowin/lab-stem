@@ -1,0 +1,55 @@
+name: "Зерттеу — деривативтер (funding, OI, long/short) тренд портфеліне"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ml/derivs.py", "ml/derivs_fetch.py", ".github/workflows/research-derivs.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-derivs
+  cancel-in-progress: true
+
+jobs:
+  derivs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Дерек (Binance баға + futures архиві)
+        run: |
+          S="BTCUSDT ETHUSDT SOLUSDT BNBUSDT XRPUSDT ADAUSDT DOGEUSDT AVAXUSDT LINKUSDT LTCUSDT"
+          python fetch_data.py --symbols $S --tfs 1d --days 3000
+          pip install -q numpy pandas
+          mkdir -p /tmp/out
+          python ml/derivs_fetch.py --out data_dv 2>&1 | tee /tmp/out/fetch.txt
+      - name: Есеп
+        run: |
+          {
+            echo "Жасалды: $(date -u '+%Y-%m-%d %H:%M UTC'), commit ${GITHUB_SHA::7}"
+            echo; echo '######## ДЕРЕК ЖҮКТЕУ ########'; cat /tmp/out/fetch.txt
+            echo; echo '################ ДЕРИВАТИВТЕР: оқиға зерттеуі + тренд портфеліне сүзгі, комиссия 10 bps ################'
+            python ml/derivs.py --cost-bps 10
+            echo; echo '################ сол, комиссия 5 bps ################'
+            python ml/derivs.py --cost-bps 5
+          } > /tmp/out/report.txt 2>&1 || true
+          tail -n 3 /tmp/out/report.txt
+      - name: Есепті research-derivs тармағына жариялау
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan research-derivs
+          git rm -rf -q .
+          cp /tmp/out/report.txt .
+          git add report.txt
+          git commit -q -m "Портфель есебі $(date -u +%F)"
+          git push --force origin research-derivs
