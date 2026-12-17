@@ -8,3 +8,4 @@ __pycache__/
 node_modules/
 data/setups.csv
 data/model.txt
+data/

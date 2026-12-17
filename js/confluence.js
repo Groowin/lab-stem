@@ -157,6 +157,7 @@
       if (hit) e.tags.push('Кластер');
       e.score = e.tags.length;
     });
+    if (opts.rawOnly) return { ents: ents.filter(function (e) { return e.score >= 0; }), atr: atr, dc: dc, mtf1: mtf1, mtf2: mtf2, smt: smt, amd: amd, lv: lv, stEv: stEv, imb: imb };
 
     /* 3) авто RR: жақын бұзылмаған қарсы ликвидтік деңгей (swing) */
     ents.forEach(function (e) {
@@ -207,5 +208,5 @@
     return out;
   }
 
-  return { detect: detect, TAGS: TAGS, TAG_HELP: TAG_HELP };
+  return { detect: detect, dayContext: dayContext, TAGS: TAGS, TAG_HELP: TAG_HELP };
 });

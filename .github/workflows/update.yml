@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["ml/**", "tests/**", "strategies.html", "index.html", "js/**", "fetch_data.py", ".github/workflows/update.yml"]
+    paths: ["ml/**", "tests/**", "strategies.html", "index.html", "css/**", "js/**", "fetch_data.py", ".github/workflows/update.yml"]
 
 permissions:
   contents: read
@@ -50,12 +50,16 @@ jobs:
           node tests/test_crt.js
           node tests/test_notify.js
           node tests/test_risk.js
+          node tests/test_brain.js
+          node tests/test_trend.js
+          python tests/test_trend_parity.py
       - name: Бүгінгі сигналдар мен нәтиже
         run: python ml/signals.py
       - name: Сайтты жинау
         run: |
           mkdir _site
-          cp -r index.html strategies.html js vendor data _site/
+          cp -r index.html strategies.html css js vendor data _site/
+          if git fetch -q origin forward-log 2>/dev/null; then git show origin/forward-log:log.json > _site/data/forward_log.json || true; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

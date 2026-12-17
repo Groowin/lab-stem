@@ -484,6 +484,7 @@
       series.setData(show(idx)); chart.priceScale('right').applyOptions({ autoScale: true }); L.prim.refresh();
       ts.setVisibleLogicalRange({ from: idx - 110, to: idx + 30 });
       L.renderLegend(c[idx], c[idx - 1]); showBar(); redraw();
+      if (L.onReplay) L.onReplay(idx);
     }
     function step(dir) {
       var c = cs(); if (!rp.on) return;
@@ -495,6 +496,7 @@
         if (rp.idx <= 20) return; rp.idx--; series.setData(show(rp.idx));
       }
       L.renderLegend(c[rp.idx], c[rp.idx - 1]); showBar(); redraw();
+      if (L.onReplay) L.onReplay(rp.idx);
       if (rp.idx >= c.length - 1) pause();
     }
     function pause() { rp.playing = false; clearInterval(rp.timer); rp.timer = null; showBar(); }
