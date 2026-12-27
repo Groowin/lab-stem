@@ -51,6 +51,7 @@ jobs:
           node tests/test_notify.js
           node tests/test_risk.js
           node tests/test_brain.js
+          node tests/test_impulse.js
           node tests/test_trend.js
           python tests/test_trend_parity.py
       - name: Бүгінгі сигналдар мен нәтиже

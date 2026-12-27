@@ -3,25 +3,26 @@
      1) Нарық контексті: күндік тренд мен bias, көп ТФ құрылымы, волатильдік режимі, сессия / PO3 / Silver Bullet терезесі, SMT (BTC↔ETH),
         premium/discount, жақын ликвид пулдары, fresh MSNR деңгейлері, тірі FVG/IFVG, белсенді 141–161 аймақтары.
      2) Кандидаттар: ICT модельдері (sweep+MSS+FVG, IFVG, OB, Turtle, BPR, Silver Bullet, MSNR, CHoCH, BOS, Displacement, Engulfing, Fib-ABCD),
-        141–161 реакциясы (менің әдісім: 0 = импульс басы, 1 = соңы, аймақ 1.414–1.618 және 2.414–2.618), FXC (аймақтан тыс закрепление → жалғасу),
+        ИМПУЛЬС (негізгі сетап, 4h: импульс + закрепление + күндік тренд, impulse.js), FXC (141–161 аймағынан тыс закрепление → жалғасу),
         CRT (үлкен ТФ диапазоны + кіші ТФ синхроны, TP1-де 50%).
      3) Шығу: ICT кандидаттарында SL/TP тұрақты 1:N емес — құрылымдық стоп, артындағы ликвид, алдағы пулдар (EQH/EQL, swing, PDH/PDL, PWH/PWL) және
-        тек өткен сетаптардан жиналған тарихи ықтималдық кестесі (exits.js, walk-forward). FXC/CRT — зерттелген өз ережелерімен.
+        тек өткен сетаптардан жиналған тарихи ықтималдық кестесі (exits.js, walk-forward). Импульс/FXC/CRT — зерттелген өз ережелерімен.
+        141–161 реакциясы (аймақтан қарсы кіру) сөндірілген: 4h-та −0.34…−0.49 ATR (reports/behavior_2026-12-27.txt).
      4) ML: онлайн логистикалық регрессия (AdaGrad). Сетап нәтижесі белгілі болған сәтте ғана үйренеді (walk-forward, look-ahead жоқ).
         Модельдің бастапқы сенімі — зерттеу нәтижесі (PRIOR, комиссиядан кейінгі R), дерек көбейген сайын ML бағасына ауысады.
      5) Баға: EV = p·RR − (1−p) − комиссия (R). Волатильдік жоғары кезде басымдық жоғары. Сыныптар: A+ / A / B / өткізу.
    Барлығы шам жабылғанда белгілі деректен есептеледі. Тест: tests/test_brain.js (префикс: болашақ шамдар өткен бағаны өзгертпейді). */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./engine.js'), require('./models.js'), require('./confluence.js'), require('./exits.js'), require('./fxc.js'), require('./crt.js'));
-  else root.ICTBrain = factory(root.ICTEngine, root.ICTModels, root.ICTConfluence, root.ICTExits, root.ICTFxc, root.ICTCrt);
-})(typeof self !== 'undefined' ? self : this, function (E, M, CF, X, FX, CRT) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./engine.js'), require('./models.js'), require('./confluence.js'), require('./exits.js'), require('./fxc.js'), require('./crt.js'), require('./impulse.js'));
+  else root.ICTBrain = factory(root.ICTEngine, root.ICTModels, root.ICTConfluence, root.ICTExits, root.ICTFxc, root.ICTCrt, root.ICTImpulse);
+})(typeof self !== 'undefined' ? self : this, function (E, M, CF, X, FX, CRT, IM) {
   'use strict';
 
-  var NAMES = { ict: 'Sweep+MSS+FVG', ifvg: 'IFVG', ob: 'Order block', turtle: 'Turtle soup', bpr: 'BPR', sb: 'Silver Bullet', snr: 'MSNR', choch: 'CHoCH',
-    bos: 'BOS', fz: 'Fib ABCD 141', disp: 'Displacement', engulf: 'Engulfing', fxc: 'FXC 141 закрепление', f141: '141–161 реакция', f241: '241–261 реакция', crt: 'CRT' };
+  var NAMES = { imp: 'Импульс', ict: 'Sweep+MSS+FVG', ifvg: 'IFVG', ob: 'Order block', turtle: 'Turtle soup', bpr: 'BPR', sb: 'Silver Bullet', snr: 'MSNR', choch: 'CHoCH',
+    bos: 'BOS', fz: 'Fib ABCD 141', disp: 'Displacement', engulf: 'Engulfing', fxc: 'FXC 141 закрепление', crt: 'CRT' };
   /* Зерттеу нәтижелері (комиссиядан кейінгі орташа R, research-* тармақтары). AI-дың бастапқы сенімі; дерек жиналған сайын әлсірейді. */
   var PRIOR = { ict: -0.15, ifvg: -0.2, ob: -0.15, turtle: -0.15, bpr: -0.15, sb: -0.1, snr: -0.1, choch: -0.15, bos: -0.1, fz: -0.1, disp: -0.1, engulf: -0.15,
-    fxc: 0.18, f141: -0.1, f241: -0.1, crt: -0.05 };
+    imp: 0.15, fxc: 0.18, crt: -0.05 };      // imp: 26 монета, 2023-07-ден кейін +0.164R (t 1.2) — төмен қарай дөңгелектелген
   var PRIOR_K = 40;                       // prior салмағы (жалған сетап саны)
   var MODELS = Object.keys(NAMES);
   var TAGS = CF.TAGS;
@@ -48,7 +49,7 @@
   function hourUTC(t) { return Math.floor((t % 86400) / 3600); }
   function session(t) { var h = hourUTC(t); return h < 7 ? 'asia' : h < 12 ? 'london' : h < 17 ? 'ny' : 'late'; }
 
-  /* ---------- 141–161 реакциясы (fade): аймаққа тиді → k-дан төмен қайта жабылды (закрепление болмады) → келесі ашылуда қарсы кіру ----------
+  /* ---------- ТЕК ЗЕРТТЕУ ҮШІН (AI қолданбайды, tests/research_behavior.js) — 141–161 реакциясы (fade): аймаққа тиді → k-дан төмен қайта жабылды (закрепление болмады) → келесі ашылуда қарсы кіру ----------
      u-координата: 0 = импульс басы (A), 1 = соңы (B), аймақ [k, k+0.204]. Стоп — аймақтың арғы шеті + 0.15 ATR, тейк — k − 0.414 (зерттеу ережесі). */
   function fadeEntries(c, atr, k, legsCache) {
     var out = [], seen = {}, n = c.length, WZ = FX.WZ;
@@ -143,7 +144,11 @@
           zone: (function () { var p1 = s.A + s.d * k * s.L, p2 = s.A + s.d * (k + FX.WZ) * s.L; return { i0: s.jA - 1, lo: Math.min(p1, p2), hi: Math.max(p1, p2) }; })(),
           leg: { A: s.A, B: s.B, k: k } });
       });
-      fadeEntries(c, atr, k, legs).forEach(function (e) { e.tags = []; cands.push(e); });
+    });
+    // Негізгі сетап: импульс + закрепление + күндік тренд. Тек 4h-та тексерілген, сондықтан басқа ТФ-те ұсынылмайды.
+    if (bs === IM.CFG.tf) IM.find(c, atr, dTrend, { legs: legs }).forEach(function (q) {
+      cands.push({ i: q.i, dir: q.d, entry: null, sl: q.sl, valid: 1, model: 'imp', hold: IM.CFG.hold, tags: [], level: q.level, swingIdx: q.g.bIdx, res: q.res,
+        leg: { A: q.g.A, B: q.g.B, aIdx: q.g.aIdx, bIdx: q.g.bIdx, k: 1 } });
     });
     // CRT: кіші ТФ ≤ 2h; үлкен ТФ: 15m/30m → 4h, 1h/2h → 1d
     var per = bs <= 1800 ? 14400 : bs <= 7200 ? 86400 : 0;
@@ -167,7 +172,7 @@
 
     /* 3) ақылды шығу кестесі (ICT модельдері үшін ортақ, walk-forward) */
     var xctx = X.prep(c), tbl = new X.Table();
-    cands.forEach(function (e) { if (!e.tpFixed && e.model !== 'crt') { var su = X.mkSetup(c, atr, e); if (su) tbl.add(su); } });
+    cands.forEach(function (e) { if (!e.tpFixed && e.model !== 'crt' && e.model !== 'imp') { var su = X.mkSetup(c, atr, e); if (su) tbl.add(su); } });
 
     /* 4) әр кандидат: шығу → нәтиже → ML бағасы (тек өткен нәтижелерден) */
     var ml = new Logit(FEAT.length), lin = new Lin(FEAT.length), sk = { n: 0, sx: 0, sy: 0, sxx: 0, syy: 0, sxy: 0 }, bk = {}, queue = [], dirty = false, setups = [], modelN = {}, modelSum = {}, id = 1;
@@ -189,7 +194,8 @@
       if (e.dir > 0 ? e.sl >= px : e.sl <= px) return;
       var sl, tp, tp1 = null, exitInfo = null, hold = e.hold || X.HOLD;
       if (e.model === 'crt') { sl = e.sl; tp = e.tp2; tp1 = e.tp1; exitInfo = { kind: 'CRT: TP1=50% диапазон, TP2=қарсы шет', stop: 'sweep экстремумы' }; }
-      else if (e.tpFixed) { sl = e.sl; tp = e.tpFixed; exitInfo = { kind: e.model === 'fxc' ? 'u = k+1.0 (2.414 / 3.414)' : 'u = k − 0.414', stop: 'аймақ артында +0.15 ATR' }; }
+      else if (e.model === 'imp') { sl = e.sl; tp = null; exitInfo = { kind: 'жоқ — ' + hold + ' шамнан кейін жабу (' + Math.round(hold * bs / 86400) + ' күн)', stop: '2 ATR' }; }
+      else if (e.tpFixed) { sl = e.sl; tp = e.tpFixed; exitInfo = { kind: 'u = k+1.0 (2.414 / 3.414)', stop: 'аймақ артында +0.15 ATR' }; }
       else {
         tbl.advance(i);
         if (tbl.n < 30) return;
@@ -198,11 +204,11 @@
         sl = ch.sl; tp = ch.tp; exitInfo = { kind: ch.kind, stop: ch.stop, pwin: ch.pwin, n: ch.n };
       }
       var risk = Math.abs(px - sl); if (!(risk > 0)) return;
-      var rr = Math.abs(tp - px) / risk, rrEff = tp1 !== null ? 0.5 * Math.abs(tp1 - px) / risk + 0.5 * rr : rr;
+      var rr = tp === null ? IM.CFG.typWin : Math.abs(tp - px) / risk, rrEff = tp1 !== null ? 0.5 * Math.abs(tp1 - px) / risk + 0.5 * rr : rr;
       var costR = 2 * bps / 1e4 / (risk / px);
       var ctxI = { trend: dTrend(c[i].time + bs), bias: intraday ? raw.dc.bias[i] : 0, mtf: raw.mtf1 && raw.mtf1[i] === raw.mtf2[i] ? raw.mtf1[i] : 0,
         volPct: pctRank(atrPct, i, 500), sess: intraday ? session(c[i].time) : 'day' };
-      var s = { id: id++, i: i, isLimit: e.entry !== null && e.model !== 'crt', valid: e.valid || 1, hold: hold, model: e.model, name: NAMES[e.model] || e.model, dir: e.dir, entry: e.entry, px: px, sl: sl, tp: tp, tp1: tp1, rr: rr, rrEff: rrEff, costR: costR,
+      var s = { id: id++, i: i, isLimit: e.entry !== null && e.model !== 'crt', valid: e.valid || 1, hold: hold, model: e.model, name: NAMES[e.model] || e.model, main: e.model === 'imp' && opts.main !== false, dir: e.dir, entry: e.entry, px: px, sl: sl, tp: tp, tp1: tp1, rr: rr, rrEff: rrEff, costR: costR,
         stopAtr: risk / a, tags: e.tags.slice(), ctx: ctxI, zone: e.zone || null, level: e.level, swingIdx: e.swingIdx, sweepIdx: e.sweepIdx, leg: e.leg || null, crt: e.crt || null, exit: exitInfo };
       // ML бағасы — тек осы сәтке дейін нәтижесі белгілі сетаптардан
       learnUpTo(i);
@@ -238,12 +244,12 @@
           if (exj !== null || done) pl = { status: r > 0.05 ? 'win' : r < -0.05 ? 'loss' : 'timeout', fill: i + 1, ex: exj !== null ? exj : end, r: r };
           else pl = { status: 'open', fill: i + 1, ex: null, r: null };
         }
-      } else pl = playOne(c, e, sl, tp, hold);
+      } else pl = e.model === 'imp' ? e.res : playOne(c, e, sl, tp, hold);
       if (!pl) return;
       s.status = pl.status; s.fillIdx = pl.fill; s.exitIdx = pl.ex; s.r = pl.r; if (pl.entry !== undefined) s.entry = pl.entry;
       if (s.entry === null) s.entry = px;
-      s.exitPrice = pl.ex !== null && pl.ex !== undefined ? (pl.status === 'win' ? tp : pl.status === 'loss' ? sl : c[pl.ex].close) : null;
-      s.net = typeof s.r === 'number' ? s.r - costR : null;
+      s.exitPrice = pl.price !== undefined ? pl.price : pl.ex !== null && pl.ex !== undefined ? (pl.status === 'win' ? tp : pl.status === 'loss' ? sl : c[pl.ex].close) : null;
+      s.net = typeof s.r === 'number' ? s.r - costR - (s.model === 'imp' ? IM.fundR(s.dir, pl.ex - pl.fill + 1, risk / px) : 0) : null;
       if (typeof s.r === 'number') { dirty = true; queue.push({ res: s.exitIdx, x: x, y: s.net > 0 ? 1 : 0, net: Math.max(-1.5, Math.min(8, s.net)), model: s.model, pred: evMl, keys: s.keys }); }
       setups.push(s);
     });
@@ -298,7 +304,7 @@
       smt: raw.smt ? { bull: !!raw.smt.bull[i], bear: !!raw.smt.bear[i] } : null,
       amd: raw.amd ? { bull: !!raw.amd.bull[i], bear: !!raw.amd.bear[i] } : null,
       sess: intraday ? session(b.time + bs) : 'day', sb: intraday && bs <= 3600 && sbWin, po3: po3, dayOpen: dOpen,
-      liqUp: up, liqDn: dn, snr: snr, imb: imb, zones: zones
+      liqUp: up, liqDn: dn, snr: snr, imb: imb, zones: zones, imp: bs === IM.CFG.tf ? IM.watch(c, legs, dTrend(b.time + bs)) : null
     };
   }
 
@@ -313,7 +319,7 @@
     w.push('Волатильдік ' + Math.round(s.ctx.volPct * 100) + '-перцентиль' + (s.ctx.volPct >= 0.7 ? ' (жоғары → басымдық)' : s.ctx.volPct <= 0.3 ? ' (төмен)' : ''));
     if (s.exit) w.push('SL: ' + s.exit.stop + ' · TP: ' + s.exit.kind + (s.exit.pwin !== undefined ? ' · тарихи win ' + Math.round(s.exit.pwin * 100) + '% (n=' + s.exit.n + ')' : ''));
     if (s.tags.length) w.push('Расталу: ' + s.tags.join(', '));
-    w.push('AI: p(win) ' + Math.round(s.p * 100) + '% · RR ' + s.rrEff.toFixed(2) + ' · EV ' + (s.ev >= 0 ? '+' : '') + s.ev.toFixed(2) + 'R (комиссиядан кейін)');
+    w.push('AI: p(win) ' + Math.round(s.p * 100) + '%' + (s.tp === null ? ' · орташа ұтыс ~' : ' · RR ') + s.rrEff.toFixed(2) + (s.tp === null ? 'R' : '') + ' · EV ' + (s.ev >= 0 ? '+' : '') + s.ev.toFixed(2) + 'R (комиссиядан кейін)');
     w.push('Тарих: осы модель+контекст ' + s.nB + ' сетап → ' + (s.est >= 0 ? '+' : '') + s.est.toFixed(2) + 'R (төменгі шек ' + (s.evLo >= 0 ? '+' : '') + s.evLo.toFixed(2) + 'R) · модель жалпы ' + (s.base >= 0 ? '+' : '') + s.base.toFixed(2) + 'R');
     w.push('ML: ' + s.mlN + ' сетаптан үйренді, сенімі ' + Math.round(s.skill * 100) + '% (болжам сапасы t=' + s.skillT.toFixed(1) + ')');
     return w;

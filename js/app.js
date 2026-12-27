@@ -24,13 +24,13 @@
   };
 
   var STORE = 'ictai.v1';
-  var state = { bg: 'dark', pal: 'tv', sym: 'BTCUSDT', tf: '1h', panel: false, tab: 'ai', ai: true, lv: true, showAll: false, onlyGood: true, smt: true, bars: 3000,
+  var state = { bg: 'dark', pal: 'tv', sym: 'BTCUSDT', tf: '4h', panel: false, tab: 'ai', ai: true, lv: true, showAll: false, onlyGood: true, smt: true, bars: 3000,
     acct: 1000, riskPct: 1, fee: 6, rr: 2, candles: [], ref: null, daily: null, res: null, sel: null, replay: false, demo: false, src: '', live: null, ctx: null };
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(STORE)) || {};
       ['bg', 'pal', 'sym', 'tf', 'panel', 'tab', 'ai', 'lv', 'showAll', 'onlyGood', 'smt', 'bars', 'acct', 'riskPct', 'fee'].forEach(function (k) { if (s[k] !== undefined) state[k] = s[k]; });
-      if (!BG[state.bg]) state.bg = 'dark'; if (!PAL[state.pal]) state.pal = 'tv'; if (TFS.indexOf(state.tf) < 0) state.tf = '1h';
+      if (!BG[state.bg]) state.bg = 'dark'; if (!PAL[state.pal]) state.pal = 'tv'; if (TFS.indexOf(state.tf) < 0) state.tf = '4h';
     } catch (e) {}
   }
   function save() { var o = {}; ['bg', 'pal', 'sym', 'tf', 'panel', 'tab', 'ai', 'lv', 'showAll', 'onlyGood', 'smt', 'bars', 'acct', 'riskPct', 'fee'].forEach(function (k) { o[k] = state[k]; }); try { localStorage.setItem(STORE, JSON.stringify(o)); } catch (e) {} }
@@ -78,10 +78,17 @@
   var prim = { _req: null, attached: function (p) { this._req = p.requestUpdate; }, detached: function () { this._req = null; }, updateAllViews: function () {}, paneViews: function () { return [viewBottom, viewTop]; }, refresh: function () { if (this._req) this._req(); } };
   series.attachPrimitive(prim);
 
+  function isTop(s) { return s.main || s.grade === 'A+' || s.grade === 'A'; }      // негізгі сетап (импульс) не A+/A
+  function lastClose() { var c = state.candles, n = state.res ? state.res.n : c.length; return c[n - 1] ? c[n - 1].close : null; }
+  function tpEdge(s) {                 // графиктегі «пайда» шеті: тейк, ал тейксіз сетапта — шығу бағасы / соңғы жабылу (пайдада болса)
+    if (s.tp !== null) return s.tp;
+    var p = s.exitPrice !== null ? s.exitPrice : s.status === 'open' ? lastClose() : null;
+    return p !== null && (p - s.entry) * s.dir > 0 ? p : s.entry;
+  }
   function visibleSetups() {
     var r = state.res; if (!r || !state.ai) return [];
     if (state.showAll) return r.setups;
-    var good = r.setups.filter(function (s) { return s.grade === 'A+' || s.grade === 'A'; }).slice(-12);   // минимал: тек соңғы 12 A+/A
+    var good = r.setups.filter(isTop).slice(-12);   // минимал: тек соңғы 12 негізгі / A+/A
     var sel = r.setups.filter(function (s) { return s.id === state.sel; })[0];
     if (sel && good.indexOf(sel) < 0) good.push(sel);
     return good;
@@ -132,7 +139,7 @@
         var al = sel ? 0.22 : 0.10;
         if (!top) {
           if (sel && s.zone) box(rect(s.zone.i0, s.i, s.zone.lo, s.zone.hi), rgba(C.accent, 0.12), rgba(C.accent, 0.6), [3, 3]);
-          box(rect(start, end, s.entry, s.tp), rgba(C.tp, pend ? 0.06 : al), rgba(C.tp, sel ? 0.9 : 0.35), pend ? [4, 3] : null);
+          box(rect(start, end, s.entry, tpEdge(s)), rgba(C.tp, pend ? 0.06 : al), rgba(C.tp, sel ? 0.9 : 0.35), pend ? [4, 3] : null);
           box(rect(start, end, s.entry, s.sl), rgba(C.sl, pend ? 0.06 : al), rgba(C.sl, sel ? 0.9 : 0.35), pend ? [4, 3] : null);
           return;
         }
@@ -142,20 +149,21 @@
         // шығу нүктесі
         if (s.exitIdx !== null && s.exitIdx !== undefined && s.exitPrice !== null) {
           var mx = X(s.exitIdx), my = Y(s.exitPrice);
-          if (mx !== null && my !== null) { ctx.beginPath(); ctx.arc(mx, my, sel ? 4.5 : 3.5, 0, 7); ctx.fillStyle = s.status === 'win' ? C.tp : s.status === 'loss' ? C.sl : C.muted; ctx.fill(); }
+          if (mx !== null && my !== null) { ctx.beginPath(); ctx.arc(mx, my, sel ? 4.5 : 3.5, 0, 7); ctx.fillStyle = s.status === 'win' || (s.main && s.net > 0) ? C.tp : s.status === 'loss' ? C.sl : C.muted; ctx.fill(); }
         }
         var ey = Y(s.entry); if (ey === null) return;
-        if (!sel) { if (xe - xs > 26) tag(s.grade, xs - sp / 2 + 2, long ? ey - 3 : ey + 13, rgba(long ? C.up : C.down, 0.9), '#fff'); return; }
+        if (!sel) { if (xe - xs > 26) tag(s.main ? 'ИМП' : s.grade, xs - sp / 2 + 2, long ? ey - 3 : ey + 13, rgba(long ? C.up : C.down, 0.9), '#fff'); return; }
         // таңдалған: толық жазулар, фибо / CRT диапазоны
         var lab = (long ? 'LONG ' : 'SHORT ') + s.name + ' · ' + s.grade + ' · EV ' + fr(s.ev) + (pend ? ' · күтуде' : s.status === 'open' ? ' · ашық' : '');
         tag(lab, xs - sp / 2, long ? ey - 4 : ey + 15, long ? C.up : C.down, '#fff');
-        var ty = Y(s.tp), sy = Y(s.sl), inside = xe + sp / 2 + 150 > W, lx = inside ? xe + sp / 2 - 4 : xe + sp / 2 + 4, la = inside ? 'right' : 'left';
-        if (ty !== null) text('TP ' + fp(s.tp) + '  ' + fr(s.rr, 1), lx, long ? ty + 12 : ty - 4, C.tp, la);
+        var ty = s.tp === null ? null : Y(s.tp), sy = Y(s.sl), inside = xe + sp / 2 + 150 > W, lx = inside ? xe + sp / 2 - 4 : xe + sp / 2 + 4, la = inside ? 'right' : 'left';
+        if (s.tp === null) text('TP жоқ: ' + s.hold + ' шамнан кейін жабу', lx, (Y(tpEdge(s)) || ey) + (long ? -6 : 14), C.muted, la);
+        else if (ty !== null) text('TP ' + fp(s.tp) + '  ' + fr(s.rr, 1), lx, long ? ty + 12 : ty - 4, C.tp, la);
         if (sy !== null) text('SL ' + fp(s.sl) + '  −1R', lx, long ? sy - 4 : sy + 12, C.sl, la);
         if (s.tp1 !== null && s.tp1 !== undefined) { var t1 = Y(s.tp1); if (t1 !== null) text('TP1 50%', lx, t1 - 3, C.tp, la); }
         if (s.leg) {
           var L = s.leg, d = L.B > L.A ? 1 : -1, Ln = Math.abs(L.B - L.A), xA = L.aIdx !== undefined ? X(L.aIdx) : xs - 120;
-          [0, 1, 1.414, 1.618, 2.414, 2.618].forEach(function (k) {
+          (s.model === 'imp' ? [0, 1, 1.204] : [0, 1, 1.414, 1.618, 2.414, 2.618]).forEach(function (k) {
             var p = L.A + d * k * Ln, y = hline(p, xA === null ? xs - 120 : xA, xe, rgba(C.accent, k === 0 || k === 1 ? 0.5 : 0.85), [2, 3]);
             if (y !== null) text(String(k), (xA === null ? xs - 120 : xA) + 2, y - 2, rgba(C.accent, 0.95));
           });
@@ -229,7 +237,7 @@
       var c = state.replay ? state.candles.slice(0, T.state().rp.idx + 1) : closedCandles(), t0 = performance.now();
       var ref = state.ref && state.smt ? state.ref : null;
       try {
-        var res = B.analyze(c, { ref: ref, daily: state.replay ? null : state.daily, bps: Number(state.fee) });
+        var res = B.analyze(c, { ref: ref, daily: state.replay ? null : state.daily, bps: Number(state.fee), main: SYMS.indexOf(state.sym) >= 0 });
         res.n = c.length; state.res = res;
         if (state.sel && !res.setups.some(function (s) { return s.id === state.sel; })) state.sel = null;
       } catch (e) { console.error(e); state.res = null; notice('AI қатесі: ' + e.message); }
@@ -245,18 +253,18 @@
   function trendWord(d) { return d > 0 ? '<span class="long">жоғары</span>' : d < 0 ? '<span class="short">төмен</span>' : 'бейтарап'; }
   function bestNow() {
     var r = state.res; if (!r || !r.setups) return null;
-    var n = r.n, act = r.setups.filter(function (s) { return actionable(s, n) && (s.grade === 'A+' || s.grade === 'A'); });
-    act.sort(function (a, b) { return b.priority - a.priority; });
+    var n = r.n, act = r.setups.filter(function (s) { return actionable(s, n) && isTop(s); });
+    act.sort(function (a, b) { return (b.main ? 1 : 0) - (a.main ? 1 : 0) || b.priority - a.priority; });
     return act[0] || null;
   }
   function renderChip() {
     var r = state.res, chip = $('#aiChip');
-    var good = r && r.setups ? r.setups.filter(function (s) { return s.grade === 'A+' || s.grade === 'A'; }).length : 0;
+    var good = r && r.setups ? r.setups.filter(isTop).length : 0;
     $('#aiN').textContent = r && r.setups ? String(good) : '…';
     if (!r || !r.ctx) { chip.hidden = true; return; }
     var b = bestNow(), cx = r.ctx;
     chip.hidden = false;
-    chip.innerHTML = b ? '<span class="grade ' + gradeCls(b.grade) + '">' + b.grade + '</span><span class="bd ' + (b.dir > 0 ? 'long' : 'short') + '">' + (b.dir > 0 ? 'LONG' : 'SHORT') + '</span> ' + esc(b.name) + ' · кіру ' + fp(b.entry) + ' · SL ' + fp(b.sl) + ' · TP ' + fp(b.tp) + ' · EV ' + fr(b.ev)
+    chip.innerHTML = b ? '<span class="grade ' + gradeCls(b.grade) + '">' + b.grade + '</span><span class="bd ' + (b.dir > 0 ? 'long' : 'short') + '">' + (b.dir > 0 ? 'LONG' : 'SHORT') + '</span> ' + esc(b.name) + ' · кіру ' + fp(b.entry) + ' · SL ' + fp(b.sl) + (b.tp === null ? ' · ' + b.hold + ' шам ұстау' : ' · TP ' + fp(b.tp)) + ' · EV ' + fr(b.ev)
       : '<span class="muted">AI:</span> қазір A-деңгейлі сетап жоқ · тренд ' + trendWord(cx.trend) + (cx.bias ? ' · bias ' + trendWord(cx.bias) : '') + ' · вол. ' + pct(cx.volPct);
     chip.onclick = function () { if (b) select(b.id, true); openPanel('ai'); };
   }
@@ -265,7 +273,7 @@
     var st = s.status, rTxt = typeof s.net === 'number' ? fr(s.net, 1) : st === 'pending' ? 'күтуде' : st === 'open' ? 'ашық' : '–';
     var c = state.replay ? state.candles : state.candles, t = c[s.i] ? stamp(c[s.i].time + (SEC[state.tf] || 0)) : '';
     return '<li data-id="' + s.id + '" aria-selected="' + (s.id === state.sel) + '"><span class="grade ' + gradeCls(s.grade) + '">' + s.grade + '</span>' +
-      '<span><b class="' + (s.dir > 0 ? 'long' : 'short') + '">' + (s.dir > 0 ? 'L' : 'S') + '</b> ' + esc(s.name) + '<br><span class="muted small">' + t + ' · RR ' + s.rrEff.toFixed(1) + ' · p ' + pct(s.p) + ' · EV ' + fr(s.ev, 2) + '</span></span>' +
+      '<span><b class="' + (s.dir > 0 ? 'long' : 'short') + '">' + (s.dir > 0 ? 'L' : 'S') + '</b> ' + esc(s.name) + '<br><span class="muted small">' + t + (s.tp === null ? ' · ' + s.hold + ' шам' : ' · RR ' + s.rrEff.toFixed(1)) + ' · p ' + pct(s.p) + ' · EV ' + fr(s.ev, 2) + '</span></span>' +
       '<span class="r ' + (typeof s.net === 'number' ? (s.net > 0 ? 'win' : 'loss') : st) + '">' + rTxt + '</span></li>';
   }
   function renderAi() {
@@ -276,21 +284,24 @@
     if (show) {
       html += '<div class="card now"><div class="hd"><span class="grade ' + gradeCls(show.grade) + '">' + show.grade + '</span>' + (show === b && !sel ? 'Қазір: ' : '') +
         '<span class="' + (show.dir > 0 ? 'long' : 'short') + '">' + (show.dir > 0 ? 'LONG' : 'SHORT') + '</span> ' + esc(show.name) + '</div>' +
-        '<dl class="kv" style="margin-top:8px"><dt>Кіру</dt><dd>' + fp(show.entry) + (show.status === 'pending' ? (show.model === 'crt' || show.model === 'fxc' || show.model.charAt(0) === 'f' ? ' (келесі ашылу)' : ' (лимит)') : '') + '</dd><dt>Стоп</dt><dd class="short">' + fp(show.sl) + '</dd>' +
-        (show.tp1 !== null ? '<dt>TP1 (50% жабу)</dt><dd class="long">' + fp(show.tp1) + '</dd>' : '') + '<dt>Тейк</dt><dd class="long">' + fp(show.tp) + '</dd><dt>RR</dt><dd>' + show.rrEff.toFixed(2) + '</dd><dt>Статус</dt><dd>' + statusWord(show) + '</dd></dl>' +
+        '<dl class="kv" style="margin-top:8px"><dt>Кіру</dt><dd>' + fp(show.entry) + (show.status === 'pending' ? (!show.isLimit ? ' (келесі ашылу)' : ' (лимит)') : '') + '</dd><dt>Стоп</dt><dd class="short">' + fp(show.sl) + '</dd>' +
+        (show.tp1 !== null ? '<dt>TP1 (50% жабу)</dt><dd class="long">' + fp(show.tp1) + '</dd>' : '') + (show.tp === null ? '<dt>Шығу</dt><dd>' + show.hold + ' шамнан кейін (' + Math.round(show.hold * r.bs / 86400) + ' күн)</dd>' : '<dt>Тейк</dt><dd class="long">' + fp(show.tp) + '</dd><dt>RR</dt><dd>' + show.rrEff.toFixed(2) + '</dd>') + '<dt>Статус</dt><dd>' + statusWord(show) + '</dd></dl>' +
+        (show.model === 'imp' ? '<p class="note">Негізгі сетап. Зерттеуде: 10 негізгі монетада 2023-07-ден кейін +0.45R/мәміле, win 36%; 16 жаңа монетада сол кезеңде 0R. Мәмілелердің үштен екісі шығынмен бітеді, пайда сирек үлкен қозғалыстан. Дәлелденген емес, forward-журналда тексеріліп жатыр.</p>' : '') +
         '<ul>' + B.explain(show).slice(1).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
     } else {
       html += '<div class="card"><div class="hd">Қазір A-деңгейлі сетап жоқ</div><ul><li>Күндік тренд ' + trendWord(cx.trend) + (cx.bias ? ', bias ' + trendWord(cx.bias) : '') + '</li>' + waitHints(cx).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
     }
     box.innerHTML = html;
-    var list = r.setups.filter(function (s) { return !state.onlyGood || s.grade === 'A+' || s.grade === 'A'; }).slice(-80).reverse();
+    var list = r.setups.filter(function (s) { return !state.onlyGood || isTop(s); }).slice(-80).reverse();
     $('#aiFilterInfo').textContent = '(' + list.length + (list.length === 80 ? '+' : '') + ')';
     $('#setList').innerHTML = list.map(setupLine).join('') || '<li class="muted">Сетап жоқ</li>';
   }
   function statusWord(s) { return { pending: 'күтуде', open: 'ашық', win: 'тейк ✓ ' + fr(s.net, 2), loss: 'стоп ✗ ' + fr(s.net, 2), timeout: 'мерзімі бітті ' + fr(s.net, 2) }[s.status] || s.status; }
   function waitHints(cx) {
     var h = [];
-    (cx.zones || []).slice(0, 2).forEach(function (z) { h.push((z.k > 2 ? '2.414–2.618' : '1.414–1.618') + ' аймағы ' + fp(z.lo) + '–' + fp(z.hi) + (z.touched ? ': тиді — реакция немесе закрепление күт' : ': баға жетсе реакция/закреплениеге қара')); });
+    if (cx.imp) h.push('Импульс триггері: 4h шам ' + fp(cx.imp.level) + (cx.imp.d > 0 ? '-тен жоғары жабылса → <span class="long">LONG</span>' : '-тен төмен жабылса → <span class="short">SHORT</span>'));
+    else if (state.tf !== '4h') h.push('Негізгі сетап (Импульс) тек 4h таймфреймінде ізделеді');
+    (cx.zones || []).slice(0, 2).forEach(function (z) { h.push((z.k > 2 ? '2.414–2.618' : '1.414–1.618') + ' аймағы ' + fp(z.lo) + '–' + fp(z.hi) + (z.touched ? ': тиді — аймақтан тыс закрепление күт' : ': баға жетсе закреплениеге қара')); });
     if (cx.liqUp && cx.liqUp[0]) h.push('Жоғарғы ликвид (BSL): ' + fp(cx.liqUp[0].p));
     if (cx.liqDn && cx.liqDn[0]) h.push('Төменгі ликвид (SSL): ' + fp(cx.liqDn[0].p));
     if (cx.sb) h.push('Silver Bullet терезесі ашық (NY уақыты)');
@@ -360,7 +371,7 @@
   }
 
   /* ---------- калькулятор ---------- */
-  function fillCalc(s) { $('#cEntry').value = +s.entry.toPrecision(8); $('#cSl').value = +s.sl.toPrecision(8); $('#cTp').value = +s.tp.toPrecision(8); $('#cTp1').value = s.tp1 !== null && s.tp1 !== undefined ? +s.tp1.toPrecision(8) : ''; }
+  function fillCalc(s) { $('#cEntry').value = +s.entry.toPrecision(8); $('#cSl').value = +s.sl.toPrecision(8); $('#cTp').value = s.tp === null ? '' : +s.tp.toPrecision(8); $('#cTp1').value = s.tp1 !== null && s.tp1 !== undefined ? +s.tp1.toPrecision(8) : ''; }
   function renderCalc() {
     var g = function (id) { var v = parseFloat($(id).value); return v === v ? v : null; };
     state.acct = g('#cBal') || 0; state.riskPct = g('#cRisk') || 0; state.fee = Number($('#cFee').value); save();
@@ -511,7 +522,8 @@
     var l = ts.coordinateToLogical(p.point.x), pr = series.coordinateToPrice(p.point.y); if (l === null || pr === null) return;
     var n = state.res.n, hit = visibleSetups().filter(function (s) {
       var st = s.fillIdx !== null && s.fillIdx !== undefined ? s.fillIdx : s.i + 1, en = s.exitIdx !== null && s.exitIdx !== undefined ? s.exitIdx : n + 4;
-      return l >= st - 0.5 && l <= en + 0.5 && pr >= Math.min(s.sl, s.tp) && pr <= Math.max(s.sl, s.tp);
+      var tg = tpEdge(s);
+      return l >= st - 0.5 && l <= en + 0.5 && pr >= Math.min(s.sl, tg) && pr <= Math.max(s.sl, tg);
     }).pop();
     if (hit) { select(hit.id); openPanel('ai'); }
   });

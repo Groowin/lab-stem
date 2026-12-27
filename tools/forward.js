@@ -3,14 +3,14 @@
 // Тек жаңа (соңғы 2 шамдағы) және әлі толмаған сетаптар жазылады, сондықтан нәтиже алдын ала белгісіз.
 const fs = require('fs'), path = require('path');
 const E = require('../js/engine.js'), C = require('../js/confluence.js'), FX = require('../js/fxc.js'), RISK = require('./risk.js');
-const BR = require('../js/brain.js'), X = require('../js/exits.js'), CRT = require('../js/crt.js'), TR = require('../js/trend.js');
+const BR = require('../js/brain.js'), X = require('../js/exits.js'), CRT = require('../js/crt.js'), TR = require('../js/trend.js'), IM = require('../js/impulse.js');
 const SEC = { '1h': 3600, '4h': 14400, '1d': 86400 };
 
 /** Бір серия (символ+ТФ) үшін журналды жаңартады. c — жабылған шамдар. */
 const APLUS = { label: 'A+', tf: '4h', opts: { rr: 2, minScore: 0, slBuf: 0.3 }, ok: t => t.model === 'snr' && t.tags.includes('Bias') && t.tags.includes('Liq') };
 // 141–161 үміткері: зерттеуде 4h/1d-та ғана әлсіз оң (n аз), сондықтан нақты уақытта бақыланады. Тек Fib 141–161 моделі, RR 3, стоп +0.5 ATR.
 const FZ = { label: 'FZ', tf: '4h', opts: { rr: 3, minScore: 0, slBuf: 0.5, perModel: true }, ok: t => t.model === 'fz' };
-const SPECIAL = ['A+', 'FZ', 'FXC', 'AI'];
+const SPECIAL = ['A+', 'FZ', 'FXC', 'AI', 'IMP'];
 const BASE = { label: null, opts: { rr: 'auto', minScore: 0 }, ok: () => true };
 
 function step(log, sym, tf, c, now, cfg) {
@@ -80,6 +80,32 @@ function stepFxc(log, sym, tf, c, trend, now) {
   return { added, updated };
 }
 
+/* ИМПУЛЬС — негізгі сетап (js/impulse.js), тек 4h, барлық күндік деректі монета. Стоп сетап пайда болған сәтте бекітіледі, тейк жоқ (tp = null),
+   48 шамнан кейін жабылады. Бір монетада бір позиция: журналда ашық/күтудегі IMP болса, жаңасы жазылмайды. */
+function stepImp(log, sym, c, trend, now) {
+  const n = c.length, tf = '4h'; let added = 0, updated = 0;
+  if (n < 250) return { added, updated };
+  const mine = log.items.filter(x => x.model === 'IMP' && x.symbol === sym);
+  for (const it of mine) {
+    if (it.status !== 'pending' && it.status !== 'open') continue;
+    const i = c.findIndex(b => b.time === it.created); if (i < 0) continue;
+    const d = it.dir === 'long' ? 1 : -1, r = IM.resolve(c, i, d, it.sl, it.hold), before = it.status;
+    it.status = r.status;
+    if (r.fill !== null) { it.entry = r.entry; it.filled = c[r.fill].time; it.risk_pct = +(Math.abs(r.entry - it.sl) / r.entry).toFixed(5); }
+    if (r.r !== null) { it.r = +r.r.toFixed(3); it.closed = c[r.ex].time; }
+    if (it.status !== before) updated++;
+  }
+  for (const s of IM.signals(c, E.atrSeries(c, 14), trend)) {
+    if (s.i < n - 2) continue;                        // тек жаңа сигнал
+    const t = c[s.i].time, dir = s.d > 0 ? 'long' : 'short', key = `${sym}|${tf}|${t}|${dir}|IMP`;
+    if (mine.some(x => x.key === key || x.status === 'pending' || x.status === 'open' || (x.closed !== null && x.closed >= t))) continue;
+    const r = IM.resolve(c, s.i, s.d, s.sl), it = { key, symbol: sym, tf, model: 'IMP', dir, created: t, seen_at: now, entry: r.fill !== null ? r.entry : null, sl: s.sl, tp: null, hold: IM.CFG.hold, rr: null,
+      risk_pct: +(Math.abs(s.ref - s.sl) / s.ref).toFixed(5), score: null, tags: ['Impulse', 'Hold', 'Trend'], status: r.status, r: r.r === null ? null : +r.r.toFixed(3),
+      filled: r.fill !== null ? c[r.fill].time : null, closed: r.ex !== null ? c[r.ex].time : null };
+    log.items.push(it); mine.push(it); added++;
+  }
+  return { added, updated };
+}
 
 /* AI (brain.js): тек A+/A сыныпты ЖАҢА сетаптар жазылады. Деңгейлер (кіру/лимит, SL, TP, TP1) сетап пайда болған сәтте бекітіледі,
    кейін resolveFixed() арқылы сол деңгейлермен бағаланады (AI кейін ойын өзгертсе де журнал өзгермейді). */
@@ -108,7 +134,7 @@ function stepAI(log, sym, tf, c, ref, daily, now) {
   if (n < 600) return { added, updated };
   const res = BR.analyze(c, { ref, daily, bps: 6 }), byKey = new Map(log.items.map(x => [x.key, x]));
   for (const s of res.setups) {
-    if (s.i < n - 2 || (s.grade !== 'A+' && s.grade !== 'A')) continue;
+    if (s.i < n - 2 || (s.grade !== 'A+' && s.grade !== 'A') || s.model === 'imp') continue;   // импульс өз журналында (IMP)
     if (s.status !== 'pending' && !(s.status === 'open' && s.fillIdx >= n - 1)) continue;
     const dir = s.dir > 0 ? 'long' : 'short', k = `${sym}|${tf}|${c[s.i].time}|${dir}|AI:${s.model}`;
     if (byKey.has(k)) continue;
@@ -176,7 +202,8 @@ function main() {
     const daily = E.parseCandles(fs.readFileSync(fd, 'utf8')), trend = FX.dailyTrend(daily);
     for (const tf of ['4h', '1d']) {
       const f = path.join(dir, `${sym}_${tf}.json`); if (!fs.existsSync(f)) continue;
-      const r = stepFxc(log, sym, tf, tf === '1d' ? daily : E.parseCandles(fs.readFileSync(f, 'utf8')), trend, now); added += r.added; updated += r.updated;
+      const c = tf === '1d' ? daily : E.parseCandles(fs.readFileSync(f, 'utf8')), r = stepFxc(log, sym, tf, c, trend, now); added += r.added; updated += r.updated;
+      if (tf === '4h') { const q = stepImp(log, sym, c, trend, now); added += q.added; updated += q.updated; }
     }
   }
   // AI: BTC/ETH (SMT жұбымен), 1h және 4h
@@ -198,4 +225,4 @@ function main() {
   console.log(`Forward: +${added} жаңа, ${updated} жаңарды. Барлығы ${log.items.length} (pending ${cnt('pending')}, open ${cnt('open')}, win ${cnt('win')}, loss ${cnt('loss')}, timeout ${cnt('timeout')}, cancelled ${cnt('cancelled')})`);
 }
 if (require.main === module) main();
-module.exports = { step, stepFxc, stepAI, stepTrend, resolveFixed, APLUS, BASE, FZ };
+module.exports = { step, stepFxc, stepImp, stepAI, stepTrend, resolveFixed, APLUS, BASE, FZ };
