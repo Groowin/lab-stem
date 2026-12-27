@@ -274,7 +274,7 @@ select { height:32px; padding:0 10px; border:1px solid var(--line); border-radiu
     var last = items.slice().sort(function (a, b) { return b.created - a.created; }).slice(0, 8);
     q('#fwLast tbody').innerHTML = last.map(function (x) {
       var st = ST[x.status] + (done(x) ? ' ' + (x.r >= 0 ? '+' : '−') + Math.abs(x.r).toFixed(1) + 'R' : '');
-      return '<tr><td>' + stamp(x.created) + '</td><td>' + esc(x.symbol.replace('USDT', '')) + ' · ' + esc(x.tf) + '</td><td>' + esc(MN[x.model] || x.model) + '</td><td class="' + (x.dir === 'long' ? 'up' : 'down') + '">' + (x.dir === 'long' ? 'Long' : 'Short') + '</td><td>' + x.rr.toFixed(1) + '</td><td>' + esc(st) + '</td></tr>';
+      return '<tr><td>' + stamp(x.created) + '</td><td>' + esc(x.symbol.replace('USDT', '')) + ' · ' + esc(x.tf) + '</td><td>' + esc(MN[x.model] || x.model) + '</td><td class="' + (x.dir === 'long' ? 'up' : 'down') + '">' + (x.dir === 'long' ? 'Long' : 'Short') + '</td><td>' + (x.rr ? x.rr.toFixed(1) : '–') + '</td><td>' + esc(st) + '</td></tr>';
     }).join('');
     var nd = items.filter(done).length;
     q('#fwHint').textContent = 'Журнал басталды: ' + String(L.started || '').slice(0, 10) + ', жаңартылды: ' + String(L.updated || '').slice(0, 16).replace('T', ' ') + ' UTC. ' +
