@@ -1,0 +1,29 @@
+{
+  "skills": {
+    "backtesting-frameworks": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "06911073e6cb32003d4057134ab32548e7efd59d87e878c9f7f8915ca06ac260",
+      "installMode": "copy",
+      "skillPath": "plugins/quantitative-trading/skills/backtesting-frameworks/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "lightweight-charts": {
+      "commit": "f095ffc364579ae2b218aa84649c341411bc7bac",
+      "computedHash": "1c7658cf601b98c2f0c0be78c13d63aedba7aa63e48754634cee97e816856304",
+      "installMode": "copy",
+      "skillPath": ".github/skills/lightweight-charts/SKILL.md",
+      "source": "tradingview/lightweight-charts",
+      "sourceType": "github"
+    },
+    "lightweight-charts-plugin-authoring": {
+      "commit": "f095ffc364579ae2b218aa84649c341411bc7bac",
+      "computedHash": "e8fad8bafde21d7dcdb0a5c0124d4e7cdf93285c9e09c87319b85f1565f96837",
+      "installMode": "copy",
+      "skillPath": ".github/skills/lightweight-charts-plugin-authoring/SKILL.md",
+      "source": "tradingview/lightweight-charts",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
